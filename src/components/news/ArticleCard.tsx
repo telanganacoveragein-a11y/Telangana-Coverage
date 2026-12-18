@@ -113,7 +113,7 @@ export function ArticleCard({
             )}
           </div>
 
-          <h1 className="mt-2 break-words text-xl font-extrabold leading-snug tracking-tight text-tc-black sm:text-2xl lg:text-[28px]">
+          <h1 lang="te" className="mt-2 break-words pb-[0.12em] text-xl font-normal leading-[1.38] tracking-tight text-tc-black sm:text-2xl lg:text-[28px]">
             <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
               {article.title}
             </Link>

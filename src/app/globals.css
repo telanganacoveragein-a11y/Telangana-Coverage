@@ -52,13 +52,24 @@ body {
 }
 
 article h1,
-[lang="te"] h1 {
+h1[lang="te"],
+h2[lang="te"],
+h3[lang="te"],
+.tc-card-headline {
+  font-family: var(--font-telugu-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+article h1,
+h1[lang="te"] {
   line-height: 1.38;
-  font-weight: 700;
 }
 
 article h2,
 article h3,
+h2[lang="te"],
+h3[lang="te"],
 .tc-card-headline {
   line-height: 1.45;
 }
@@ -189,9 +200,10 @@ article .tc-article-prose p:last-child {
 .article-body h3,
 article .tc-article-prose h2,
 article .tc-article-prose h3 {
+  font-family: var(--font-telugu-display);
   margin-top: 1.75rem;
   margin-bottom: 0.65rem;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.45;
   color: #b45309;
 }
