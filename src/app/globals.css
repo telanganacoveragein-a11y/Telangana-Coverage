@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  --color-tc-red: #C8102E;
-  --color-tc-red-dark: #9E0B22;
+  --color-tc-red: #D71920;
+  --color-tc-red-dark: #A91218;
+  --color-tc-navy: #002B5B;
+  --color-tc-navy-deep: #0A2463;
   --color-tc-black: #121212;
   --color-tc-white: #FFFFFF;
   --color-tc-surface: #F4F4F5;
@@ -22,6 +24,18 @@ body {
   overflow-x: clip;
   background-color: var(--color-tc-white);
   color: var(--color-tc-black);
+}
+
+/* Classic Telugu portal diagonal red section header */
+.tc-diagonal-red-header {
+  background-color: #D71920;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #D71920,
+    #D71920 10px,
+    #B8141A 10px,
+    #B8141A 20px
+  );
 }
 
 /* Hide scrollbars cleanly for horizontal category & district strips */

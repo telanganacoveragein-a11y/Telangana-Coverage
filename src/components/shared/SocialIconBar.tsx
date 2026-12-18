@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils/cn";
 interface SocialIconBarProps {
   links: SiteSocialLinks;
   locale: Locale;
-  variant?: "light" | "dark";
+  variant?: "light" | "dark" | "navy";
   size?: "bar" | "compact";
   className?: string;
 }
@@ -67,9 +67,11 @@ export function SocialIconBar({
   className,
 }: SocialIconBarProps) {
   const tileClass = cn(
-    variant === "dark"
-      ? "inline-flex items-center justify-center rounded border border-zinc-700 bg-zinc-800 text-zinc-100 transition-colors hover:border-[#C8102E] hover:bg-[#C8102E] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-      : SOCIAL_TILE_BASE_CLASSES,
+    variant === "navy"
+      ? "inline-flex items-center justify-center rounded border border-white/20 bg-white/10 text-white transition-colors hover:border-[#D71920] hover:bg-[#D71920] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+      : variant === "dark"
+        ? "inline-flex items-center justify-center rounded border border-zinc-700 bg-zinc-800 text-zinc-100 transition-colors hover:border-[#D71920] hover:bg-[#D71920] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+        : SOCIAL_TILE_BASE_CLASSES,
     size === "compact"
       ? SOCIAL_TILE_SIZE_CLASSES.compact
       : SOCIAL_TILE_SIZE_CLASSES.bar

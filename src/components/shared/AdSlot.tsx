@@ -1,7 +1,9 @@
+import { Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { getActiveAdByPlacement } from "@/data/media-ads";
 import type { Locale } from "@/i18n/config";
+import { DEFAULT_CONTACT_PHONE, formatTelHref } from "@/lib/constants/social";
 import { cn } from "@/lib/utils/cn";
 import {
   isExternalHttpUrl,
@@ -13,6 +15,8 @@ interface AdSlotProps {
   placement: AdPlacement;
   locale: Locale;
   hideWhenEmpty?: boolean;
+  variant?: "default" | "sponsor-desk";
+  fallbackContactPhone?: string | null;
   className?: string;
 }
 
@@ -105,15 +109,62 @@ export async function AdSlot({
   placement,
   locale,
   hideWhenEmpty = false,
+  variant = "default",
+  fallbackContactPhone,
   className,
 }: AdSlotProps) {
   const ad = await getActiveAdByPlacement(placement);
   const spec = PLACEMENT_DIMENSIONS[placement];
   const isHorizontal = spec.layout === "horizontal";
+  const resolvedPhone = fallbackContactPhone?.trim() || DEFAULT_CONTACT_PHONE;
 
   if (!ad || !ad.image_url?.trim() || !isSafeTargetUrl(ad.target_url)) {
     if (hideWhenEmpty) {
       return null;
+    }
+
+    if (variant === "sponsor-desk") {
+      return (
+        <aside
+          aria-label="Advertisement"
+          className={cn(
+            "flex flex-col justify-between overflow-hidden rounded border-2 border-dashed border-[#002B5B]/25 bg-gradient-to-br from-[#F8FAFC] to-[#EEF2FF] p-3.5 text-center shadow-xs",
+            className
+          )}
+        >
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">
+            ADVERTISEMENT
+          </span>
+          <div className="my-3 space-y-1.5">
+            <p className="text-base font-extrabold tracking-wide text-[#002B5B]">
+              YOUR BRAND HERE
+            </p>
+            <p className="text-[11px] font-medium text-zinc-600">
+              Reach readers across all 33 Telangana districts
+            </p>
+          </div>
+          <div className="space-y-1.5 border-t border-[#002B5B]/15 pt-2.5">
+            <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#D71920]">
+              AD DESK
+            </p>
+            <a
+              href={formatTelHref(resolvedPhone)}
+              className="inline-flex items-center justify-center gap-1 text-xs font-bold text-[#002B5B] hover:text-[#D71920] hover:underline"
+            >
+              <Phone className="h-3 w-3 shrink-0" aria-hidden="true" />
+              <span>Contact {resolvedPhone}</span>
+            </a>
+            <div>
+              <Link
+                href={`/${locale}/contact`}
+                className="inline-block rounded bg-[#002B5B] px-3 py-1 text-[11px] font-bold text-white transition-colors hover:bg-[#D71920]"
+              >
+                Advertise With Us
+              </Link>
+            </div>
+          </div>
+        </aside>
+      );
     }
 
     return (
