@@ -93,11 +93,13 @@ const PLACEMENT_DIMENSIONS: Record<
   },
 };
 
-function isSafeTargetUrl(url: string): boolean {
+function isSafeTargetUrl(url: string | null | undefined): boolean {
+  const trimmed = url?.trim();
+  if (!trimmed) return false;
   return (
-    url.startsWith("https://") ||
-    url.startsWith("http://") ||
-    url.startsWith("/")
+    trimmed.startsWith("https://") ||
+    trimmed.startsWith("http://") ||
+    trimmed.startsWith("/")
   );
 }
 
@@ -107,7 +109,12 @@ export async function AdSlot({
   hideWhenEmpty = false,
   className,
 }: AdSlotProps) {
-  const ad = await getActiveAdByPlacement(placement);
+  let ad = null;
+  try {
+    ad = await getActiveAdByPlacement(placement);
+  } catch (error) {
+    console.error(`[AdSlot] Failed to load placement "${placement}":`, error);
+  }
   const spec = PLACEMENT_DIMENSIONS[placement];
   const isHorizontal = spec.layout === "horizontal";
 

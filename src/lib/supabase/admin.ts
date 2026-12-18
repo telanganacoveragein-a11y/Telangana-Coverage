@@ -14,7 +14,12 @@ function decodeJwtRole(token: string): string | null {
   }
 
   try {
-    const json = Buffer.from(parts[1], "base64url").toString("utf8");
+    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");
+    const json =
+      typeof atob === "function"
+        ? atob(padded)
+        : Buffer.from(parts[1], "base64url").toString("utf8");
     const payload = JSON.parse(json) as { role?: unknown };
     return typeof payload.role === "string" ? payload.role : null;
   } catch {

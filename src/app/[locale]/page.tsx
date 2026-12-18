@@ -12,12 +12,18 @@ import {
   getTrendingArticles,
   HOMEPAGE_CATEGORY_SLUGS,
   type HomepageCategorySlug,
+  type HomepageData,
+  type PublishedArticle,
 } from "@/data/articles";
 import {
   getActiveLiveStream,
   getPublishedVideos,
 } from "@/data/media-ads";
-import { getPublicSiteSettings } from "@/data/site-settings";
+import {
+  DEFAULT_PUBLIC_SETTINGS,
+  getPublicSiteSettings,
+  type PublicSiteSettings,
+} from "@/data/site-settings";
 import { getActiveDistricts } from "@/data/taxonomy";
 import { isValidLocale } from "@/i18n/config";
 import { TELANGANA_DISTRICTS } from "@/lib/constants/telangana";
@@ -28,8 +34,29 @@ import {
   resolvePublicSiteUrl,
 } from "@/lib/utils/og-image";
 import { getYouTubeEmbedUrl } from "@/lib/utils/youtube";
+import type { District, LiveStream, Video } from "@/types/database";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
+
+const EMPTY_HOMEPAGE_DATA: HomepageData = {
+  leadStory: null,
+  heroSlides: [],
+  supportingStories: [],
+  latestStories: [],
+  categoryStories: {
+    telangana: [],
+    "local-news": [],
+    politics: [],
+    crime: [],
+    education: [],
+    jobs: [],
+    agriculture: [],
+    business: [],
+    sports: [],
+    entertainment: [],
+    technology: [],
+  },
+};
 
 export async function generateMetadata({
   params,
@@ -38,7 +65,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const siteUrl = resolvePublicSiteUrl();
-  const siteSettings = await getPublicSiteSettings();
+  let siteSettings = DEFAULT_PUBLIC_SETTINGS;
+  try {
+    siteSettings = await getPublicSiteSettings();
+  } catch (error) {
+    console.error("[HomePage.generateMetadata] siteSettings error:", error);
+  }
   const title =
     (locale === "te"
       ? siteSettings.defaultSeoTitleTe
@@ -62,11 +94,16 @@ export async function generateMetadata({
     };
   }
 
-  const homepageData = await getHomepageData(locale);
-  const featuredLeadUrl =
-    homepageData.leadStory?.featuredImageUrl ||
-    homepageData.heroSlides[0]?.featuredImageUrl ||
-    null;
+  let featuredLeadUrl: string | null = null;
+  try {
+    const homepageData = await getHomepageData(locale);
+    featuredLeadUrl =
+      homepageData.leadStory?.featuredImageUrl ||
+      homepageData.heroSlides[0]?.featuredImageUrl ||
+      null;
+  } catch (error) {
+    console.error("[HomePage.generateMetadata] homepageData error:", error);
+  }
   const ogImage = buildSocialOpenGraphImage(featuredLeadUrl, title, siteUrl);
 
   return {
@@ -126,21 +163,50 @@ export default async function HomePage({
     notFound();
   }
 
-  const [
-    homepageData,
-    trendingArticles,
-    liveStream,
-    videos,
-    dbDistricts,
-    siteSettings,
-  ] = await Promise.all([
-    getHomepageData(locale),
-    getTrendingArticles(locale, 6),
-    getActiveLiveStream(),
-    getPublishedVideos(4),
-    getActiveDistricts(),
-    getPublicSiteSettings(),
-  ]);
+  let homepageData: HomepageData = EMPTY_HOMEPAGE_DATA;
+  let trendingArticles: PublishedArticle[] = [];
+  let liveStream: LiveStream | null = null;
+  let videos: Video[] = [];
+  let dbDistricts: District[] = [];
+  let siteSettings: PublicSiteSettings = DEFAULT_PUBLIC_SETTINGS;
+
+  try {
+    [
+      homepageData,
+      trendingArticles,
+      liveStream,
+      videos,
+      dbDistricts,
+      siteSettings,
+    ] = await Promise.all([
+      getHomepageData(locale).catch((err) => {
+        console.error("[HomePage] getHomepageData failed:", err);
+        return EMPTY_HOMEPAGE_DATA;
+      }),
+      getTrendingArticles(locale, 6).catch((err) => {
+        console.error("[HomePage] getTrendingArticles failed:", err);
+        return [];
+      }),
+      getActiveLiveStream().catch((err) => {
+        console.error("[HomePage] getActiveLiveStream failed:", err);
+        return null;
+      }),
+      getPublishedVideos(4).catch((err) => {
+        console.error("[HomePage] getPublishedVideos failed:", err);
+        return [];
+      }),
+      getActiveDistricts().catch((err) => {
+        console.error("[HomePage] getActiveDistricts failed:", err);
+        return [];
+      }),
+      getPublicSiteSettings().catch((err) => {
+        console.error("[HomePage] getPublicSiteSettings failed:", err);
+        return DEFAULT_PUBLIC_SETTINGS;
+      }),
+    ]);
+  } catch (error) {
+    console.error("[HomePage] Unexpected fetch failure:", error);
+  }
 
   const districts =
     dbDistricts.length > 0 ? dbDistricts : TELANGANA_DISTRICTS;
@@ -148,19 +214,24 @@ export default async function HomePage({
     ? getYouTubeEmbedUrl(liveStream.youtube_url || liveStream.youtube_video_id)
     : null;
 
-  const latestGridStories = homepageData.latestStories.slice(0, 9);
-  const sidebarLatestStories = homepageData.latestStories.slice(0, 6);
-  const telanganaStories = homepageData.categoryStories.telangana;
+  const latestStories = homepageData?.latestStories ?? [];
+  const heroSlides = homepageData?.heroSlides ?? [];
+  const categoryStories =
+    homepageData?.categoryStories ?? EMPTY_HOMEPAGE_DATA.categoryStories;
+
+  const latestGridStories = latestStories.slice(0, 9);
+  const sidebarLatestStories = latestStories.slice(0, 6);
+  const telanganaStories = categoryStories.telangana ?? [];
   const telanganaLead = telanganaStories[0] ?? null;
   const telanganaMore = telanganaStories.slice(1);
 
-  const localNewsPool = [...homepageData.categoryStories["local-news"]];
+  const localNewsPool = [...(categoryStories["local-news"] ?? [])];
   const seenLocalIds = new Set(localNewsPool.map((item) => item.id));
   if (localNewsPool.length < 4) {
     const districtCandidates = [
-      ...homepageData.latestStories,
+      ...latestStories,
       ...HOMEPAGE_CATEGORY_SLUGS.flatMap(
-        (slug) => homepageData.categoryStories[slug]
+        (slug) => categoryStories[slug] ?? []
       ),
     ];
     for (const candidate of districtCandidates) {
@@ -173,14 +244,14 @@ export default async function HomePage({
   const localNewsStories = localNewsPool.slice(0, 4);
 
   const shownIds = new Set<string>([
-    ...homepageData.heroSlides.map((s) => s.id),
+    ...heroSlides.map((s) => s.id),
     ...latestGridStories.map((s) => s.id),
     ...localNewsStories.map((s) => s.id),
   ]);
   const moreNewsPool = [
-    ...homepageData.latestStories.slice(9),
+    ...latestStories.slice(9),
     ...HOMEPAGE_CATEGORY_SLUGS.flatMap(
-      (slug) => homepageData.categoryStories[slug]
+      (slug) => categoryStories[slug] ?? []
     ),
   ];
   const moreNewsStories = [];
@@ -195,7 +266,7 @@ export default async function HomePage({
     (slug) =>
       slug !== "telangana" &&
       slug !== "local-news" &&
-      homepageData.categoryStories[slug].length > 0
+      (categoryStories[slug]?.length ?? 0) > 0
   );
 
   return (
@@ -212,7 +283,7 @@ export default async function HomePage({
         <div className="min-w-0 space-y-8 md:space-y-10 lg:col-span-8">
           {/* MAIN NEWS Interactive Hero Carousel */}
           <MainNewsCarousel
-            articles={homepageData.heroSlides}
+            articles={heroSlides}
             locale={locale}
           />
 
@@ -473,7 +544,7 @@ export default async function HomePage({
         <section className="border-t border-zinc-200 pt-8">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {otherCategorySlugs.map((catSlug) => {
-              const items = homepageData.categoryStories[catSlug];
+              const items = categoryStories[catSlug] ?? [];
               const label = CATEGORY_LABELS[catSlug];
               return (
                 <div

@@ -256,15 +256,20 @@ async function fetchPublicAuthorsMap(
         rawProfiles = data as RawPublicAuthorRow[];
       }
     }
-  } catch {
-    // Non-blocking fallback to row.author
+  } catch (error) {
+    console.error("[articles] fetchPublicAuthorsMap non-blocking fallback:", error);
   }
 
   if (rawProfiles.length === 0) {
     return map;
   }
 
-  const districts = await getActiveDistricts();
+  let districts: Awaited<ReturnType<typeof getActiveDistricts>> = [];
+  try {
+    districts = await getActiveDistricts();
+  } catch (error) {
+    console.error("[articles] fetchPublicAuthorsMap districts error:", error);
+  }
   const districtById = new Map<string, ArticleDistrictInfo>(
     districts.map((d) => [
       d.id,
@@ -300,7 +305,7 @@ function mapRawArticle(
     (t) => t.locale === locale
   );
 
-  if (!category || !translation) {
+  if (!category || !category.slug || !translation || !translation.title?.trim()) {
     return null;
   }
 
@@ -309,32 +314,33 @@ function mapRawArticle(
   const author =
     (resolvedAuthorId && authorsMap?.get(resolvedAuthorId)) ||
     pickSingle(row.author);
+  const safePublishedAt =
+    row.published_at || row.created_at || new Date().toISOString();
 
   return {
     id: row.id,
     slug: translation.slug || row.slug,
     canonicalSlug: row.slug,
     locale,
-    title: translation.title,
+    title: translation.title.trim(),
     subtitle: translation.subtitle ?? null,
-    summary: translation.summary,
+    summary: translation.summary ?? null,
     content: translation.content ?? "",
     seoTitle: translation.seo_title ?? null,
     seoDescription: translation.seo_description ?? null,
     featuredImageUrl: rawFeaturedImage,
     isFallbackImage: !rawFeaturedImage || isFallbackLogoUrl(rawFeaturedImage),
     youtubeVideoId: row.youtube_video_id ?? null,
-    isBreaking: row.is_breaking,
-    isFeatured: row.is_featured,
-    isLead: row.is_lead,
-    isSupporting: row.is_supporting ?? false,
-    viewCount: row.view_count,
-    publishedAt: row.published_at ?? row.created_at,
+    isBreaking: Boolean(row.is_breaking),
+    isFeatured: Boolean(row.is_featured),
+    isLead: Boolean(row.is_lead),
+    isSupporting: Boolean(row.is_supporting),
+    viewCount: Number.isFinite(row.view_count) ? row.view_count : 0,
+    publishedAt: safePublishedAt,
     updatedAt:
       translation.updated_at ||
       row.updated_at ||
-      row.published_at ||
-      row.created_at,
+      safePublishedAt,
     category,
     district: pickSingle(row.district),
     author,
@@ -383,6 +389,7 @@ const fetchHomepageDataCached = unstable_cache(
         .limit(60);
 
       if (error || !data) {
+        if (error) console.error("[articles] fetchHomepageDataCached error:", error.message);
         return emptyResult;
       }
 
@@ -465,7 +472,8 @@ const fetchHomepageDataCached = unstable_cache(
         latestStories,
         categoryStories,
       };
-    } catch {
+    } catch (error) {
+      console.error("[articles] fetchHomepageDataCached exception:", error);
       return emptyResult;
     }
   },
@@ -494,6 +502,7 @@ const fetchTrendingArticlesCached = unstable_cache(
         .limit(limit);
 
       if (error || !data) {
+        if (error) console.error("[articles] fetchTrendingArticlesCached error:", error.message);
         return [];
       }
 
@@ -502,7 +511,8 @@ const fetchTrendingArticlesCached = unstable_cache(
       return rawRows
         .map((row) => mapRawArticle(row, locale, authorsMap))
         .filter((item): item is PublishedArticle => item !== null);
-    } catch {
+    } catch (error) {
+      console.error("[articles] fetchTrendingArticlesCached exception:", error);
       return [];
     }
   },

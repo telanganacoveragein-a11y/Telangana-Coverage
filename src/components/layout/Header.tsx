@@ -6,7 +6,11 @@ import { HeaderSearchBar } from "@/components/layout/HeaderSearchBar";
 import { MobileNavDrawer } from "@/components/layout/MobileNavDrawer";
 import { WhatsAppLineIcon } from "@/components/shared/social-icons";
 import { SocialIconBar } from "@/components/shared/SocialIconBar";
-import { getPublicSiteSettings } from "@/data/site-settings";
+import {
+  DEFAULT_PUBLIC_SETTINGS,
+  getPublicSiteSettings,
+  type PublicSiteSettings,
+} from "@/data/site-settings";
 import { getActiveCategories, getActiveDistricts } from "@/data/taxonomy";
 import type { Locale } from "@/i18n/config";
 import { DEFAULT_WHATSAPP_CHANNEL_URL } from "@/lib/constants/social";
@@ -26,12 +30,19 @@ interface HeaderProps {
 
 export async function Header({ locale, categories, districts }: HeaderProps) {
   const istDate = `${formatIstDate(new Date(), "en", { includeWeekday: true })} (IST)`;
-  const [siteSettings, resolvedCategories, resolvedDistricts] =
-    await Promise.all([
+  let siteSettings: PublicSiteSettings = DEFAULT_PUBLIC_SETTINGS;
+  let resolvedCategories: Category[] = categories ?? [];
+  let resolvedDistricts: District[] = districts ?? [];
+
+  try {
+    [siteSettings, resolvedCategories, resolvedDistricts] = await Promise.all([
       getPublicSiteSettings(),
       categories ? Promise.resolve(categories) : getActiveCategories(),
       districts ? Promise.resolve(districts) : getActiveDistricts(),
     ]);
+  } catch (error) {
+    console.error("[Header] Failed to load header data:", error);
+  }
   const navCategories =
     resolvedCategories.length > 0
       ? resolvedCategories

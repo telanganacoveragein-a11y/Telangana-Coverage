@@ -65,7 +65,8 @@ export function TrendingWidget({
         {articles.slice(0, maxItems).map((article, index) => {
           const rank = index + 1;
           const href = `/${article.locale}/news/${article.slug}`;
-          const categoryName = article.category.name_te;
+          const categoryName =
+            article.category?.name_te || article.category?.name_en || "వార్తలు";
           const timestamp = formatRelativeIstTime(article.publishedAt, "en");
 
           return (

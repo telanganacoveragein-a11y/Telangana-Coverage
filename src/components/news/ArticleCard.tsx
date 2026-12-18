@@ -31,8 +31,12 @@ export function ArticleCard({
   const href = `/${article.locale}/news/${article.slug}`;
   const shareUrl = href;
   const shouldShowShare = showShare ?? variant === "featured";
-  const categoryName = article.category.name_te;
-  const districtName = article.district ? article.district.name_te : null;
+  const categorySlug = article.category?.slug || "news";
+  const categoryName =
+    article.category?.name_te || article.category?.name_en || "వార్తలు";
+  const districtName = article.district
+    ? article.district.name_te || article.district.name_en
+    : null;
   const byline = resolveArticleByline(
     article.author,
     article.district,
@@ -103,7 +107,7 @@ export function ArticleCard({
         <div className="p-3 sm:p-4">
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
             <Link
-              href={`/${article.locale}/categories/${article.category.slug}`}
+              href={`/${article.locale}/categories/${categorySlug}`}
               lang="te"
               className="rounded bg-tc-red/10 px-2 py-0.5 text-tc-red hover:bg-tc-red/20"
             >
@@ -283,7 +287,7 @@ export function ArticleCard({
           <div>
             <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-[11px] font-bold">
               <Link
-                href={`/${article.locale}/categories/${article.category.slug}`}
+                href={`/${article.locale}/categories/${categorySlug}`}
                 lang="te"
                 className="rounded bg-tc-red/10 px-1.5 py-0.5 text-tc-red hover:bg-tc-red/20"
               >
@@ -381,7 +385,7 @@ export function ArticleCard({
         <div>
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
             <Link
-              href={`/${article.locale}/categories/${article.category.slug}`}
+              href={`/${article.locale}/categories/${categorySlug}`}
               lang="te"
               className="text-tc-red hover:underline"
             >

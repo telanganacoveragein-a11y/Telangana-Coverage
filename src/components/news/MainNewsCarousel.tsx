@@ -215,7 +215,7 @@ export function MainNewsCarousel({
               <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
                 <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
                   <span lang="te" className="rounded bg-[#D71920] px-2 py-0.5 text-white">
-                    {activeSlide.category.name_te}
+                    {activeSlide.category?.name_te || activeSlide.category?.name_en || "వార్తలు"}
                   </span>
                   {activeSlide.district && (
                     <span lang="te" className="rounded bg-white/95 px-2 py-0.5 text-[#101010]">

@@ -9,7 +9,11 @@ import { WhatsAppLineIcon } from "@/components/shared/social-icons";
 import { SocialIconBar } from "@/components/shared/SocialIconBar";
 import { WhatsAppChannelBanner } from "@/components/shared/WhatsAppChannelBanner";
 import { getPaginatedArticles } from "@/data/articles";
-import { getPublicSiteSettings } from "@/data/site-settings";
+import {
+  DEFAULT_PUBLIC_SETTINGS,
+  getPublicSiteSettings,
+  type PublicSiteSettings,
+} from "@/data/site-settings";
 import { getActiveCategories } from "@/data/taxonomy";
 import type { Locale } from "@/i18n/config";
 import {
@@ -44,12 +48,28 @@ const KEY_TELANGANA_DISTRICTS = [
 
 export async function Footer({ locale, categories }: FooterProps) {
   const currentYear = new Date().getFullYear();
-  const [siteSettings, resolvedCategories, recentResult, footerAd] = await Promise.all([
-    getPublicSiteSettings(),
-    categories ? Promise.resolve(categories) : getActiveCategories(),
-    getPaginatedArticles({ locale, page: 1, pageSize: 4 }),
-    getActiveAdByPlacement("footer_banner"),
-  ]);
+  let siteSettings: PublicSiteSettings = DEFAULT_PUBLIC_SETTINGS;
+  let resolvedCategories: Category[] = categories ?? [];
+  let recentResult: Awaited<ReturnType<typeof getPaginatedArticles>> = {
+    articles: [],
+    totalCount: 0,
+    page: 1,
+    pageSize: 4,
+    totalPages: 1,
+  };
+  let footerAd: Awaited<ReturnType<typeof getActiveAdByPlacement>> = null;
+
+  try {
+    [siteSettings, resolvedCategories, recentResult, footerAd] =
+      await Promise.all([
+        getPublicSiteSettings(),
+        categories ? Promise.resolve(categories) : getActiveCategories(),
+        getPaginatedArticles({ locale, page: 1, pageSize: 4 }),
+        getActiveAdByPlacement("footer_banner"),
+      ]);
+  } catch (error) {
+    console.error("[Footer] Failed to load footer data:", error);
+  }
 
   const footerCategories = (
     resolvedCategories.length > 0
@@ -73,11 +93,12 @@ export async function Footer({ locale, categories }: FooterProps) {
         siteSettings.footerAboutTe ||
         "Trusted Telugu news portal covering all 33 districts of Telangana with breaking updates and live television.";
 
+  const targetUrl = footerAd?.target_url?.trim() || "";
   const hasFooterAd = Boolean(
     footerAd?.image_url?.trim() &&
-      (footerAd.target_url.startsWith("https://") ||
-        footerAd.target_url.startsWith("http://") ||
-        footerAd.target_url.startsWith("/"))
+      (targetUrl.startsWith("https://") ||
+        targetUrl.startsWith("http://") ||
+        targetUrl.startsWith("/"))
   );
 
   return (

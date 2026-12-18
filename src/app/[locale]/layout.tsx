@@ -5,8 +5,12 @@ import { Header } from "@/components/layout/Header";
 import { BreakingTicker } from "@/components/news/BreakingTicker";
 import { HtmlLangSync } from "@/components/seo/HtmlLangSync";
 import { PortalStructuredData } from "@/components/seo/PortalStructuredData";
-import { getActiveBreakingNews } from "@/data/breaking-news";
-import { getPublicSiteSettings } from "@/data/site-settings";
+import { getActiveBreakingNews, type BreakingTickerItem } from "@/data/breaking-news";
+import {
+  DEFAULT_PUBLIC_SETTINGS,
+  getPublicSiteSettings,
+  type PublicSiteSettings,
+} from "@/data/site-settings";
 import { getActiveCategories, getActiveDistricts } from "@/data/taxonomy";
 import { isValidLocale, SUPPORTED_LOCALES } from "@/i18n/config";
 import { PUBLIC_INDEX_ROBOTS } from "@/lib/seo/metadata";
@@ -14,6 +18,7 @@ import {
   buildSocialOpenGraphImage,
   resolvePublicSiteUrl,
 } from "@/lib/utils/og-image";
+import type { Category, District } from "@/types/database";
 
 export function generateStaticParams() {
   return SUPPORTED_LOCALES.map((locale) => ({ locale }));
@@ -26,7 +31,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const siteUrl = resolvePublicSiteUrl();
-  const siteSettings = await getPublicSiteSettings();
+  let siteSettings = DEFAULT_PUBLIC_SETTINGS;
+  try {
+    siteSettings = await getPublicSiteSettings();
+  } catch (error) {
+    console.error("[LocaleLayout.generateMetadata] siteSettings error:", error);
+  }
   const title =
     (locale === "te"
       ? siteSettings.defaultSeoTitleTe
@@ -94,12 +104,26 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const [categories, districts, breakingItems, siteSettings] = await Promise.all([
-    getActiveCategories(),
-    getActiveDistricts(),
-    getActiveBreakingNews(locale, 10),
-    getPublicSiteSettings(),
-  ]);
+  let categories: Category[] = [];
+  let districts: District[] = [];
+  let breakingItems: BreakingTickerItem[] = [];
+  let siteSettings: PublicSiteSettings = DEFAULT_PUBLIC_SETTINGS;
+
+  try {
+    const [fetchedCategories, fetchedDistricts, fetchedBreaking, fetchedSettings] =
+      await Promise.all([
+        getActiveCategories(),
+        getActiveDistricts(),
+        getActiveBreakingNews(locale, 10),
+        getPublicSiteSettings(),
+      ]);
+    categories = fetchedCategories ?? [];
+    districts = fetchedDistricts ?? [];
+    breakingItems = fetchedBreaking ?? [];
+    siteSettings = fetchedSettings ?? DEFAULT_PUBLIC_SETTINGS;
+  } catch (error) {
+    console.error("[LocaleLayout] Failed to load layout data:", error);
+  }
 
   return (
     <div

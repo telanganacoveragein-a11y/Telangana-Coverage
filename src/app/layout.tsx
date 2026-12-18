@@ -17,6 +17,7 @@ const sourceSans3 = Source_Sans_3({
   weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-source-sans-3",
   display: "swap",
+  preload: true,
 });
 
 const ibmPlexSans = IBM_Plex_Sans({
@@ -24,6 +25,7 @@ const ibmPlexSans = IBM_Plex_Sans({
   weight: ["400", "500", "600", "700"],
   variable: "--font-ibm-plex-sans",
   display: "swap",
+  preload: false,
 });
 
 const ramabhadra = Ramabhadra({
@@ -31,6 +33,7 @@ const ramabhadra = Ramabhadra({
   weight: "400",
   variable: "--font-ramabhadra",
   display: "swap",
+  preload: true,
 });
 
 const mandali = Mandali({
@@ -38,6 +41,7 @@ const mandali = Mandali({
   weight: "400",
   variable: "--font-mandali",
   display: "swap",
+  preload: true,
 });
 
 const mallanna = Mallanna({
@@ -45,6 +49,7 @@ const mallanna = Mallanna({
   weight: "400",
   variable: "--font-mallanna",
   display: "swap",
+  preload: false,
 });
 
 const siteUrl = resolvePublicSiteUrl();

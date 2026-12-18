@@ -73,11 +73,13 @@ const fetchPublishedVideosCached = unstable_cache(
         .limit(limit);
 
       if (error || !data) {
+        if (error) console.error("[media-ads] fetchPublishedVideosCached error:", error.message);
         return [];
       }
 
       return data as Video[];
-    } catch {
+    } catch (error) {
+      console.error("[media-ads] fetchPublishedVideosCached exception:", error);
       return [];
     }
   },
@@ -98,11 +100,13 @@ const fetchActiveLiveStreamCached = unstable_cache(
         .maybeSingle();
 
       if (error || !data) {
+        if (error) console.error("[media-ads] fetchActiveLiveStreamCached error:", error.message);
         return null;
       }
 
       return data as LiveStream;
-    } catch {
+    } catch (error) {
+      console.error("[media-ads] fetchActiveLiveStreamCached exception:", error);
       return null;
     }
   },
@@ -129,11 +133,13 @@ const fetchActiveAdByPlacementCached = unstable_cache(
         .maybeSingle();
 
       if (error || !data) {
+        if (error) console.error("[media-ads] fetchActiveAdByPlacementCached error:", error.message);
         return null;
       }
 
       return data as Advertisement;
-    } catch {
+    } catch (error) {
+      console.error("[media-ads] fetchActiveAdByPlacementCached exception:", error);
       return null;
     }
   },

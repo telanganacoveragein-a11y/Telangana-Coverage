@@ -20,11 +20,13 @@ const fetchActiveCategoriesCached = unstable_cache(
         .order("display_order", { ascending: true });
 
       if (error || !data) {
+        if (error) console.error("[taxonomy] getActiveCategories error:", error.message);
         return [];
       }
 
       return data as Category[];
-    } catch {
+    } catch (error) {
+      console.error("[taxonomy] getActiveCategories exception:", error);
       return [];
     }
   },
@@ -43,11 +45,13 @@ const fetchActiveDistrictsCached = unstable_cache(
         .order("display_order", { ascending: true });
 
       if (error || !data) {
+        if (error) console.error("[taxonomy] getActiveDistricts error:", error.message);
         return [];
       }
 
       return data as District[];
-    } catch {
+    } catch (error) {
+      console.error("[taxonomy] getActiveDistricts exception:", error);
       return [];
     }
   },
@@ -61,8 +65,8 @@ export const CATEGORY_SLUG_ALIASES: Record<string, string> = {
   "education-jobs": "education",
 };
 
-export function resolveCategorySlugAlias(slug: string): string {
-  const normalized = slug.trim().toLowerCase();
+export function resolveCategorySlugAlias(slug: string | null | undefined): string {
+  const normalized = (slug ?? "").trim().toLowerCase();
   return CATEGORY_SLUG_ALIASES[normalized] ?? normalized;
 }
 

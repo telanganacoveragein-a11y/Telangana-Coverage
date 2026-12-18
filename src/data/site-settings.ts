@@ -72,7 +72,7 @@ const DEFAULT_WHATSAPP_URL =
 const DEFAULT_GRIEVANCE_OFFICER_NAME =
   process.env.NEXT_PUBLIC_GRIEVANCE_OFFICER_NAME?.trim() || "Rathnam Salavadi";
 
-const DEFAULT_PUBLIC_SETTINGS: PublicSiteSettings = {
+export const DEFAULT_PUBLIC_SETTINGS: PublicSiteSettings = {
   brandNameEn: "TELANGANA COVERAGE",
   brandNameTe: "తెలంగాణ కవరేజ్",
   tagline: "Independent Digital News Across 33 Districts",
@@ -113,6 +113,7 @@ const fetchSiteSettingsCached = unstable_cache(
         .maybeSingle();
 
       if (error || !data) {
+        if (error) console.error("[site-settings] fetch error:", error.message);
         return DEFAULT_PUBLIC_SETTINGS;
       }
 
@@ -170,7 +171,8 @@ const fetchSiteSettingsCached = unstable_cache(
           youtubeChannelUrl: normalizeHttpUrl(row.youtube_channel_url),
         },
       };
-    } catch {
+    } catch (error) {
+      console.error("[site-settings] fetch exception:", error);
       return DEFAULT_PUBLIC_SETTINGS;
     }
   },

@@ -9,6 +9,20 @@ const VIDEO_EXT_RE = /\.(mp4|webm|mov|m4v)(\?.*)?$/i;
  * Resolve the canonical public base URL, guaranteeing a valid URL without trailing slash
  * and never leaking localhost when running in a deployed Vercel/production environment.
  */
+function ensureHttpSchemeAndValidate(rawUrl: string): string | null {
+  const trimmed = rawUrl.trim().replace(/\/$/, "");
+  if (!trimmed) return null;
+  const withScheme = /^https?:\/\//i.test(trimmed)
+    ? enforceHttpsForRemote(trimmed)
+    : `https://${trimmed}`;
+  try {
+    const parsed = new URL(withScheme);
+    return parsed.origin;
+  } catch {
+    return null;
+  }
+}
+
 export function resolvePublicSiteUrl(): string {
   const envSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
   const vercelProdUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -22,16 +36,20 @@ export function resolvePublicSiteUrl(): string {
     /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(envSiteUrl ?? "");
 
   if (envSiteUrl && !(isVercel && isLocalEnv)) {
-    return enforceHttpsForRemote(envSiteUrl);
+    const validated = ensureHttpSchemeAndValidate(envSiteUrl);
+    if (validated) return validated;
   }
   if (vercelProdUrl) {
-    return `https://${vercelProdUrl.replace(/^https?:\/\//i, "")}`;
+    const validated = ensureHttpSchemeAndValidate(vercelProdUrl);
+    if (validated) return validated;
   }
   if (vercelPreviewUrl) {
-    return `https://${vercelPreviewUrl.replace(/^https?:\/\//i, "")}`;
+    const validated = ensureHttpSchemeAndValidate(vercelPreviewUrl);
+    if (validated) return validated;
   }
   if (envSiteUrl) {
-    return envSiteUrl;
+    const validated = ensureHttpSchemeAndValidate(envSiteUrl);
+    if (validated) return validated;
   }
 
   return DEFAULT_PRODUCTION_SITE_URL;

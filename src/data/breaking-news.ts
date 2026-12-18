@@ -225,7 +225,8 @@ const fetchBreakingTickerItemsCached = unstable_cache(
       }
 
       return activeItems.slice(0, limit);
-    } catch {
+    } catch (error) {
+      console.error("[breaking-news] fetchBreakingTickerItemsCached exception:", error);
       return [];
     }
   },
