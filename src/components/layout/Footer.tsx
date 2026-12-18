@@ -175,7 +175,7 @@ export async function Footer({ locale, categories: _categories }: FooterProps) {
       </div>
 
       {/* Bottom Strip in Deep Red */}
-      <div className="bg-[#B91C1C] text-white">
+      <div className="bg-[#D71920] text-white">
         <div className="mx-auto flex w-full max-w-[1320px] flex-col items-center justify-between gap-2 px-4 py-3 text-xs font-semibold sm:flex-row sm:px-6 lg:px-8">
           <p className="text-center sm:text-left">
             © {currentYear} Telangana Coverage. All Rights Reserved.

@@ -11,6 +11,7 @@ import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import { SectionHeader } from "@/components/home/SectionHeader";
 import { TelanganaMapOutline } from "@/components/layout/HeritageAccents";
+import { YouTubeFacadePlayer } from "@/components/media/YouTubeFacadePlayer";
 import { ArticleCard } from "@/components/news/ArticleCard";
 import { AdSlot } from "@/components/shared/AdSlot";
 import { ResponsiveNewsImage } from "@/components/shared/ResponsiveNewsImage";
@@ -203,6 +204,10 @@ export default async function HomePage({
   const liveEmbedUrl = liveStream
     ? getYouTubeEmbedUrl(liveStream.youtube_url || liveStream.youtube_video_id)
     : null;
+  const fallbackLiveVideo =
+    !liveEmbedUrl && videos[0] && getYouTubeEmbedUrl(videos[0].youtube_url || videos[0].youtube_video_id)
+      ? videos[0]
+      : null;
 
   const contactPhone = siteSettings.contactPhone || DEFAULT_CONTACT_PHONE;
   const youtubeChannelUrl =
@@ -248,10 +253,10 @@ export default async function HomePage({
         Telangana Coverage — Latest Telangana Telugu News Across 33 Districts
       </h1>
 
-      {/* 5. Hero 3-Column Section (~48% / ~29% / ~23%) */}
+      {/* 5. Hero 3-Column Section (~48% / ~28% / ~24%) */}
       <section
         aria-label="ప్రధాన వార్తలు"
-        className="grid grid-cols-1 gap-4 lg:grid-cols-[48fr_29fr_23fr] lg:gap-4"
+        className="grid grid-cols-1 gap-4 lg:grid-cols-[48fr_28fr_24fr] lg:gap-4"
       >
         {/* Left Column (~48%): Main Featured Story */}
         <div className="min-w-0">
@@ -466,49 +471,77 @@ export default async function HomePage({
                   YouTube LIVE
                 </span>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full border border-white/80 bg-[#B91C1C] px-2 py-0.5 text-[10px] font-extrabold uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-                <span>LIVE</span>
-              </span>
+              <Link
+                href={`/${locale}/live`}
+                className="text-[10px] font-bold uppercase tracking-wide text-white/90 hover:text-white hover:underline"
+              >
+                Watch →
+              </Link>
             </div>
 
-            {liveEmbedUrl && liveStream ? (
-              <div className="bg-[#0B2545] text-white">
-                <div className="aspect-video w-full bg-black">
-                  <iframe
-                    src={liveEmbedUrl}
-                    title={liveStream.title_te || liveStream.title_en}
-                    className="h-full w-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-                <p
-                  lang="te"
-                  className="line-clamp-1 border-b border-white/10 px-3 py-1.5 text-xs font-semibold text-zinc-100"
-                >
-                  {liveStream.title_te || liveStream.title_en}
-                </p>
-              </div>
-            ) : (
-              <div className="flex flex-col items-center justify-center bg-gradient-to-b from-[#0B2545] to-[#121212] px-3 py-5 text-center text-white">
-                <Tv
-                  className="mb-1.5 h-7 w-7 text-[#FACC15]"
-                  aria-hidden="true"
+            {/* Embed / Thumbnail with Pulsing • LIVE Badge */}
+            <div className="relative bg-[#0B2545] text-white">
+              <Link
+                href={`/${locale}/live`}
+                className="pointer-events-auto absolute left-2.5 top-2.5 z-10 inline-flex items-center gap-1 rounded bg-[#D71920] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white shadow-sm"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
+                <span>• LIVE</span>
+              </Link>
+
+              {liveEmbedUrl && liveStream ? (
+                <>
+                  <div className="aspect-video w-full bg-black">
+                    <iframe
+                      src={liveEmbedUrl}
+                      title={liveStream.title_te || liveStream.title_en}
+                      className="h-full w-full"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
+                  <p
+                    lang="te"
+                    className="line-clamp-1 border-b border-white/10 px-3 py-1.5 text-xs font-semibold text-zinc-100"
+                  >
+                    {liveStream.title_te || liveStream.title_en}
+                  </p>
+                </>
+              ) : fallbackLiveVideo ? (
+                <YouTubeFacadePlayer
+                  videoIdOrUrl={
+                    fallbackLiveVideo.youtube_url ||
+                    fallbackLiveVideo.youtube_video_id
+                  }
+                  title={
+                    fallbackLiveVideo.title_te || fallbackLiveVideo.title_en
+                  }
+                  locale={locale}
                 />
-                <p className="text-xs font-bold">24×7 News &amp; Live TV</p>
-                <Link
-                  href={`/${locale}/live`}
-                  className="mt-2 rounded bg-[#D71920] px-3 py-1 text-[11px] font-bold text-white hover:bg-[#B91C1C]"
-                >
-                  Watch Live
-                </Link>
-              </div>
-            )}
+              ) : (
+                <div className="flex aspect-video flex-col items-center justify-center bg-gradient-to-b from-[#0B2545] to-[#121212] px-3 text-center text-white">
+                  <Tv
+                    className="mb-1.5 h-7 w-7 text-[#FACC15]"
+                    aria-hidden="true"
+                  />
+                  <p className="text-xs font-bold">24×7 News &amp; Live TV</p>
+                  <Link
+                    href={`/${locale}/live`}
+                    className="mt-2 rounded bg-[#D71920] px-3 py-1 text-[11px] font-bold text-white hover:bg-[#B91C1C]"
+                  >
+                    Watch Live
+                  </Link>
+                </div>
+              )}
+            </div>
 
             {/* Channel Footer Bar: Telangana Coverage + Red Subscribe Button */}
             <div className="flex items-center justify-between gap-2 bg-zinc-50 px-3 py-2">
-              <div className="min-w-0">
+              <div className="flex min-w-0 items-center gap-1.5">
+                <YouTubeLineIcon
+                  className="h-3.5 w-3.5 shrink-0 text-[#D71920]"
+                  aria-hidden="true"
+                />
                 <p className="truncate text-xs font-extrabold text-[#0B2545]">
                   Telangana Coverage
                 </p>

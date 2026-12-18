@@ -140,16 +140,31 @@ export function HeaderCategoryNav({
       <div className="border-b border-white/15 bg-[#0B2545]">
         <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-0.5">
-            {/* Red Home Icon Button + హోమ్ */}
+            {/* Solid Red Home Icon Square Button */}
+            <Link
+              href={`/${locale}`}
+              prefetch={true}
+              aria-label="హోమ్"
+              aria-current={isHomeActive ? "page" : undefined}
+              className="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center bg-[#D71920] text-white transition-colors hover:bg-[#B91C1C] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+            >
+              <Home className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Link>
+
+            {/* హోమ్ */}
             <Link
               href={`/${locale}`}
               prefetch={true}
               aria-current={isHomeActive ? "page" : undefined}
               lang="te"
-              className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 bg-[#D71920] px-3.5 py-2 text-sm font-bold text-white whitespace-nowrap transition-colors hover:bg-[#B91C1C] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+              className={cn(
+                "inline-flex min-h-[42px] shrink-0 items-center px-3 py-2 text-sm font-bold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white",
+                isHomeActive
+                  ? "bg-white/10 text-[#FACC15]"
+                  : "text-white hover:bg-white/10 hover:text-[#FACC15]"
+              )}
             >
-              <Home className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>హోమ్</span>
+              హోమ్
             </Link>
 
             {/* తెలంగాణ */}
