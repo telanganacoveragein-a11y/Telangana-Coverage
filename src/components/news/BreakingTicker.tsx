@@ -32,21 +32,21 @@ function TickerItemNode({
   const inner = (
     <>
       {thumbSrc && !isFallbackThumb ? (
-        <span className="relative h-8 w-12 shrink-0 overflow-hidden rounded-sm border border-zinc-200 bg-white">
+        <span className="relative h-9 w-14 shrink-0 overflow-hidden rounded-sm border border-zinc-200 bg-white">
           <ResponsiveNewsImage
             src={thumbSrc}
             alt=""
-            sizes="48px"
+            sizes="56px"
             paddedClassName="bg-white p-0.5"
             imageClassName="object-cover object-top"
           />
         </span>
       ) : thumbSrc ? (
-        <span className="relative h-8 w-12 shrink-0 overflow-hidden rounded-sm border border-zinc-200 bg-white">
+        <span className="relative h-9 w-14 shrink-0 overflow-hidden rounded-sm border border-zinc-200 bg-white">
           <ResponsiveNewsImage
             src={thumbSrc}
             alt=""
-            sizes="48px"
+            sizes="56px"
             isFallback
             paddedClassName="bg-white p-0.5"
           />
@@ -54,7 +54,7 @@ function TickerItemNode({
       ) : (
         <span
           aria-hidden="true"
-          className="inline-flex h-8 w-12 shrink-0 items-center justify-center rounded-sm border border-red-200 bg-red-50 text-[#D71920]"
+          className="inline-flex h-9 w-14 shrink-0 items-center justify-center rounded-sm border border-red-200 bg-red-50 text-[#D71920]"
         >
           <Flame className="h-4 w-4" />
         </span>
@@ -66,7 +66,7 @@ function TickerItemNode({
             "var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif",
           lineHeight: 1.35,
         }}
-        className="font-telugu-heading whitespace-nowrap text-[17px] font-normal leading-[1.35] text-[#101010] transition-colors group-hover/ticker:text-[#D71920]"
+        className="font-telugu-heading whitespace-nowrap pb-[0.05em] text-[18px] font-normal leading-[1.35] text-[#101010] transition-colors group-hover/ticker:text-[#D71920]"
       >
         {item.text}
       </span>
@@ -134,7 +134,7 @@ export function BreakingTicker({
             setIsFocusPaused(false);
           }
         }}
-        className="mx-auto flex h-12 w-full max-w-[72rem] items-center overflow-hidden px-3 sm:px-4"
+        className="mx-auto flex h-[52px] w-full max-w-[72rem] items-center overflow-hidden px-3 sm:px-4"
       >
         {/* Broadcast News Red Flash News Badge */}
         <div className="flex h-full shrink-0 items-center gap-1.5 whitespace-nowrap bg-[#D71920] px-5 text-[13px] font-bold uppercase tracking-wide text-white">
