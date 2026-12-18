@@ -222,6 +222,8 @@ export default async function HomePage({
   const latestGridStories = latestStories.slice(0, 9);
   const sidebarLatestStories = latestStories.slice(0, 6);
   const telanganaStories = categoryStories.telangana ?? [];
+  const telanganaLead = telanganaStories[0] ?? null;
+  const telanganaMore = telanganaStories.slice(1);
 
   const otherCategorySlugs = HOMEPAGE_CATEGORY_SLUGS.filter(
     (slug) =>
@@ -230,18 +232,18 @@ export default async function HomePage({
   );
 
   return (
-    <div className="mx-auto w-full max-w-[72rem] space-y-8 px-3 py-5 sm:px-4 sm:py-7 md:space-y-10">
+    <div className="mx-auto w-full max-w-[72rem] space-y-6 px-3 py-5 sm:space-y-8 sm:px-4 sm:py-7">
       <h1 className="sr-only">
         Telangana Coverage — Latest Telangana Telugu News Across 33 Districts
       </h1>
-      {/* 1. Visible Top Leaderboard Ad Slot */}
+      {/* 1. Visible Top Leaderboard Ad Slot (renders editorial ad frame when unscheduled) */}
       <AdSlot placement="homepage_hero_top" locale={locale} />
 
-      {/* 2. 2-Column Main Container (lg:col-span-8 + lg:col-span-4) */}
+      {/* 2. Original Split-Hero Bento & Editorial 2-Column Grid (~68% Main / ~32% Sidebar) */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
         {/* Left Main Editorial Column (lg:col-span-8) */}
-        <div className="min-w-0 space-y-8 lg:col-span-8">
-          {/* MAIN NEWS Hero Slider */}
+        <div className="min-w-0 space-y-6 sm:space-y-8 lg:col-span-8">
+          {/* MAIN NEWS Interactive Hero Carousel */}
           <MainNewsCarousel
             articles={heroSlides}
             locale={locale}
@@ -255,7 +257,7 @@ export default async function HomePage({
               viewAllLabel="VIEW ALL"
             />
             {latestGridStories.length > 0 ? (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                 {latestGridStories.map((story) => (
                   <ArticleCard
                     key={story.id}
@@ -271,38 +273,47 @@ export default async function HomePage({
             )}
           </section>
 
-          {/* Mid-Page Horizontal Ad Banner */}
+          {/* 2. Visible Mid-Feed Ad Banner between LATEST and Telangana State News */}
           <AdSlot placement="homepage_in_feed" locale={locale} />
 
-          {/* Telangana State News (Horizontal List Cards) */}
-          {telanganaStories.length > 0 && (
-            <section className="space-y-3">
-              <SectionHeader
-                title="TELANGANA STATE NEWS"
-                href={`/${locale}/categories/telangana`}
-                viewAllLabel="VIEW ALL"
-              />
+          {/* Telangana State News (Horizontal Featured + List Layout) */}
+          <section className="space-y-3">
+            <SectionHeader
+              title="TELANGANA STATE NEWS"
+              href={`/${locale}/categories/telangana`}
+              viewAllLabel="VIEW ALL"
+            />
+            {telanganaLead ? (
               <div className="space-y-3">
-                {telanganaStories.map((story) => (
-                  <ArticleCard
-                    key={story.id}
-                    article={story}
-                    variant="horizontal"
-                  />
-                ))}
+                <ArticleCard article={telanganaLead} variant="horizontal" />
+                {telanganaMore.length > 0 && (
+                  <div className="grid grid-cols-1 gap-x-5 rounded border border-zinc-200 bg-white px-3.5 py-1 sm:grid-cols-2">
+                    {telanganaMore.map((story) => (
+                      <ArticleCard
+                        key={story.id}
+                        article={story}
+                        variant="compact"
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
-            </section>
-          )}
+            ) : (
+              <div className="rounded border border-dashed border-zinc-300 bg-[#F4F4F5] p-5 text-center text-sm text-zinc-600">
+                Statewide Telangana reports will appear here.
+              </div>
+            )}
+          </section>
 
           {/* YouTube Video Bulletins inside Main Content Column */}
-          {videos.length > 0 && (
-            <section className="space-y-3">
-              <SectionHeader
-                title="LATEST VIDEO NEWS"
-                href={`/${locale}/videos`}
-                viewAllLabel="VIEW ALL"
-              />
+          <section className="space-y-3">
+            <SectionHeader
+              title="LATEST VIDEO NEWS"
+              href={`/${locale}/videos`}
+              viewAllLabel="VIEW ALL"
+            />
 
+            {videos.length > 0 ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {videos.map((video) => {
                   const embedUrl = getYouTubeEmbedUrl(
@@ -343,12 +354,16 @@ export default async function HomePage({
                   );
                 })}
               </div>
-            </section>
-          )}
+            ) : (
+              <div className="rounded border border-dashed border-zinc-300 bg-[#F4F4F5] p-5 text-center text-sm text-zinc-600">
+                Curated YouTube news videos will appear here once published.
+              </div>
+            )}
+          </section>
         </div>
 
-        {/* Right Sidebar (lg:col-span-4) */}
-        <aside className="min-w-0 space-y-6 lg:col-span-4 lg:sticky lg:top-20 lg:self-start">
+        {/* Right Sidebar (lg:col-span-4): LIVE TV -> WhatsApp Card -> sidebar_top Ad -> TRENDING -> LATEST UPDATES -> 33 Districts */}
+        <aside className="min-w-0 space-y-5 sm:space-y-6 lg:col-span-4">
           {/* 1. YouTube Live TV Card */}
           <section
             id="live-tv"

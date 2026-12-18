@@ -32,21 +32,21 @@ function TickerItemNode({
   const inner = (
     <>
       {thumbSrc && !isFallbackThumb ? (
-        <span className="relative h-9 w-14 shrink-0 overflow-hidden rounded-sm border border-zinc-200 bg-white">
+        <span className="relative h-8 w-12 shrink-0 overflow-hidden rounded-sm border border-zinc-200 bg-white">
           <ResponsiveNewsImage
             src={thumbSrc}
             alt=""
-            sizes="56px"
+            sizes="48px"
             paddedClassName="bg-white p-0.5"
             imageClassName="object-cover object-top"
           />
         </span>
       ) : thumbSrc ? (
-        <span className="relative h-9 w-14 shrink-0 overflow-hidden rounded-sm border border-zinc-200 bg-white">
+        <span className="relative h-8 w-12 shrink-0 overflow-hidden rounded-sm border border-zinc-200 bg-white">
           <ResponsiveNewsImage
             src={thumbSrc}
             alt=""
-            sizes="56px"
+            sizes="48px"
             isFallback
             paddedClassName="bg-white p-0.5"
           />
@@ -54,7 +54,7 @@ function TickerItemNode({
       ) : (
         <span
           aria-hidden="true"
-          className="inline-flex h-9 w-14 shrink-0 items-center justify-center rounded-sm border border-red-200 bg-red-50 text-[#D71920]"
+          className="inline-flex h-8 w-12 shrink-0 items-center justify-center rounded-sm border border-red-200 bg-red-50 text-[#D71920]"
         >
           <Flame className="h-4 w-4" />
         </span>
