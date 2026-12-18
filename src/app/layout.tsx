@@ -1,14 +1,28 @@
 import type { Metadata } from "next";
-import { Inter, Ramabhadra } from "next/font/google";
+import {
+  IBM_Plex_Sans,
+  Mallanna,
+  Mandali,
+  Ramabhadra,
+  Source_Sans_3,
+} from "next/font/google";
 import "@/app/globals.css";
 import {
   buildSocialOpenGraphImage,
   resolvePublicSiteUrl,
 } from "@/lib/utils/og-image";
 
-const inter = Inter({
+const sourceSans3 = Source_Sans_3({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-source-sans-3",
+  display: "swap",
+});
+
+const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ibm-plex-sans",
   display: "swap",
 });
 
@@ -16,6 +30,20 @@ const ramabhadra = Ramabhadra({
   subsets: ["telugu", "latin"],
   weight: "400",
   variable: "--font-ramabhadra",
+  display: "swap",
+});
+
+const mandali = Mandali({
+  subsets: ["telugu", "latin"],
+  weight: "400",
+  variable: "--font-mandali",
+  display: "swap",
+});
+
+const mallanna = Mallanna({
+  subsets: ["telugu", "latin"],
+  weight: "400",
+  variable: "--font-mallanna",
   display: "swap",
 });
 
@@ -67,7 +95,7 @@ export default function RootLayout({
     <html
       lang="te"
       suppressHydrationWarning
-      className={`${inter.variable} ${ramabhadra.variable}`}
+      className={`${sourceSans3.variable} ${ibmPlexSans.variable} ${ramabhadra.variable} ${mandali.variable} ${mallanna.variable}`}
     >
       <body
         suppressHydrationWarning

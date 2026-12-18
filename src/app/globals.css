@@ -12,8 +12,9 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-ramabhadra), "Ramabhadra", var(--font-inter), system-ui, sans-serif;
-  --font-telugu: var(--font-ramabhadra), "Ramabhadra", sans-serif;
+  --font-sans: var(--font-source-sans-3), var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --font-telugu: var(--font-mandali), var(--font-mallanna), var(--font-source-sans-3), sans-serif;
+  --font-telugu-heading: var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif;
 }
 
 html,
@@ -22,7 +23,7 @@ body {
   overflow-x: clip;
   background-color: var(--color-tc-white);
   color: var(--color-tc-black);
-  font-family: var(--font-ramabhadra), "Ramabhadra", sans-serif;
+  font-family: var(--font-source-sans-3), var(--font-ibm-plex-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -36,31 +37,45 @@ body {
   display: none;
 }
 
-/* Prevent Telugu matras, vowel marks, and conjuncts (vattulu) from clipping */
-[lang="te"] {
-  font-family: var(--font-ramabhadra), "Ramabhadra", sans-serif;
-  line-height: 1.75;
+/* Telugu Body / Excerpts: Mandali with Mallanna & Source Sans 3 fallbacks */
+.font-telugu,
+article.font-telugu p,
+.article-body p,
+.tc-article-prose,
+.article-body {
+  font-family: var(--font-mandali), var(--font-mallanna), var(--font-source-sans-3), sans-serif;
+  font-weight: 400;
+  line-height: 1.9;
 }
 
-h1,
-h2,
-h3,
-[lang="te"] h1,
-[lang="te"] h2,
-[lang="te"] h3,
-[lang="te"] h4,
-[lang="te"] h5,
-[lang="te"] h6,
+:where(p[lang="te"], span[lang="te"], a[lang="te"]) {
+  font-family: var(--font-mandali), var(--font-mallanna), var(--font-source-sans-3), sans-serif;
+}
+
+/* Telugu Headlines: Ramabhadra with Mandali & Mallanna fallbacks (prevents matra/vattulu clipping) */
+.font-telugu-heading,
+h1.font-telugu,
+h2.font-telugu,
+h3.font-telugu,
+h4.font-telugu,
+h1[lang="te"],
+h2[lang="te"],
+h3[lang="te"],
+h4[lang="te"],
+:is(h1, h2, h3, h4) [lang="te"],
 .tc-card-headline,
 .tc-ticker-track {
-  font-family: var(--font-ramabhadra), "Ramabhadra", sans-serif;
+  font-family: var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif;
+  font-weight: 400;
+  -webkit-text-stroke: 0;
+  letter-spacing: 0.005em;
   line-height: 1.42;
   padding-bottom: 0.1em;
 }
 
 /* Give Telugu descenders & vattulu breathing room inside line-clamped / overflow-hidden headlines */
-[lang="te"] .line-clamp-2,
-[lang="te"] .line-clamp-3,
+.font-telugu-heading.line-clamp-2,
+.font-telugu-heading.line-clamp-3,
 .line-clamp-2[lang="te"],
 .line-clamp-3[lang="te"],
 h2.line-clamp-2,
@@ -135,7 +150,7 @@ h3.line-clamp-3 {
 /* Article Body Typography Scaling (A- / A / A+) & Telugu Readability */
 .tc-article-prose,
 .article-body {
-  font-family: var(--font-ramabhadra), "Ramabhadra", sans-serif;
+  font-family: var(--font-mandali), var(--font-mallanna), var(--font-source-sans-3), sans-serif;
   color: #1a1a1a;
   letter-spacing: 0.01em;
 }
@@ -164,7 +179,10 @@ h3.line-clamp-3 {
 
 .article-body p,
 .tc-article-prose p,
+article.font-telugu p,
 article .tc-article-prose p {
+  font-family: var(--font-mandali), var(--font-mallanna), var(--font-source-sans-3), sans-serif;
+  font-weight: 400;
   font-size: 1.0625rem;
   color: #1a1a1a;
   line-height: 1.9;
@@ -176,6 +194,7 @@ article .tc-article-prose p {
 @media (min-width: 768px) {
   .article-body p,
   .tc-article-prose p,
+  article.font-telugu p,
   article .tc-article-prose p {
     font-size: 1.125rem;
   }
@@ -195,6 +214,7 @@ article .tc-article-prose p {
 
 .tc-article-prose p:last-child,
 .article-body p:last-child,
+article.font-telugu p:last-child,
 article .tc-article-prose p:last-child {
   margin-bottom: 0;
 }
@@ -205,10 +225,12 @@ article .tc-article-prose p:last-child {
 .article-body h3,
 article .tc-article-prose h2,
 article .tc-article-prose h3 {
-  font-family: var(--font-ramabhadra), "Ramabhadra", sans-serif;
+  font-family: var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif;
   margin-top: 1.75rem;
   margin-bottom: 0.65rem;
   font-weight: 400;
+  -webkit-text-stroke: 0;
+  letter-spacing: 0.005em;
   line-height: 1.42;
   padding-bottom: 0.1em;
   color: #b45309;
@@ -218,6 +240,7 @@ article .tc-article-prose h3 {
 .dark .article-body,
 .dark .tc-article-prose p,
 .dark .article-body p,
+.dark article.font-telugu p,
 .dark article .tc-article-prose p {
   color: #e5e7eb;
 }

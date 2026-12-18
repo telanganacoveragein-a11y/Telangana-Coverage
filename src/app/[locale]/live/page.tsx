@@ -120,7 +120,7 @@ export default async function LiveTvPage({
                     <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
                     ON AIR NOW
                   </span>
-                  <h2 lang="te" className="mt-2 text-lg font-bold">
+                  <h2 lang="te" className="font-telugu font-telugu-heading mt-2 text-lg font-normal">
                     {liveStream.title_te || liveStream.title_en}
                   </h2>
                   {liveStream.started_at && (
@@ -175,7 +175,7 @@ export default async function LiveTvPage({
                       key={v.id}
                       className="border-b border-tc-border pb-3 last:border-b-0 last:pb-0"
                     >
-                      <p lang="te" className="text-sm font-semibold text-tc-black">
+                      <p lang="te" className="font-telugu text-sm font-normal text-tc-black">
                         {v.title_te || v.title_en}
                       </p>
                       {embed && (

@@ -59,7 +59,7 @@ function TickerItemNode({
           <Flame className="h-3.5 w-3.5" />
         </span>
       )}
-      <span className="whitespace-nowrap text-sm font-semibold text-[#121212] transition-colors group-hover/ticker:text-[#C8102E]">
+      <span lang="te" className="font-telugu-heading whitespace-nowrap text-sm font-normal text-[#121212] transition-colors group-hover/ticker:text-[#C8102E]">
         {item.text}
       </span>
     </>

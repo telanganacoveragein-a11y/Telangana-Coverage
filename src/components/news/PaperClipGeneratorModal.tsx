@@ -212,10 +212,9 @@ function renderPaperClippingCanvas({
   logoImg,
 }: RenderClipInput): HTMLCanvasElement {
   const bodyFontFamily =
-    typeof document !== "undefined"
-      ? getComputedStyle(document.body).fontFamily ||
-        '"Ramabhadra", "Nirmala UI", "Gautami", system-ui, sans-serif'
-      : '"Ramabhadra", system-ui, sans-serif';
+    '"Mandali", "Mallanna", "Source Sans 3", "Nirmala UI", "Gautami", system-ui, sans-serif';
+  const headingFontFamily =
+    '"Ramabhadra", "Mandali", "Mallanna", "Nirmala UI", "Gautami", system-ui, sans-serif';
 
   const measureCanvas = document.createElement("canvas");
   measureCanvas.width = CANVAS_WIDTH;
@@ -232,7 +231,7 @@ function renderPaperClippingCanvas({
 
   // Headline layout
   const cleanTitle = stripArticleFormatting(article.title);
-  const headlineFont = `700 44px ${bodyFontFamily}`;
+  const headlineFont = `400 44px ${headingFontFamily}`;
   const headlineLineHeight = 64;
   mCtx.font = headlineFont;
   const headlineLines = wrapTextLines(mCtx, cleanTitle, CONTENT_WIDTH).slice(0, 4);

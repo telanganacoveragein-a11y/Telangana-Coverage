@@ -220,7 +220,7 @@ export function DistrictDirectoryExplorer({
                   </span>
                 )}
               </div>
-              <h2 lang="te" className="mt-3 text-base font-bold text-tc-black group-hover:text-tc-red">
+              <h2 lang="te" className="font-telugu font-telugu-heading mt-3 text-base font-normal text-tc-black group-hover:text-tc-red">
                 {district.name_te}
               </h2>
               <p className="mt-0.5 text-xs text-zinc-500">

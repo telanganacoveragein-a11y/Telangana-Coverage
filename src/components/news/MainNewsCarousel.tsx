@@ -223,12 +223,12 @@ export function MainNewsCarousel({
                   </time>
                 </div>
 
-                <h1 lang="te" className="mt-2 line-clamp-2 break-words text-lg font-extrabold leading-snug tracking-tight text-white sm:text-2xl lg:text-[26px]">
+                <h1 lang="te" className="font-telugu font-telugu-heading mt-2 line-clamp-2 break-words text-lg font-normal leading-snug tracking-tight text-white sm:text-2xl lg:text-[26px]">
                   {activeSlide.title}
                 </h1>
 
                 {activeSlide.summary && (
-                  <p lang="te" className="mt-1.5 hidden line-clamp-2 text-xs text-zinc-200 sm:block sm:text-sm">
+                  <p lang="te" className="font-telugu mt-1.5 hidden line-clamp-2 text-xs text-zinc-200 sm:block sm:text-sm">
                     {activeSlide.summary}
                   </p>
                 )}

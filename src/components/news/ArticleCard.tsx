@@ -99,6 +99,7 @@ export function ArticleCard({
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
             <Link
               href={`/${article.locale}/categories/${article.category.slug}`}
+              lang="te"
               className="rounded bg-tc-red/10 px-2 py-0.5 text-tc-red hover:bg-tc-red/20"
             >
               {categoryName}
@@ -106,6 +107,7 @@ export function ArticleCard({
             {districtName && article.district && (
               <Link
                 href={`/${article.locale}/districts/${article.district.slug}`}
+                lang="te"
                 className="rounded bg-tc-surface px-2 py-0.5 text-tc-ink-muted hover:text-tc-red"
               >
                 {districtName}
@@ -113,14 +115,14 @@ export function ArticleCard({
             )}
           </div>
 
-          <h1 lang="te" className="mt-2 break-words pb-[0.12em] text-xl font-normal leading-[1.38] tracking-tight text-tc-black sm:text-2xl lg:text-[28px]">
+          <h1 lang="te" className="font-telugu font-telugu-heading mt-2 break-words pb-[0.12em] text-xl font-normal leading-[1.38] tracking-tight text-tc-black sm:text-2xl lg:text-[28px]">
             <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
               {article.title}
             </Link>
           </h1>
 
           {article.summary && (
-            <p className="mt-2 line-clamp-2 text-sm text-tc-ink-muted sm:line-clamp-3">
+            <p lang="te" className="font-telugu mt-2 line-clamp-2 text-sm text-tc-ink-muted sm:line-clamp-3">
               {article.summary}
             </p>
           )}
@@ -201,15 +203,15 @@ export function ArticleCard({
         )}
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-            <span className="text-tc-red">{categoryName}</span>
+            <span lang="te" className="text-tc-red">{categoryName}</span>
             {districtName && (
               <>
                 <span className="text-zinc-400">•</span>
-                <span className="text-tc-ink-muted">{districtName}</span>
+                <span lang="te" className="text-tc-ink-muted">{districtName}</span>
               </>
             )}
           </div>
-          <h3 lang="te" className="mt-0.5 line-clamp-2 break-words pb-[0.12em] text-sm font-bold leading-[1.45] text-tc-black">
+          <h3 lang="te" className="font-telugu font-telugu-heading mt-0.5 line-clamp-2 break-words pb-[0.12em] text-sm font-normal leading-[1.45] text-tc-black">
             <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
               {article.title}
             </Link>
@@ -273,7 +275,7 @@ export function ArticleCard({
         </Link>
 
         <div className="flex flex-1 flex-col justify-between p-3.5">
-          <h3 lang="te" className="line-clamp-2 break-words pb-[0.12em] text-sm font-bold leading-[1.45] text-tc-black">
+          <h3 lang="te" className="font-telugu font-telugu-heading line-clamp-2 break-words pb-[0.12em] text-sm font-normal leading-[1.45] text-tc-black">
             <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
               {article.title}
             </Link>
@@ -283,6 +285,7 @@ export function ArticleCard({
             <div className="flex min-w-0 flex-wrap items-center gap-1.5 font-bold">
               <Link
                 href={`/${article.locale}/categories/${article.category.slug}`}
+                lang="te"
                 className="rounded bg-tc-red/10 px-1.5 py-0.5 text-tc-red hover:bg-tc-red/20"
               >
                 {categoryName}
@@ -290,6 +293,7 @@ export function ArticleCard({
               {districtName && article.district && (
                 <Link
                   href={`/${article.locale}/districts/${article.district.slug}`}
+                  lang="te"
                   className="truncate rounded bg-tc-surface px-1.5 py-0.5 text-tc-ink-muted hover:text-tc-red"
                 >
                   {districtName}
@@ -374,6 +378,7 @@ export function ArticleCard({
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
             <Link
               href={`/${article.locale}/categories/${article.category.slug}`}
+              lang="te"
               className="text-tc-red hover:underline"
             >
               {categoryName}
@@ -383,6 +388,7 @@ export function ArticleCard({
                 <span className="text-zinc-400">•</span>
                 <Link
                   href={`/${article.locale}/districts/${article.district.slug}`}
+                  lang="te"
                   className="text-tc-ink-muted hover:text-tc-red"
                 >
                   {districtName}
@@ -391,14 +397,14 @@ export function ArticleCard({
             )}
           </div>
 
-          <h2 lang="te" className="mt-1 line-clamp-2 break-words pb-[0.12em] text-sm font-bold leading-[1.45] text-tc-black sm:text-base">
+          <h2 lang="te" className="font-telugu font-telugu-heading mt-1 line-clamp-2 break-words pb-[0.12em] text-sm font-normal leading-[1.45] text-tc-black sm:text-base">
             <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
               {article.title}
             </Link>
           </h2>
 
           {article.summary && (
-            <p className="mt-1 hidden line-clamp-2 text-xs text-tc-ink-muted sm:block">
+            <p lang="te" className="font-telugu mt-1 hidden line-clamp-2 text-xs text-tc-ink-muted sm:block">
               {article.summary}
             </p>
           )}

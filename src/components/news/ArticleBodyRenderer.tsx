@@ -619,7 +619,7 @@ export function ArticleBodyRenderer({
       lang={locale}
       data-font-scale="md"
       className={cn(
-        "tc-article-prose article-body mt-5 break-words text-[#1a1a1a]",
+        "tc-article-prose article-body font-telugu mt-5 break-words text-[#1a1a1a]",
         bodyLineHeight,
         className
       )}
@@ -635,11 +635,11 @@ export function ArticleBodyRenderer({
         } else if (block.type === "heading") {
           node =
             block.level === 2 ? (
-              <h2 className="mt-[1.75rem] mb-[0.65rem] text-xl font-bold leading-[1.45] text-[#b45309] sm:text-2xl">
+              <h2 className="font-telugu font-telugu-heading mt-[1.75rem] mb-[0.65rem] text-xl font-normal leading-[1.42] text-[#b45309] sm:text-2xl">
                 {renderInlineTokens(block.text, key)}
               </h2>
             ) : (
-              <h3 className="mt-[1.75rem] mb-[0.65rem] text-lg font-bold leading-[1.45] text-[#b45309] sm:text-xl">
+              <h3 className="font-telugu font-telugu-heading mt-[1.75rem] mb-[0.65rem] text-lg font-normal leading-[1.42] text-[#b45309] sm:text-xl">
                 {renderInlineTokens(block.text, key)}
               </h3>
             );

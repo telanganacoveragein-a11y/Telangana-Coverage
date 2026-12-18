@@ -255,7 +255,7 @@ export async function Footer({ locale, categories }: FooterProps) {
                       <div className="min-w-0 flex-1">
                         <p
                           lang="te"
-                          className="line-clamp-2 text-xs font-semibold leading-snug text-zinc-100 transition-colors group-hover:text-[#C8102E]"
+                          className="line-clamp-2 text-xs font-normal leading-snug text-zinc-100 transition-colors group-hover:text-[#C8102E]"
                         >
                           {post.title}
                         </p>

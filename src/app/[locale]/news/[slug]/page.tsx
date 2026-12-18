@@ -391,7 +391,7 @@ export default async function ArticleDetailPage({
           <ArticleCopyProtection>
             <h1
               lang="te"
-              className="mt-3 break-words pb-[0.12em] text-2xl font-bold leading-[1.38] tracking-tight text-tc-black sm:text-3xl lg:text-4xl"
+              className="font-telugu font-telugu-heading mt-3 break-words pb-[0.12em] text-2xl font-normal leading-[1.38] tracking-tight text-tc-black sm:text-3xl lg:text-4xl"
             >
               {article.title}
             </h1>
@@ -399,7 +399,7 @@ export default async function ArticleDetailPage({
             {article.subtitle && (
               <p
                 lang="te"
-                className="mt-2.5 pb-[0.12em] text-base font-medium leading-[1.75] text-tc-ink-muted sm:text-lg"
+                className="font-telugu mt-2.5 pb-[0.12em] text-base font-normal leading-[1.75] text-tc-ink-muted sm:text-lg"
               >
                 {article.subtitle}
               </p>
