@@ -4,7 +4,6 @@ import { DistrictBar } from "@/components/layout/DistrictBar";
 import { HeaderCategoryNav } from "@/components/layout/HeaderCategoryNav";
 import { HeaderSearchBar } from "@/components/layout/HeaderSearchBar";
 import { MobileNavDrawer } from "@/components/layout/MobileNavDrawer";
-import { PublicIssuesBanner } from "@/components/layout/PublicIssuesBanner";
 import { WhatsAppLineIcon } from "@/components/shared/social-icons";
 import { SocialIconBar } from "@/components/shared/SocialIconBar";
 import { getPublicSiteSettings } from "@/data/site-settings";
@@ -57,18 +56,67 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
 
   return (
     <>
-      {/* Top Utility Bar (#121212 Neutral Charcoal) */}
-      <div className="w-full max-w-full bg-[#121212] text-white text-[11px]">
-        <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-2 px-4 py-1.5 sm:px-6 lg:px-8">
-          <div className="flex min-w-0 items-center gap-2 text-zinc-300">
-            <span className="truncate font-medium">{istDate}</span>
-            <span className="hidden md:inline text-zinc-500">•</span>
-            <span className="hidden md:inline shrink-0 font-medium text-zinc-200">
+      {/* Top Utility Bar (#101010 Deep Black) */}
+      <div className="w-full max-w-full border-b border-neutral-800 bg-[#101010] text-white">
+        <div className="mx-auto flex h-10 max-w-7xl items-center justify-between gap-3 px-3 sm:px-4">
+          {/* LEFT: Fixed Date & Edition */}
+          <div className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap text-xs text-neutral-200 md:flex">
+            <span className="font-medium">{istDate}</span>
+            <span className="text-neutral-500">•</span>
+            <span className="font-medium">
               33 Districts • Telangana State Edition
             </span>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+          {/* MIDDLE: Scrolling Issue CTA + Fixed Yellow Pill Button */}
+          <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
+            <div className="min-w-0 flex-1 overflow-hidden">
+              <div className="animate-tc-marquee items-center">
+                <span
+                  lang="te"
+                  className="whitespace-nowrap px-4 text-xs font-medium text-white"
+                >
+                  📢 మీ ప్రాంతంలో సమస్యలు ఉన్నాయా? తెలంగాణ కవరేజ్ దృష్టికి
+                  తీసుకురండి! •
+                </span>
+                <span
+                  lang="te"
+                  aria-hidden="true"
+                  className="whitespace-nowrap px-4 text-xs font-medium text-white"
+                >
+                  📢 మీ ప్రాంతంలో సమస్యలు ఉన్నాయా? తెలంగాణ కవరేజ్ దృష్టికి
+                  తీసుకురండి! •
+                </span>
+                <span
+                  lang="te"
+                  aria-hidden="true"
+                  className="whitespace-nowrap px-4 text-xs font-medium text-white"
+                >
+                  📢 మీ ప్రాంతంలో సమస్యలు ఉన్నాయా? తెలంగాణ కవరేజ్ దృష్టికి
+                  తీసుకురండి! •
+                </span>
+                <span
+                  lang="te"
+                  aria-hidden="true"
+                  className="whitespace-nowrap px-4 text-xs font-medium text-white"
+                >
+                  📢 మీ ప్రాంతంలో సమస్యలు ఉన్నాయా? తెలంగాణ కవరేజ్ దృష్టికి
+                  తీసుకురండి! •
+                </span>
+              </div>
+            </div>
+
+            <Link
+              href={`/${locale}/issues`}
+              lang="te"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[#facc15] px-3 py-1 text-xs font-bold text-[#101010] transition-colors hover:bg-[#eab308]"
+            >
+              📝 సమస్య నమోదు
+            </Link>
+          </div>
+
+          {/* RIGHT: Fixed WhatsApp & Social Icons */}
+          <div className="flex shrink-0 items-center gap-2">
             <a
               href={whatsappChannelUrl}
               target="_blank"
@@ -76,21 +124,18 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
               className="inline-flex shrink-0 items-center gap-1.5 rounded bg-[#16A34A] px-2.5 py-1 text-[11px] font-bold text-white transition-colors hover:bg-[#15803D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <WhatsAppLineIcon className="h-3.5 w-3.5 shrink-0" />
-              <span>Join WhatsApp</span>
+              <span className="hidden sm:inline">Join WhatsApp</span>
             </a>
             <SocialIconBar
               links={siteSettings.social}
               locale={locale}
               variant="dark"
               size="compact"
-              className="hidden sm:flex"
+              className="hidden lg:flex"
             />
           </div>
         </div>
       </div>
-
-      {/* News Red Reader-Issues CTA Banner */}
-      <PublicIssuesBanner locale={locale} />
 
       {/* Left-Aligned Broadsheet Masthead Row (sticky mobile header bar; scrolls away on desktop) */}
       <header className="sticky top-0 z-40 w-full max-w-full border-b border-zinc-200 bg-white shadow-sm md:static md:shadow-none">
