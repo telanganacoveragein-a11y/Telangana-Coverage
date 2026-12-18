@@ -7,6 +7,11 @@ import {
   type PublicSiteSettings,
 } from "@/data/site-settings";
 import { isValidLocale } from "@/i18n/config";
+import {
+  DEFAULT_CONTACT_EMAIL,
+  DEFAULT_CONTACT_PHONE,
+  formatTelHref,
+} from "@/lib/constants/social";
 
 export const revalidate = 300;
 
@@ -51,7 +56,9 @@ export default async function PrivacyPolicyPage({
   const officerName =
     siteSettings?.grievanceOfficerName || "Rathnam Salavadi";
   const contactEmail =
-    siteSettings?.contactEmail || "telanganacoverage.in@gmail.com";
+    siteSettings?.contactEmail || DEFAULT_CONTACT_EMAIL;
+  const contactPhone =
+    siteSettings?.contactPhone || DEFAULT_CONTACT_PHONE;
   const officeAddress =
     siteSettings?.officeAddress || "Hyderabad, Telangana, India";
 
@@ -174,6 +181,13 @@ export default async function PrivacyPolicyPage({
                 className="font-semibold text-tc-red hover:underline"
               >
                 {contactEmail}
+              </a>
+              ,{" "}
+              <a
+                href={formatTelHref(contactPhone)}
+                className="font-semibold text-tc-red hover:underline"
+              >
+                {contactPhone}
               </a>{" "}
               or postal address: <strong>{officeAddress}</strong>.
             </p>

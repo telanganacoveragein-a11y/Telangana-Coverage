@@ -4,6 +4,11 @@ import { notFound } from "next/navigation";
 import { BreadcrumbJsonLd } from "@/components/shared/BreadcrumbJsonLd";
 import { getPublicSiteSettings } from "@/data/site-settings";
 import { isValidLocale } from "@/i18n/config";
+import {
+  DEFAULT_CONTACT_EMAIL,
+  DEFAULT_CONTACT_PHONE,
+  formatTelHref,
+} from "@/lib/constants/social";
 
 export const revalidate = 60;
 
@@ -40,7 +45,8 @@ export default async function AboutPage({
 
   const pageTitle = "About Telangana Coverage";
 
-  let contactEmail = "telanganacoverage.in@gmail.com";
+  let contactEmail = DEFAULT_CONTACT_EMAIL;
+  let contactPhone = DEFAULT_CONTACT_PHONE;
   let officeAddress = "Hyderabad, Telangana, India";
   let grievanceOfficerName = "Rathnam Salavadi";
 
@@ -48,6 +54,9 @@ export default async function AboutPage({
     const siteSettings = await getPublicSiteSettings();
     if (siteSettings?.contactEmail) {
       contactEmail = siteSettings.contactEmail;
+    }
+    if (siteSettings?.contactPhone) {
+      contactPhone = siteSettings.contactPhone;
     }
     if (siteSettings?.officeAddress) {
       officeAddress = siteSettings.officeAddress;
@@ -122,7 +131,20 @@ export default async function AboutPage({
           </p>
           <p className="mt-2 text-xs text-zinc-600">
             Founder &amp; Grievance Redressal Officer: {grievanceOfficerName} •{" "}
-            {contactEmail} • {officeAddress}
+            <a
+              href={`mailto:${contactEmail}`}
+              className="font-medium text-tc-red hover:underline"
+            >
+              {contactEmail}
+            </a>{" "}
+            •{" "}
+            <a
+              href={formatTelHref(contactPhone)}
+              className="font-medium text-tc-red hover:underline"
+            >
+              {contactPhone}
+            </a>{" "}
+            • {officeAddress}
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link

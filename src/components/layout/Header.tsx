@@ -144,6 +144,8 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
                 districts={drawerDistricts}
                 socialLinks={siteSettings.social}
                 whatsappChannelUrl={whatsappChannelUrl}
+                contactEmail={siteSettings.contactEmail}
+                contactPhone={siteSettings.contactPhone}
                 logoUrl={siteSettings.logoUrl}
                 brandNameEn={siteSettings.brandNameEn}
                 brandNameTe={siteSettings.brandNameTe}

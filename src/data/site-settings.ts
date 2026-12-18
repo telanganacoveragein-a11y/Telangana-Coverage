@@ -1,7 +1,11 @@
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import { CACHE_TAGS } from "@/lib/cache/tags";
-import { DEFAULT_WHATSAPP_CHANNEL_URL } from "@/lib/constants/social";
+import {
+  DEFAULT_CONTACT_EMAIL,
+  DEFAULT_CONTACT_PHONE,
+  DEFAULT_WHATSAPP_CHANNEL_URL,
+} from "@/lib/constants/social";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { SiteSettings } from "@/types/database";
 
@@ -19,6 +23,7 @@ export interface PublicSiteSettings {
   tagline: string;
   logoUrl: string | null;
   contactEmail: string | null;
+  contactPhone: string | null;
   officeAddress: string | null;
   grievanceOfficerName: string;
   whatsappChannelUrl: string | null;
@@ -72,7 +77,8 @@ const DEFAULT_PUBLIC_SETTINGS: PublicSiteSettings = {
   brandNameTe: "తెలంగాణ కవరేజ్",
   tagline: "Independent Digital News Across 33 Districts",
   logoUrl: null,
-  contactEmail: "telanganacoverage.in@gmail.com",
+  contactEmail: DEFAULT_CONTACT_EMAIL,
+  contactPhone: DEFAULT_CONTACT_PHONE,
   officeAddress: "Hyderabad, Telangana, India",
   grievanceOfficerName: DEFAULT_GRIEVANCE_OFFICER_NAME,
   whatsappChannelUrl: DEFAULT_WHATSAPP_URL,
@@ -144,6 +150,8 @@ const fetchSiteSettingsCached = unstable_cache(
         logoUrl: normalizeAssetUrl(row.logo_url),
         contactEmail:
           row.contact_email?.trim() || DEFAULT_PUBLIC_SETTINGS.contactEmail,
+        contactPhone:
+          row.contact_phone?.trim() || DEFAULT_PUBLIC_SETTINGS.contactPhone,
         officeAddress:
           row.office_address?.trim() || DEFAULT_PUBLIC_SETTINGS.officeAddress,
         grievanceOfficerName: DEFAULT_GRIEVANCE_OFFICER_NAME,

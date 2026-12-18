@@ -1,4 +1,4 @@
-import { Mail, MapPin } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/AdSlot";
@@ -11,7 +11,10 @@ import { getPaginatedArticles } from "@/data/articles";
 import { getPublicSiteSettings } from "@/data/site-settings";
 import { getActiveCategories } from "@/data/taxonomy";
 import type { Locale } from "@/i18n/config";
-import { DEFAULT_WHATSAPP_CHANNEL_URL } from "@/lib/constants/social";
+import {
+  DEFAULT_WHATSAPP_CHANNEL_URL,
+  formatTelHref,
+} from "@/lib/constants/social";
 import { DEFAULT_ACTIVE_CATEGORIES } from "@/lib/constants/telangana";
 import { formatRelativeIstTime } from "@/lib/utils/date";
 import {
@@ -111,6 +114,20 @@ export async function Footer({ locale, categories }: FooterProps) {
                   className="hover:text-white hover:underline"
                 >
                   {siteSettings.contactEmail}
+                </a>
+              </p>
+            )}
+            {siteSettings.contactPhone && (
+              <p className="flex items-center gap-2">
+                <Phone
+                  className="h-3.5 w-3.5 shrink-0 text-[#C8102E]"
+                  aria-hidden="true"
+                />
+                <a
+                  href={formatTelHref(siteSettings.contactPhone)}
+                  className="hover:text-white hover:underline"
+                >
+                  {siteSettings.contactPhone}
                 </a>
               </p>
             )}

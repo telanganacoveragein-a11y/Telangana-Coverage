@@ -1,4 +1,4 @@
-import { Mail, MapPin, MessageCircle } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,11 +10,15 @@ import {
 } from "@/data/site-settings";
 import { getActiveDistricts } from "@/data/taxonomy";
 import { isValidLocale } from "@/i18n/config";
+import {
+  DEFAULT_CONTACT_EMAIL,
+  DEFAULT_CONTACT_PHONE,
+  formatTelHref,
+} from "@/lib/constants/social";
 import type { District } from "@/types/database";
 
 export const revalidate = 60;
 
-const FALLBACK_CONTACT_EMAIL = "telanganacoverage.in@gmail.com";
 const FALLBACK_OFFICE_ADDRESS = "Hyderabad, Telangana, India";
 
 export async function generateMetadata({
@@ -65,7 +69,8 @@ export default async function ContactPage({
     siteSettings = null;
   }
 
-  const contactEmail = siteSettings?.contactEmail || FALLBACK_CONTACT_EMAIL;
+  const contactEmail = siteSettings?.contactEmail || DEFAULT_CONTACT_EMAIL;
+  const contactPhone = siteSettings?.contactPhone || DEFAULT_CONTACT_PHONE;
   const officeAddress = siteSettings?.officeAddress || FALLBACK_OFFICE_ADDRESS;
   const officerName = siteSettings?.grievanceOfficerName || "Rathnam Salavadi";
   const whatsappUrl = siteSettings?.whatsappChannelUrl || null;
@@ -99,7 +104,7 @@ export default async function ContactPage({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-lg border border-tc-border bg-tc-white p-4">
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tc-ink-muted">
               <Mail className="h-3.5 w-3.5 text-tc-red" aria-hidden="true" />
@@ -110,6 +115,19 @@ export default async function ContactPage({
               className="mt-1.5 block break-all text-sm font-semibold text-tc-black hover:text-tc-red hover:underline"
             >
               {contactEmail}
+            </a>
+          </div>
+
+          <div className="rounded-lg border border-tc-border bg-tc-white p-4">
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tc-ink-muted">
+              <Phone className="h-3.5 w-3.5 text-tc-red" aria-hidden="true" />
+              <span>Newsroom Phone</span>
+            </p>
+            <a
+              href={formatTelHref(contactPhone)}
+              className="mt-1.5 block text-sm font-semibold text-tc-black hover:text-tc-red hover:underline"
+            >
+              {contactPhone}
             </a>
           </div>
 
@@ -176,6 +194,13 @@ export default async function ContactPage({
               className="font-medium text-tc-red hover:underline"
             >
               {contactEmail}
+            </a>{" "}
+            • <strong>Phone:</strong>{" "}
+            <a
+              href={formatTelHref(contactPhone)}
+              className="font-medium text-tc-red hover:underline"
+            >
+              {contactPhone}
             </a>{" "}
             • <strong>Postal Address:</strong> {officeAddress}
           </p>

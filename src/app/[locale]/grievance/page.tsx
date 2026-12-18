@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, ShieldCheck, UserCheck } from "lucide-react";
+import { Clock, Mail, MapPin, Phone, ShieldCheck, UserCheck } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,6 +8,11 @@ import {
   type PublicSiteSettings,
 } from "@/data/site-settings";
 import { isValidLocale } from "@/i18n/config";
+import {
+  DEFAULT_CONTACT_EMAIL,
+  DEFAULT_CONTACT_PHONE,
+  formatTelHref,
+} from "@/lib/constants/social";
 
 export const revalidate = 300;
 
@@ -52,7 +57,9 @@ export default async function GrievanceRedressalPage({
   const officerName =
     siteSettings?.grievanceOfficerName || "Rathnam Salavadi";
   const contactEmail =
-    siteSettings?.contactEmail || "telanganacoverage.in@gmail.com";
+    siteSettings?.contactEmail || DEFAULT_CONTACT_EMAIL;
+  const contactPhone =
+    siteSettings?.contactPhone || DEFAULT_CONTACT_PHONE;
   const officeAddress =
     siteSettings?.officeAddress || "Hyderabad, Telangana, India";
 
@@ -157,7 +164,21 @@ export default async function GrievanceRedressalPage({
                   </a>
                 </dd>
               </div>
-              <div className="sm:col-span-2">
+              <div>
+                <dt className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                  Phone
+                </dt>
+                <dd className="mt-1 text-sm font-semibold text-tc-black">
+                  <a
+                    href={formatTelHref(contactPhone)}
+                    className="inline-flex items-center gap-1.5 text-tc-red hover:underline"
+                  >
+                    <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{contactPhone}</span>
+                  </a>
+                </dd>
+              </div>
+              <div>
                 <dt className="text-xs font-bold uppercase tracking-wider text-zinc-500">
                   Postal Address
                 </dt>

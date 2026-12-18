@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, Search, X } from "lucide-react";
+import { Mail, Menu, Phone, Search, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -8,7 +8,12 @@ import { WhatsAppLineIcon } from "@/components/shared/social-icons";
 import { SocialIconBar } from "@/components/shared/SocialIconBar";
 import type { SiteSocialLinks } from "@/data/site-settings";
 import type { Locale } from "@/i18n/config";
-import { DEFAULT_WHATSAPP_CHANNEL_URL } from "@/lib/constants/social";
+import {
+  DEFAULT_CONTACT_EMAIL,
+  DEFAULT_CONTACT_PHONE,
+  DEFAULT_WHATSAPP_CHANNEL_URL,
+  formatTelHref,
+} from "@/lib/constants/social";
 import { isExternalHttpUrl } from "@/lib/utils/media";
 
 export interface MobileNavCategoryItem {
@@ -29,6 +34,8 @@ interface MobileNavDrawerProps {
   districts: ReadonlyArray<MobileNavDistrictItem>;
   socialLinks: SiteSocialLinks;
   whatsappChannelUrl?: string | null;
+  contactEmail?: string | null;
+  contactPhone?: string | null;
   logoUrl?: string | null;
   brandNameEn: string;
   brandNameTe: string;
@@ -41,6 +48,8 @@ export function MobileNavDrawer({
   districts,
   socialLinks,
   whatsappChannelUrl,
+  contactEmail,
+  contactPhone,
   logoUrl,
   brandNameEn,
   brandNameTe,
@@ -77,6 +86,8 @@ export function MobileNavDrawer({
 
   const quickDistricts = districts.slice(0, 10);
   const resolvedLogoSrc = logoUrl || "/images/telangana-coverage-logo.png";
+  const resolvedEmail = contactEmail?.trim() || DEFAULT_CONTACT_EMAIL;
+  const resolvedPhone = contactPhone?.trim() || DEFAULT_CONTACT_PHONE;
 
   return (
     <>
@@ -280,6 +291,22 @@ export function MobileNavDrawer({
                   <span>Join WhatsApp</span>
                 </a>
                 <SocialIconBar links={socialLinks} locale={locale} />
+                <div className="space-y-1.5 rounded-md border border-tc-border bg-tc-surface px-3 py-2.5 text-xs text-tc-ink-muted">
+                  <a
+                    href={`mailto:${resolvedEmail}`}
+                    className="flex items-center gap-2 font-medium text-tc-black hover:text-tc-red hover:underline"
+                  >
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-tc-red" aria-hidden="true" />
+                    <span className="truncate">{resolvedEmail}</span>
+                  </a>
+                  <a
+                    href={formatTelHref(resolvedPhone)}
+                    className="flex items-center gap-2 font-medium text-tc-black hover:text-tc-red hover:underline"
+                  >
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-tc-red" aria-hidden="true" />
+                    <span>{resolvedPhone}</span>
+                  </a>
+                </div>
                 <div className="flex flex-wrap gap-3 pt-1 text-xs font-semibold text-tc-ink-muted">
                   <Link
                     href={`/${locale}/about`}

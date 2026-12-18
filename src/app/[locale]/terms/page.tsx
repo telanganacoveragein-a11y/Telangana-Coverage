@@ -7,6 +7,11 @@ import {
   type PublicSiteSettings,
 } from "@/data/site-settings";
 import { isValidLocale } from "@/i18n/config";
+import {
+  DEFAULT_CONTACT_EMAIL,
+  DEFAULT_CONTACT_PHONE,
+  formatTelHref,
+} from "@/lib/constants/social";
 
 export const revalidate = 300;
 
@@ -51,7 +56,9 @@ export default async function TermsOfUsePage({
   const officerName =
     siteSettings?.grievanceOfficerName || "Rathnam Salavadi";
   const contactEmail =
-    siteSettings?.contactEmail || "telanganacoverage.in@gmail.com";
+    siteSettings?.contactEmail || DEFAULT_CONTACT_EMAIL;
+  const contactPhone =
+    siteSettings?.contactPhone || DEFAULT_CONTACT_PHONE;
   const officeAddress =
     siteSettings?.officeAddress || "Hyderabad, Telangana, India";
 
@@ -153,6 +160,13 @@ export default async function TermsOfUsePage({
                 className="font-medium text-tc-red hover:underline"
               >
                 {contactEmail}
+              </a>
+              ,{" "}
+              <a
+                href={formatTelHref(contactPhone)}
+                className="font-medium text-tc-red hover:underline"
+              >
+                {contactPhone}
               </a>
               , {officeAddress}. These Terms are governed by the laws of India,
               with jurisdiction in the courts at Hyderabad, Telangana.
