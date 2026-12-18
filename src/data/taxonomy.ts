@@ -59,7 +59,6 @@ export const CATEGORY_SLUG_ALIASES: Record<string, string> = {
   cinema: "entertainment",
   "government-jobs": "jobs",
   "education-jobs": "education",
-  "government-news": "telangana",
 };
 
 export function resolveCategorySlugAlias(slug: string): string {

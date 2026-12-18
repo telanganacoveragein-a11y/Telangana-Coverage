@@ -83,7 +83,6 @@ export const CATEGORY_FALLBACK_LABELS: Record<
   education: { te: "విద్య", en: "Education" },
   jobs: { te: "ఉద్యోగాలు", en: "Jobs" },
   "government-jobs": { te: "ఉద్యోగాలు", en: "Jobs" },
-  "government-news": { te: "ప్రభుత్వ వార్తలు", en: "Government News" },
   crime: { te: "క్రైమ్", en: "Crime" },
   health: { te: "ఆరోగ్యం", en: "Health" },
   cinema: { te: "వినోదం", en: "Entertainment" },

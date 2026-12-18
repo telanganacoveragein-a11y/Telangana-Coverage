@@ -15,72 +15,43 @@ export default function Icon() {
           width: "100%",
           height: "100%",
           display: "flex",
+          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0B2545",
+          background: "#0F2544",
           borderRadius: 14,
+          border: "3px solid #D4AF37",
           position: "relative",
+          overflow: "hidden",
         }}
       >
         <div
           style={{
-            width: 50,
-            height: 50,
-            borderRadius: 999,
-            background: "#D71920",
-            border: "2.5px solid #FFFFFF",
             display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
+            alignItems: "baseline",
             justifyContent: "center",
+            letterSpacing: -2,
+            lineHeight: 1,
+            fontSize: 34,
+            fontWeight: 900,
+            fontFamily: "sans-serif",
+            marginBottom: 4,
           }}
         >
-          <svg
-            width="20"
-            height="22"
-            viewBox="0 0 24 26"
-            fill="none"
-            style={{ marginBottom: 1 }}
-          >
-            <rect x="8" y="2" width="8" height="13" rx="4" fill="#FFFFFF" />
-            <path
-              d="M5 12 C5 17, 19 17, 19 12"
-              stroke="#FFFFFF"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-            <line
-              x1="12"
-              y1="17"
-              x2="12"
-              y2="22"
-              stroke="#FFFFFF"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-            <line
-              x1="8"
-              y1="22"
-              x2="16"
-              y2="22"
-              stroke="#FFFFFF"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-          </svg>
-          <span
-            style={{
-              color: "#FACC15",
-              fontSize: 12,
-              fontWeight: 900,
-              lineHeight: 1,
-              letterSpacing: 1,
-              fontFamily: "sans-serif",
-            }}
-          >
-            TC
-          </span>
+          <span style={{ color: "#FFFFFF" }}>T</span>
+          <span style={{ color: "#F5D061" }}>C</span>
         </div>
+        <div
+          style={{
+            position: "absolute",
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: 7,
+            background: "#C8102E",
+            display: "flex",
+          }}
+        />
       </div>
     ),
     {

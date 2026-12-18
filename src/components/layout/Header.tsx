@@ -1,14 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { DistrictBar } from "@/components/layout/DistrictBar";
 import { HeaderCategoryNav } from "@/components/layout/HeaderCategoryNav";
 import { HeaderSearchBar } from "@/components/layout/HeaderSearchBar";
-import {
-  CharminarSilhouette,
-  FooterSkylineSilhouette,
-  TelanganaRedBadgeMap,
-} from "@/components/layout/HeritageAccents";
 import { MobileNavDrawer } from "@/components/layout/MobileNavDrawer";
-import { TopUtilityBar } from "@/components/layout/TopUtilityBar";
+import { WhatsAppLineIcon } from "@/components/shared/social-icons";
+import { SocialIconBar } from "@/components/shared/SocialIconBar";
 import { getPublicSiteSettings } from "@/data/site-settings";
 import { getActiveCategories, getActiveDistricts } from "@/data/taxonomy";
 import type { Locale } from "@/i18n/config";
@@ -17,6 +14,7 @@ import {
   DEFAULT_ACTIVE_CATEGORIES,
   TELANGANA_DISTRICTS,
 } from "@/lib/constants/telangana";
+import { formatIstDate } from "@/lib/utils/date";
 import { isExternalHttpUrl } from "@/lib/utils/media";
 import type { Category, District } from "@/types/database";
 
@@ -27,6 +25,7 @@ interface HeaderProps {
 }
 
 export async function Header({ locale, categories, districts }: HeaderProps) {
+  const istDate = `${formatIstDate(new Date(), "en", { includeWeekday: true })} (IST)`;
   const [siteSettings, resolvedCategories, resolvedDistricts] =
     await Promise.all([
       getPublicSiteSettings(),
@@ -52,101 +51,116 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
   }));
   const whatsappChannelUrl =
     siteSettings.whatsappChannelUrl || DEFAULT_WHATSAPP_CHANNEL_URL;
-  const customLogoUrl = siteSettings.logoUrl?.trim() || null;
+  const resolvedLogoSrc =
+    siteSettings.logoUrl || "/images/telangana-coverage-logo.png";
 
   return (
     <>
-      {/* 1. Deep Navy Top Utility Bar */}
-      <TopUtilityBar locale={locale} socialLinks={siteSettings.social} />
+      {/* Top Utility Bar (#121212 Neutral Charcoal) */}
+      <div className="w-full max-w-full bg-[#121212] text-white text-[11px]">
+        <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-2 px-4 py-1.5 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-2 text-zinc-300">
+            <span className="truncate font-medium">{istDate}</span>
+            <span className="hidden md:inline text-zinc-500">•</span>
+            <span className="hidden md:inline shrink-0 font-medium text-zinc-200">
+              33 Districts • Telangana State Edition
+            </span>
+          </div>
 
-      {/* 2. White/Light Brand Header Banner with Heritage Accents */}
-      <header className="relative w-full max-w-full overflow-hidden border-b border-zinc-200 bg-white">
-        {/* Subtle skyline silhouette aesthetic on the right */}
-        <FooterSkylineSilhouette className="pointer-events-none absolute bottom-0 right-0 hidden h-16 w-1/2 select-none text-[#0B2545] opacity-[0.06] md:block" />
-
-        <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6 md:py-3 lg:px-8">
-          {customLogoUrl ? (
-            <Link
-              href={`/${locale}`}
-              className="flex min-w-0 flex-1 items-center justify-start rounded md:justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]"
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            <a
+              href={whatsappChannelUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded bg-[#16A34A] px-2.5 py-1 text-[11px] font-bold text-white transition-colors hover:bg-[#15803D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <Image
-                src={customLogoUrl}
-                alt={`${siteSettings.brandNameTe || "తెలంగాణ కవరేజ్"} - ${siteSettings.brandNameEn || "TELANGANA COVERAGE"}`}
-                width={420}
-                height={110}
-                unoptimized={isExternalHttpUrl(customLogoUrl)}
-                priority
-                className="h-12 w-auto object-contain sm:h-16 md:h-[72px]"
-              />
-            </Link>
-          ) : (
-            <Link
-              href={`/${locale}`}
-              className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]"
-            >
-              {/* Left: TC Microphone Badge + Telangana Map Silhouette in News Red */}
-              <div className="flex shrink-0 items-center justify-start">
-                <TelanganaRedBadgeMap className="h-14 w-16 sm:h-16 sm:w-20 md:h-20 md:w-24" />
-              </div>
-
-              {/* Center: Bold Telugu Wordmark + TELANGANA COVERAGE + Tagline */}
-              <div className="flex min-w-0 flex-col items-start text-left md:items-center md:text-center">
-                <span
-                  lang="te"
-                  className="text-xl font-extrabold leading-tight tracking-tight text-[#D71920] sm:text-3xl md:text-[34px]"
-                >
-                  తెలంగాణ కవరేజ్
-                </span>
-                <span className="mt-0.5 text-xs font-extrabold uppercase tracking-[0.22em] text-[#0B2545] sm:text-sm">
-                  TELANGANA COVERAGE
-                </span>
-                <div className="mt-1 flex items-center gap-2 text-[11px] font-bold text-[#0B2545] sm:text-xs">
-                  <span
-                    aria-hidden="true"
-                    className="hidden h-[2px] w-6 bg-[#D71920] sm:inline-block"
-                  />
-                  <span lang="te">మన వార్త – మన గొంతుక</span>
-                  <span
-                    aria-hidden="true"
-                    className="hidden h-[2px] w-6 bg-[#D71920] sm:inline-block"
-                  />
-                </div>
-              </div>
-
-              {/* Right: Charminar Graphic / Monument Accent */}
-              <div className="hidden items-center justify-end md:flex">
-                <CharminarSilhouette className="h-20 w-auto text-[#0B2545] opacity-85" />
-              </div>
-            </Link>
-          )}
-
-          {/* Mobile Search & Drawer Controls */}
-          <div className="flex shrink-0 items-center gap-1.5 md:hidden">
-            <HeaderSearchBar locale={locale} variant="light" />
-            <MobileNavDrawer
+              <WhatsAppLineIcon className="h-3.5 w-3.5 shrink-0" />
+              <span>Join WhatsApp</span>
+            </a>
+            <SocialIconBar
+              links={siteSettings.social}
               locale={locale}
-              categories={drawerCategories}
-              districts={drawerDistricts}
-              socialLinks={siteSettings.social}
-              whatsappChannelUrl={whatsappChannelUrl}
-              contactEmail={siteSettings.contactEmail}
-              contactPhone={siteSettings.contactPhone}
-              logoUrl={siteSettings.logoUrl}
-              brandNameEn={siteSettings.brandNameEn}
-              brandNameTe={siteSettings.brandNameTe}
-              variant="light"
+              variant="dark"
+              size="compact"
+              className="hidden sm:flex"
             />
+          </div>
+        </div>
+      </div>
+
+      {/* Left-Aligned Broadsheet Masthead Row (sticky mobile header bar; scrolls away on desktop) */}
+      <header className="sticky top-0 z-40 w-full max-w-full border-b border-zinc-200 bg-white shadow-sm md:static md:shadow-none">
+        <div className="mx-auto flex w-full max-w-[1320px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 md:grid md:grid-cols-[auto_1fr_auto] md:gap-6 lg:px-8">
+          {/* Left: Brand Logo */}
+          <Link
+            href={`/${locale}`}
+            className="flex min-w-0 flex-1 items-center rounded md:flex-initial focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8102E]"
+          >
+            <Image
+              src={resolvedLogoSrc}
+              alt={siteSettings.brandNameEn || "Telangana Coverage"}
+              width={360}
+              height={103}
+              unoptimized={isExternalHttpUrl(resolvedLogoSrc)}
+              priority
+              className="h-12 w-auto object-contain sm:h-14 md:h-16"
+            />
+          </Link>
+
+          {/* Center (Desktop Search) */}
+          <div className="hidden md:flex md:justify-center">
+            <HeaderSearchBar locale={locale} variant="light" />
+          </div>
+
+          {/* Right: Quick Action Buttons (LIVE TV, 33 Districts, Videos) + Mobile Controls */}
+          <div className="flex shrink-0 items-center gap-2">
+            <div className="hidden items-center gap-2 md:flex">
+              <Link
+                href={`/${locale}/live`}
+                className="inline-flex items-center gap-1.5 rounded bg-[#C8102E] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#9E0B22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8102E]"
+              >
+                <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
+                <span>Live TV</span>
+              </Link>
+              <Link
+                href={`/${locale}/districts`}
+                className="rounded border border-zinc-200 bg-[#F4F4F5] px-3 py-1.5 text-xs font-semibold text-[#121212] transition-colors hover:border-[#C8102E] hover:text-[#C8102E]"
+              >
+                33 Districts
+              </Link>
+              <Link
+                href={`/${locale}/videos`}
+                className="hidden lg:inline-flex rounded border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-[#C8102E] hover:text-[#C8102E]"
+              >
+                Videos
+              </Link>
+            </div>
+
+            <div className="flex items-center gap-1.5 md:hidden">
+              <HeaderSearchBar locale={locale} variant="light" />
+              <MobileNavDrawer
+                locale={locale}
+                categories={drawerCategories}
+                districts={drawerDistricts}
+                socialLinks={siteSettings.social}
+                whatsappChannelUrl={whatsappChannelUrl}
+                contactEmail={siteSettings.contactEmail}
+                contactPhone={siteSettings.contactPhone}
+                logoUrl={siteSettings.logoUrl}
+                brandNameEn={siteSettings.brandNameEn}
+                brandNameTe={siteSettings.brandNameTe}
+                variant="light"
+              />
+            </div>
           </div>
         </div>
       </header>
 
-      {/* 3. Two-Row Deep Navy Primary Navigation Bar + Search */}
-      <HeaderCategoryNav
-        locale={locale}
-        categories={drawerCategories}
-        districts={drawerDistricts}
-      />
+      {/* Crisp White Sticky Category Bar with Crimson Underline Active Tab */}
+      <HeaderCategoryNav locale={locale} categories={drawerCategories} />
+
+      {/* Compact 33-District Selector Strip */}
+      <DistrictBar locale={locale} districts={resolvedDistricts} />
     </>
   );
 }
