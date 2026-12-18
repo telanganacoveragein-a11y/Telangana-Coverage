@@ -46,8 +46,8 @@ export function TrendingWidget({
         className
       )}
     >
-      {/* Solid Charcoal + Broadcast Crimson Accent Header Bar */}
-      <div className="flex items-center justify-between border-b-2 border-[#C8102E] bg-[#121212] px-3.5 py-2 text-white">
+      {/* Solid Deep Black + News Red Accent Header Bar */}
+      <div className="flex items-center justify-between border-b-2 border-[#D71920] bg-[#101010] px-3.5 py-2 text-white">
         <h2 className="text-xs font-extrabold uppercase tracking-wider sm:text-sm">
           {resolvedTitle}
         </h2>
@@ -113,7 +113,7 @@ export function TrendingWidget({
                     aria-hidden="true"
                     className={cn(
                       "absolute left-1 top-1 flex h-4 w-4 items-center justify-center rounded-xs text-[10px] font-extrabold tabular-nums text-white",
-                      rank <= 3 ? "bg-[#C8102E]" : "bg-[#121212]/85"
+                      rank <= 3 ? "bg-[#D71920]" : "bg-[#101010]/85"
                     )}
                   >
                     {rank}

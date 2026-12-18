@@ -58,7 +58,7 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
     <>
       {/* Top Utility Bar (#101010 Deep Black) */}
       <div className="w-full max-w-full overflow-x-hidden border-b border-neutral-800 bg-[#101010] text-white">
-        <div className="mx-auto flex h-10 max-w-7xl items-center justify-between gap-3 px-3 sm:px-4">
+        <div className="mx-auto flex h-10 w-full max-w-[72rem] items-center justify-between gap-3 px-3 sm:px-4">
           {/* LEFT: Fixed Date & Edition */}
           <div className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap text-xs text-neutral-200 md:flex">
             <span className="font-medium">{istDate}</span>
@@ -139,11 +139,11 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
 
       {/* Left-Aligned Broadsheet Masthead Row (sticky mobile header bar; scrolls away on desktop) */}
       <header className="sticky top-0 z-40 w-full max-w-full border-b border-zinc-200 bg-white shadow-sm md:static md:shadow-none">
-        <div className="mx-auto flex w-full max-w-[1320px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 md:grid md:grid-cols-[auto_1fr_auto] md:gap-6 lg:px-8">
+        <div className="mx-auto flex w-full max-w-[72rem] flex-wrap items-center justify-between gap-3 px-3 py-3 sm:px-4 md:grid md:grid-cols-[auto_1fr_auto] md:gap-6">
           {/* Left: Brand Logo */}
           <Link
             href={`/${locale}`}
-            className="flex min-w-0 flex-1 items-center rounded md:flex-initial focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8102E]"
+            className="flex min-w-0 flex-1 items-center rounded md:flex-initial focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]"
           >
             <Image
               src={resolvedLogoSrc}
@@ -166,20 +166,20 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
             <div className="hidden items-center gap-2 md:flex">
               <Link
                 href={`/${locale}/live`}
-                className="inline-flex items-center gap-1.5 rounded bg-[#C8102E] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#9E0B22] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8102E]"
+                className="inline-flex items-center gap-1.5 rounded bg-[#D71920] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#B0141A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]"
               >
                 <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
                 <span>Live TV</span>
               </Link>
               <Link
                 href={`/${locale}/districts`}
-                className="rounded border border-zinc-200 bg-[#F4F4F5] px-3 py-1.5 text-xs font-semibold text-[#121212] transition-colors hover:border-[#C8102E] hover:text-[#C8102E]"
+                className="rounded border border-zinc-200 bg-[#F4F4F5] px-3 py-1.5 text-xs font-semibold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
               >
                 33 Districts
               </Link>
               <Link
                 href={`/${locale}/videos`}
-                className="hidden lg:inline-flex rounded border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-[#C8102E] hover:text-[#C8102E]"
+                className="hidden lg:inline-flex rounded border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-[#D71920] hover:text-[#D71920]"
               >
                 Videos
               </Link>

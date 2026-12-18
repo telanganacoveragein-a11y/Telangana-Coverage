@@ -192,7 +192,7 @@ export function PublicIssuesPortal({
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1320px] space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-[72rem] space-y-6 px-3 py-6 sm:px-4">
       {/* Header Banner */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border-b-4 border-[#D71920] bg-[#101010] px-5 py-4 text-white shadow-sm">
         <div>

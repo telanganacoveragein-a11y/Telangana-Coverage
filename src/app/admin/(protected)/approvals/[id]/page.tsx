@@ -32,12 +32,12 @@ export default async function AdminApprovalReviewPage({
         <div>
           <Link
             href="/admin/approvals"
-            className="text-xs font-bold text-[#C8102E] hover:underline"
+            className="text-xs font-bold text-[#D71920] hover:underline"
           >
             ← Back to Approval Queue
           </Link>
-          <div className="mt-2 flex flex-wrap items-center gap-3 border-l-4 border-[#C8102E] pl-3">
-            <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#121212] sm:text-2xl">
+          <div className="mt-2 flex flex-wrap items-center gap-3 border-l-4 border-[#D71920] pl-3">
+            <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
               Editorial Review
             </h1>
             <span
@@ -52,7 +52,7 @@ export default async function AdminApprovalReviewPage({
         </div>
 
         <div className="text-right text-xs text-zinc-600">
-          <p className="font-bold text-[#121212]">
+          <p className="font-bold text-[#101010]">
             {detail.categoryName}
             {detail.districtName ? ` • ${detail.districtName}` : ""}
           </p>
@@ -69,7 +69,7 @@ export default async function AdminApprovalReviewPage({
         <span className="text-xs font-bold uppercase tracking-wider text-zinc-500">
           Submitted By Reporter:
         </span>{" "}
-        <span className="font-bold text-[#121212]">
+        <span className="font-bold text-[#101010]">
           {detail.reporter.fullName}
         </span>{" "}
         <span className="text-zinc-600">({detail.reporter.email})</span>
@@ -99,7 +99,7 @@ export default async function AdminApprovalReviewPage({
         <div className="grid grid-cols-1 gap-6 rounded border border-zinc-200 bg-white p-5 lg:grid-cols-2">
           {detail.featuredImageUrl && (
             <div>
-              <h2 className="mb-3 border-l-4 border-[#C8102E] pl-3 text-xs font-bold uppercase tracking-wide text-[#121212]">
+              <h2 className="mb-3 border-l-4 border-[#D71920] pl-3 text-xs font-bold uppercase tracking-wide text-[#101010]">
                 Featured Image
               </h2>
               <div className="relative aspect-video overflow-hidden rounded border border-zinc-200 bg-[#F8F9FA]">
@@ -116,10 +116,10 @@ export default async function AdminApprovalReviewPage({
 
           {youtubeEmbedUrl && (
             <div>
-              <h2 className="mb-3 border-l-4 border-[#C8102E] pl-3 text-xs font-bold uppercase tracking-wide text-[#121212]">
+              <h2 className="mb-3 border-l-4 border-[#D71920] pl-3 text-xs font-bold uppercase tracking-wide text-[#101010]">
                 Attached YouTube Video
               </h2>
-              <div className="aspect-video overflow-hidden rounded border border-zinc-200 bg-[#121212]">
+              <div className="aspect-video overflow-hidden rounded border border-zinc-200 bg-[#101010]">
                 <iframe
                   src={youtubeEmbedUrl}
                   title="Attached video"
@@ -132,7 +132,7 @@ export default async function AdminApprovalReviewPage({
 
           {detail.galleryMedia.length > 0 && (
             <div className="lg:col-span-2">
-              <h2 className="mb-3 border-l-4 border-[#C8102E] pl-3 text-xs font-bold uppercase tracking-wide text-[#121212]">
+              <h2 className="mb-3 border-l-4 border-[#D71920] pl-3 text-xs font-bold uppercase tracking-wide text-[#101010]">
                 Gallery Images ({detail.galleryMedia.length})
               </h2>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -162,13 +162,13 @@ export default async function AdminApprovalReviewPage({
         className="space-y-4 rounded border border-zinc-200 bg-white p-5"
       >
         <div className="border-b border-zinc-200 pb-2">
-          <span className="border-l-4 border-[#C8102E] pl-3 text-xs font-bold uppercase tracking-wide text-[#121212]">
+          <span className="border-l-4 border-[#D71920] pl-3 text-xs font-bold uppercase tracking-wide text-[#101010]">
             తెలుగు ఎడిషన్ (Telugu Edition)
           </span>
         </div>
         {detail.te ? (
           <>
-            <h2 className="text-xl font-bold text-[#121212]">
+            <h2 className="text-xl font-bold text-[#101010]">
               {detail.te.title}
             </h2>
             {detail.te.subtitle && (
@@ -184,7 +184,7 @@ export default async function AdminApprovalReviewPage({
             />
           </>
         ) : (
-          <p className="text-sm font-medium text-[#C8102E]">
+          <p className="text-sm font-medium text-[#D71920]">
             No Telugu article content provided yet.
           </p>
         )}
@@ -193,7 +193,7 @@ export default async function AdminApprovalReviewPage({
       {/* Revision History */}
       <section className="rounded border border-zinc-200 bg-white p-5">
         <h2 className="border-b border-zinc-200 pb-3">
-          <span className="border-l-4 border-[#C8102E] pl-3 text-sm font-bold uppercase tracking-wide text-[#121212]">
+          <span className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
             Revision History ({detail.reviews.length})
           </span>
         </h2>
@@ -205,7 +205,7 @@ export default async function AdminApprovalReviewPage({
                 className="rounded border border-zinc-200 bg-[#F4F4F5] p-3 text-sm"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-bold uppercase text-[#121212]">
+                  <span className="font-bold uppercase text-[#101010]">
                     {rev.decision.replace("_", " ")} — {rev.reviewerName}
                   </span>
                   <span className="tabular-nums text-zinc-500">

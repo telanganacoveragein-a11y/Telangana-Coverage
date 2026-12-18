@@ -147,7 +147,7 @@ export function AdminNewsTableActions({
       <div className="flex flex-wrap items-center justify-end gap-1.5">
         <Link
           href={`/admin/news/${articleId}/edit`}
-          className="rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-bold text-[#121212] transition-colors hover:border-[#121212]"
+          className="rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-bold text-[#101010] transition-colors hover:border-[#101010]"
         >
           Edit
         </Link>
@@ -155,7 +155,7 @@ export function AdminNewsTableActions({
         {status === "pending_review" && (
           <Link
             href={`/admin/approvals/${articleId}`}
-            className="rounded bg-[#121212] px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-[#C8102E]"
+            className="rounded bg-[#101010] px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-[#D71920]"
           >
             Review
           </Link>
@@ -182,7 +182,7 @@ export function AdminNewsTableActions({
               type="button"
               disabled={isPending}
               onClick={() => setShowSchedule((prev) => !prev)}
-              className="rounded border border-zinc-200 bg-[#F4F4F5] px-2.5 py-1 text-xs font-bold text-[#121212] transition-colors hover:border-[#C8102E] hover:text-[#C8102E]"
+              className="rounded border border-zinc-200 bg-[#F4F4F5] px-2.5 py-1 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
             >
               Schedule
             </button>
@@ -194,7 +194,7 @@ export function AdminNewsTableActions({
             <Link
               href={`/te/news/${slug}`}
               target="_blank"
-              className="rounded border border-zinc-200 bg-[#F4F4F5] px-2.5 py-1 text-xs font-bold text-[#121212] transition-colors hover:border-[#C8102E] hover:text-[#C8102E]"
+              className="rounded border border-zinc-200 bg-[#F4F4F5] px-2.5 py-1 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
             >
               Live
             </Link>
@@ -236,8 +236,8 @@ export function AdminNewsTableActions({
           onClick={() => runLifecycle("toggle_lead")}
           className={
             isLead
-              ? "rounded bg-[#C8102E] px-2.5 py-1 text-xs font-bold text-white"
-              : "rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-600 hover:border-[#C8102E] hover:text-[#C8102E]"
+              ? "rounded bg-[#D71920] px-2.5 py-1 text-xs font-bold text-white"
+              : "rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-600 hover:border-[#D71920] hover:text-[#D71920]"
           }
         >
           {isLead ? "Lead ★" : "Set Lead"}
@@ -249,8 +249,8 @@ export function AdminNewsTableActions({
           onClick={() => runLifecycle("toggle_supporting")}
           className={
             isSupporting
-              ? "rounded bg-[#121212] px-2.5 py-1 text-xs font-bold text-white"
-              : "rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-600 hover:border-[#121212] hover:text-[#121212]"
+              ? "rounded bg-[#101010] px-2.5 py-1 text-xs font-bold text-white"
+              : "rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-600 hover:border-[#101010] hover:text-[#101010]"
           }
         >
           {isSupporting ? "Supporting ★" : "Supporting"}
@@ -261,7 +261,7 @@ export function AdminNewsTableActions({
             type="button"
             disabled={isPending}
             onClick={() => runLifecycle("archive")}
-            className="rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-600 hover:border-zinc-800 hover:text-[#121212] disabled:opacity-50"
+            className="rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-600 hover:border-zinc-800 hover:text-[#101010] disabled:opacity-50"
           >
             Archive
           </button>
@@ -271,7 +271,7 @@ export function AdminNewsTableActions({
           type="button"
           disabled={isPending}
           onClick={() => runLifecycle("delete")}
-          className="inline-flex items-center gap-1 rounded border border-[#C8102E]/40 bg-white px-2.5 py-1 text-xs font-bold text-[#C8102E] transition-colors hover:bg-[#C8102E] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center gap-1 rounded border border-[#D71920]/40 bg-white px-2.5 py-1 text-xs font-bold text-[#D71920] transition-colors hover:bg-[#D71920] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isPending && activeAction === "delete" && (
             <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
@@ -288,13 +288,13 @@ export function AdminNewsTableActions({
             type="datetime-local"
             value={scheduledFor}
             onChange={(e) => setScheduledFor(e.target.value)}
-            className="rounded border border-zinc-200 bg-white px-2 py-1 text-xs text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+            className="rounded border border-zinc-200 bg-white px-2 py-1 text-xs text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
           />
           <button
             type="button"
             disabled={isPending || !scheduledFor}
             onClick={() => runPublish("schedule")}
-            className="rounded bg-[#121212] px-2.5 py-1 text-xs font-bold text-white hover:bg-[#C8102E] disabled:opacity-50"
+            className="rounded bg-[#101010] px-2.5 py-1 text-xs font-bold text-white hover:bg-[#D71920] disabled:opacity-50"
           >
             Confirm Schedule
           </button>
@@ -302,7 +302,7 @@ export function AdminNewsTableActions({
       )}
 
       {errorText && (
-        <p className="text-xs font-medium text-[#C8102E]">{errorText}</p>
+        <p className="text-xs font-medium text-[#D71920]">{errorText}</p>
       )}
     </div>
   );

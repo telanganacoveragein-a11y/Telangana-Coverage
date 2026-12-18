@@ -104,7 +104,7 @@ export default async function SearchPage({
   };
 
   return (
-    <div className="mx-auto w-full max-w-[1320px] space-y-6 px-4 py-5 sm:space-y-8 sm:px-6 sm:py-7 lg:px-8">
+    <div className="mx-auto w-full max-w-[72rem] space-y-6 px-3 py-5 sm:space-y-8 sm:px-4 sm:py-7">
       <div className="border-b-2 border-tc-red pb-5">
         <h1 className="text-2xl font-extrabold uppercase tracking-tight text-tc-black sm:text-3xl">
           Search News

@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-tc-red: #C8102E;
-  --color-tc-red-dark: #9E0B22;
-  --color-tc-black: #121212;
+  --color-tc-red: #D71920;
+  --color-tc-red-dark: #B0141A;
+  --color-tc-black: #101010;
   --color-tc-white: #FFFFFF;
   --color-tc-surface: #F4F4F5;
   --color-tc-ink-muted: #3F3F46;
@@ -17,13 +17,17 @@
   --font-telugu-heading: var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif;
 }
 
-html,
+html {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   max-width: 100%;
   overflow-x: clip;
-  background-color: var(--color-tc-white);
-  color: var(--color-tc-black);
   font-family: var(--font-source-sans-3), var(--font-ibm-plex-sans), system-ui, sans-serif;
+  color: #111827;
+  background: #ffffff;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -38,14 +42,8 @@ body {
 }
 
 /* Telugu Body / Excerpts: Mandali with Mallanna & Source Sans 3 fallbacks */
-.font-telugu,
-article.font-telugu p,
-.article-body p,
-.tc-article-prose,
-.article-body {
+.font-telugu {
   font-family: var(--font-mandali), var(--font-mallanna), var(--font-source-sans-3), sans-serif;
-  font-weight: 400;
-  line-height: 1.9;
 }
 
 :where(p[lang="te"], span[lang="te"], a[lang="te"]) {
@@ -53,11 +51,11 @@ article.font-telugu p,
 }
 
 /* Telugu Headlines: Ramabhadra with Mandali & Mallanna fallbacks (prevents matra/vattulu clipping) */
-.font-telugu-heading,
 h1.font-telugu,
 h2.font-telugu,
 h3.font-telugu,
 h4.font-telugu,
+.font-telugu-heading,
 h1[lang="te"],
 h2[lang="te"],
 h3[lang="te"],
@@ -148,132 +146,114 @@ h3.line-clamp-3 {
 }
 
 /* Article Body Typography Scaling (A- / A / A+) & Telugu Readability */
-.tc-article-prose,
-.article-body {
+#article-body,
+.article-body,
+.tc-article-prose {
   font-family: var(--font-mandali), var(--font-mallanna), var(--font-source-sans-3), sans-serif;
-  color: #111827;
-  letter-spacing: 0.01em;
-}
-
-.tc-article-prose[data-font-scale="sm"] {
-  font-size: 1rem;
-}
-
-.tc-article-prose[data-font-scale="md"] {
   font-size: 1.125rem;
+  line-height: 1.75;
+  color: #111827;
 }
 
 @media (min-width: 768px) {
-  .tc-article-prose[data-font-scale="md"] {
+  #article-body,
+  .article-body,
+  .tc-article-prose {
     font-size: 1.3rem;
   }
 }
 
-.tc-article-prose[data-font-scale="lg"] {
+.tc-article-prose[data-font-scale="sm"],
+#article-body[data-font-scale="sm"] {
+  font-size: 1rem;
+}
+
+.tc-article-prose[data-font-scale="md"],
+#article-body[data-font-scale="md"] {
+  font-size: 1.125rem;
+}
+
+@media (min-width: 768px) {
+  .tc-article-prose[data-font-scale="md"],
+  #article-body[data-font-scale="md"] {
+    font-size: 1.3rem;
+  }
+}
+
+.tc-article-prose[data-font-scale="lg"],
+#article-body[data-font-scale="lg"] {
   font-size: 1.375rem;
 }
 
-.tc-article-prose[data-font-scale="xl"] {
+.tc-article-prose[data-font-scale="xl"],
+#article-body[data-font-scale="xl"] {
   font-size: 1.5rem;
 }
 
 @media (min-width: 768px) {
-  .tc-article-prose[data-font-scale="lg"] {
+  .tc-article-prose[data-font-scale="lg"],
+  #article-body[data-font-scale="lg"] {
     font-size: 1.45rem;
   }
 
-  .tc-article-prose[data-font-scale="xl"] {
+  .tc-article-prose[data-font-scale="xl"],
+  #article-body[data-font-scale="xl"] {
     font-size: 1.6rem;
   }
 }
 
+#article-body p,
+#article-body li,
+#article-body span,
+#article-body div,
 .article-body p,
-.tc-article-prose p,
-article.font-telugu p,
-article .tc-article-prose p {
-  font-family: var(--font-mandali), var(--font-mallanna), var(--font-source-sans-3), sans-serif;
-  font-weight: 400;
-  font-size: 1.125rem;
-  color: #111827;
-  line-height: 1.9;
-  letter-spacing: 0.01em;
+.tc-article-prose p {
+  font-size: inherit !important;
+  font-family: inherit !important;
+  line-height: inherit;
+}
+
+#article-body p,
+.article-body p,
+.tc-article-prose p {
   margin-bottom: 1.25rem;
-  padding-bottom: 0.1em;
 }
 
-@media (min-width: 768px) {
-  .article-body p,
-  .tc-article-prose p,
-  article.font-telugu p,
-  article .tc-article-prose p {
-    font-size: 1.3rem;
-  }
-}
-
-.tc-article-prose[data-font-scale="sm"] p {
-  font-size: 1rem;
-}
-
-.tc-article-prose[data-font-scale="lg"] p {
-  font-size: 1.375rem;
-}
-
-.tc-article-prose[data-font-scale="xl"] p {
-  font-size: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .tc-article-prose[data-font-scale="lg"] p {
-    font-size: 1.45rem;
-  }
-
-  .tc-article-prose[data-font-scale="xl"] p {
-    font-size: 1.6rem;
-  }
-}
-
-.tc-article-prose p:last-child,
+#article-body p:last-child,
 .article-body p:last-child,
-article.font-telugu p:last-child,
-article .tc-article-prose p:last-child {
+.tc-article-prose p:last-child {
   margin-bottom: 0;
 }
 
-.tc-article-prose h2,
-.tc-article-prose h3,
-.article-body h2,
-.article-body h3,
-article .tc-article-prose h2,
-article .tc-article-prose h3 {
-  font-family: var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif;
-  margin-top: 1.75rem;
-  margin-bottom: 0.65rem;
-  font-weight: 400;
-  -webkit-text-stroke: 0;
-  letter-spacing: 0.005em;
-  line-height: 1.42;
-  padding-bottom: 0.1em;
-  color: #b45309;
-}
-
-.dark .tc-article-prose,
-.dark .article-body,
-.dark .tc-article-prose p,
-.dark .article-body p,
-.dark article.font-telugu p,
-.dark article .tc-article-prose p {
-  color: #e5e7eb;
-}
-
-.tc-article-prose strong,
-.tc-article-prose b,
+#article-body strong,
+#article-body b,
 .article-body strong,
-.article-body b {
+.article-body b,
+.tc-article-prose strong,
+.tc-article-prose b {
   font-weight: 700;
 }
 
-[lang="te"] .tc-article-prose {
-  line-height: 1.9;
+#article-body h2,
+#article-body h3,
+.article-body h2,
+.article-body h3,
+.tc-article-prose h2,
+.tc-article-prose h3 {
+  font-family: var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif;
+  font-weight: 400;
+  line-height: 1.35;
+  margin-top: 1.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.dark #article-body,
+.dark .tc-article-prose,
+.dark .article-body,
+.dark #article-body p,
+.dark .tc-article-prose p,
+.dark .article-body p {
+  color: #e5e7eb;
 }
 
 /* Prevent browser synthetic-bold distortion on Telugu glyphs beyond loaded 700 weight */
@@ -305,7 +285,7 @@ article .tc-article-prose h3 {
   font-size: 1.25rem;
   font-weight: 800;
   line-height: 1.35;
-  color: #121212;
+  color: #101010;
 }
 
 .tc-wysiwyg-editor h3 {
@@ -313,7 +293,7 @@ article .tc-article-prose h3 {
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.4;
-  color: #121212;
+  color: #101010;
 }
 
 [lang="te"] .tc-wysiwyg-editor h2,
@@ -351,7 +331,7 @@ article .tc-article-prose h3 {
   background-color: var(--color-tc-surface);
   padding: 0.75rem 1rem;
   font-style: italic;
-  color: #121212;
+  color: #101010;
 }
 
 .tc-wysiwyg-editor blockquote p + p {
@@ -391,6 +371,6 @@ article .tc-article-prose h3 {
   font-weight: 600;
   color: var(--color-tc-red);
   text-decoration: underline;
-  text-decoration-color: rgba(200, 16, 46, 0.4);
+  text-decoration-color: rgba(215, 25, 32, 0.4);
   text-underline-offset: 2px;
 }

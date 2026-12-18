@@ -59,16 +59,16 @@ export function NewsroomShell({
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F4F4F5] text-[#121212]">
+    <div className="flex min-h-screen flex-col bg-[#F4F4F5] text-[#101010]">
       <HtmlLangSync locale="en" />
-      {/* Top Command Header (#121212 Neutral Charcoal) */}
-      <header className="sticky top-0 z-40 border-b-2 border-[#C8102E] bg-[#121212] text-white">
+      {/* Top Command Header (#101010 Neutral Charcoal) */}
+      <header className="sticky top-0 z-40 border-b-2 border-[#D71920] bg-[#101010] text-white">
         <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3 sm:gap-4">
             <Link
               href={dashboardHref}
               prefetch={true}
-              className="flex min-w-0 items-center gap-3 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8102E]"
+              className="flex min-w-0 items-center gap-3 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]"
             >
               <div className="shrink-0 rounded-sm bg-white px-2.5 py-1">
                 <Image
@@ -94,7 +94,7 @@ export function NewsroomShell({
             </Link>
 
             <span className="hidden items-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-100 md:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C8102E]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D71920]" />
               {roleLabel}
             </span>
           </div>
@@ -119,7 +119,7 @@ export function NewsroomShell({
 
             <Link
               href="/te"
-              className="inline-flex min-h-[36px] items-center rounded border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-100 transition-colors hover:border-[#C8102E] hover:text-white"
+              className="inline-flex min-h-[36px] items-center rounded border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-100 transition-colors hover:border-[#D71920] hover:text-white"
             >
               View Live Site
             </Link>
@@ -127,7 +127,7 @@ export function NewsroomShell({
             <form action={signOutAction}>
               <SubmitButton
                 pendingLabel="Signing out..."
-                className="inline-flex min-h-[36px] items-center rounded border border-[#C8102E]/60 bg-[#C8102E] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#9E0B22]"
+                className="inline-flex min-h-[36px] items-center rounded border border-[#D71920]/60 bg-[#D71920] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#B0141A]"
               >
                 Sign Out
               </SubmitButton>
@@ -138,7 +138,7 @@ export function NewsroomShell({
         {/* Mobile / Tablet Role Strip */}
         <div className="flex items-center justify-between border-t border-zinc-800 px-4 py-1.5 text-[11px] text-zinc-300 md:hidden">
           <span className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-zinc-100">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#C8102E]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#D71920]" />
             {roleLabel}
           </span>
           <span className="truncate pl-3 text-zinc-400">
@@ -162,8 +162,8 @@ export function NewsroomShell({
               className={cn(
                 "inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap border-b-2 px-3 py-2 text-xs transition-colors",
                 isActive
-                  ? "border-[#C8102E] bg-[#C8102E]/10 font-bold text-[#C8102E]"
-                  : "border-transparent font-medium text-zinc-600 hover:bg-zinc-50 hover:text-[#121212]"
+                  ? "border-[#D71920] bg-[#D71920]/10 font-bold text-[#D71920]"
+                  : "border-transparent font-medium text-zinc-600 hover:bg-zinc-50 hover:text-[#101010]"
               )}
             >
               {item.label}
@@ -179,7 +179,7 @@ export function NewsroomShell({
             <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
               {sidebarLabel || roleLabel}
             </p>
-            <p className="mt-0.5 text-xs font-bold text-[#121212]">
+            <p className="mt-0.5 text-xs font-bold text-[#101010]">
               {portalTitle}
             </p>
           </div>
@@ -198,8 +198,8 @@ export function NewsroomShell({
                   className={cn(
                     "flex items-center border-l-4 px-3 py-2.5 text-sm transition-colors",
                     isActive
-                      ? "border-[#C8102E] bg-[#C8102E]/10 font-bold text-[#C8102E]"
-                      : "border-transparent font-medium text-zinc-700 hover:bg-zinc-50 hover:text-[#121212]"
+                      ? "border-[#D71920] bg-[#D71920]/10 font-bold text-[#D71920]"
+                      : "border-transparent font-medium text-zinc-700 hover:bg-zinc-50 hover:text-[#101010]"
                   )}
                 >
                   {item.label}
@@ -213,13 +213,13 @@ export function NewsroomShell({
               name={profile.full_name}
               avatarUrl={profile.avatar_url}
               size="sm"
-              className="h-9 w-9 border-zinc-300 bg-white text-xs text-[#C8102E]"
+              className="h-9 w-9 border-zinc-300 bg-white text-xs text-[#D71920]"
             />
             <div className="min-w-0 flex-1">
               <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
                 Signed In As
               </p>
-              <p className="truncate text-sm font-bold text-[#121212]">
+              <p className="truncate text-sm font-bold text-[#101010]">
                 {profile.full_name}
               </p>
               <p className="truncate text-xs text-zinc-600">

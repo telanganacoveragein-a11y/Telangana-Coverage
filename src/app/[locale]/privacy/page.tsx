@@ -65,7 +65,7 @@ export default async function PrivacyPolicyPage({
   const pageTitle = "Privacy Policy";
 
   return (
-    <div className="mx-auto w-full max-w-[1320px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="mx-auto w-full max-w-[72rem] px-3 py-6 sm:px-4 sm:py-8">
       <div className="max-w-4xl space-y-6 sm:space-y-8">
         <BreadcrumbJsonLd
           items={[

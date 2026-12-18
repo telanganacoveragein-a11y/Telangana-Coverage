@@ -99,8 +99,8 @@ export function DistrictsManager({ districts }: DistrictsManagerProps) {
   return (
     <div className="space-y-6">
       <div className="border-b border-zinc-200 pb-4">
-        <div className="border-l-4 border-[#C8102E] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#121212] sm:text-2xl">
+        <div className="border-l-4 border-[#D71920] pl-3">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
             Telangana 33 Districts Governance
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
@@ -117,7 +117,7 @@ export function DistrictsManager({ districts }: DistrictsManagerProps) {
             "rounded border px-4 py-3 text-sm font-medium",
             banner.type === "success"
               ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-              : "border-[#C8102E]/40 bg-[#C8102E]/10 text-[#C8102E]"
+              : "border-[#D71920]/40 bg-[#D71920]/10 text-[#D71920]"
           )}
         >
           {banner.text}
@@ -144,7 +144,7 @@ export function DistrictsManager({ districts }: DistrictsManagerProps) {
                   const isEditing = editingId === dist.id;
                   return (
                     <tr key={dist.id} className="hover:bg-zinc-50">
-                      <td className="px-4 py-3 text-xs font-bold tabular-nums text-[#121212]">
+                      <td className="px-4 py-3 text-xs font-bold tabular-nums text-[#101010]">
                         {isEditing ? (
                           <input
                             type="number"
@@ -153,19 +153,19 @@ export function DistrictsManager({ districts }: DistrictsManagerProps) {
                             onChange={(e) =>
                               setEditOrder(Number(e.target.value))
                             }
-                            className="w-14 rounded border border-zinc-200 bg-white px-2 py-1 text-xs focus:border-[#C8102E] focus:outline-none"
+                            className="w-14 rounded border border-zinc-200 bg-white px-2 py-1 text-xs focus:border-[#D71920] focus:outline-none"
                           />
                         ) : (
                           dist.display_order
                         )}
                       </td>
-                      <td className="px-4 py-3 font-semibold text-[#121212]">
+                      <td className="px-4 py-3 font-semibold text-[#101010]">
                         {isEditing ? (
                           <input
                             type="text"
                             value={editNameEn}
                             onChange={(e) => setEditNameEn(e.target.value)}
-                            className="w-full rounded border border-zinc-200 bg-white px-2 py-1 text-xs focus:border-[#C8102E] focus:outline-none"
+                            className="w-full rounded border border-zinc-200 bg-white px-2 py-1 text-xs focus:border-[#D71920] focus:outline-none"
                           />
                         ) : (
                           dist.name_en
@@ -178,7 +178,7 @@ export function DistrictsManager({ districts }: DistrictsManagerProps) {
                             lang="te"
                             value={editNameTe}
                             onChange={(e) => setEditNameTe(e.target.value)}
-                            className="w-full rounded border border-zinc-200 bg-white px-2 py-1 text-xs focus:border-[#C8102E] focus:outline-none"
+                            className="w-full rounded border border-zinc-200 bg-white px-2 py-1 text-xs focus:border-[#D71920] focus:outline-none"
                           />
                         ) : (
                           dist.name_te
@@ -192,13 +192,13 @@ export function DistrictsManager({ districts }: DistrictsManagerProps) {
                             onChange={(e) =>
                               setEditSlug(e.target.value.toLowerCase())
                             }
-                            className="w-full rounded border border-zinc-200 bg-white px-2 py-1 text-xs focus:border-[#C8102E] focus:outline-none"
+                            className="w-full rounded border border-zinc-200 bg-white px-2 py-1 text-xs focus:border-[#D71920] focus:outline-none"
                           />
                         ) : (
                           dist.slug
                         )}
                       </td>
-                      <td className="px-4 py-3 text-xs font-bold tabular-nums text-[#121212]">
+                      <td className="px-4 py-3 text-xs font-bold tabular-nums text-[#101010]">
                         {dist.articleCount}
                       </td>
                       <td className="px-4 py-3">
@@ -238,7 +238,7 @@ export function DistrictsManager({ districts }: DistrictsManagerProps) {
                             <button
                               type="button"
                               onClick={() => setEditingId(null)}
-                              className="rounded border border-zinc-200 px-2.5 py-1 text-xs font-bold text-[#121212]"
+                              className="rounded border border-zinc-200 px-2.5 py-1 text-xs font-bold text-[#101010]"
                             >
                               Cancel
                             </button>
@@ -247,7 +247,7 @@ export function DistrictsManager({ districts }: DistrictsManagerProps) {
                           <button
                             type="button"
                             onClick={() => startEdit(dist)}
-                            className="rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-bold text-[#121212] hover:border-[#C8102E] hover:text-[#C8102E]"
+                            className="rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-bold text-[#101010] hover:border-[#D71920] hover:text-[#D71920]"
                           >
                             Edit
                           </button>

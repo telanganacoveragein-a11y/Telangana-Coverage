@@ -71,7 +71,7 @@ export function WhatsAppChannelBanner({
               <span className="inline-block rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">
                 WHATSAPP COMMUNITY
               </span>
-              <h2 className="mt-1 text-sm font-extrabold leading-snug text-[#121212]">
+              <h2 className="mt-1 text-sm font-extrabold leading-snug text-[#101010]">
                 Get Instant Telangana News on WhatsApp
               </h2>
             </div>

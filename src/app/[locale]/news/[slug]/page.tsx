@@ -317,7 +317,7 @@ export default async function ArticleDetailPage({
   };
 
   return (
-    <div className="mx-auto w-full max-w-[1320px] px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
+    <div className="mx-auto w-full max-w-[72rem] px-3 py-5 sm:px-4 sm:py-7">
       <BreadcrumbJsonLd
         items={[
           { name: "Home", path: `/${locale}` },
@@ -555,7 +555,7 @@ export default async function ArticleDetailPage({
               <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white">
                 <WhatsAppLineIcon className="h-5 w-5" />
               </span>
-              <p className="text-sm font-bold text-[#121212]">
+              <p className="text-sm font-bold text-[#101010]">
                 Follow Telangana Coverage on WhatsApp for instant district alerts
               </p>
             </div>

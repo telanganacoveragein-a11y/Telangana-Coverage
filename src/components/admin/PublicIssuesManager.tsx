@@ -131,8 +131,8 @@ export function PublicIssuesManager({
   return (
     <div className="space-y-6">
       <div className="border-b border-zinc-200 pb-4">
-        <div className="border-l-4 border-[#C8102E] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#121212] sm:text-2xl">
+        <div className="border-l-4 border-[#D71920] pl-3">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
             Public Issues Console
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
@@ -148,7 +148,7 @@ export function PublicIssuesManager({
           className={cn(
             "rounded border px-4 py-3 text-sm font-medium",
             banner.type === "error"
-              ? "border-[#C8102E]/40 bg-[#C8102E]/10 text-[#C8102E]"
+              ? "border-[#D71920]/40 bg-[#D71920]/10 text-[#D71920]"
               : "border-emerald-300 bg-emerald-50 text-emerald-800"
           )}
         >
@@ -171,8 +171,8 @@ export function PublicIssuesManager({
               className={cn(
                 "rounded border px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors",
                 isActive
-                  ? "border-[#121212] bg-[#121212] text-white"
-                  : "border-zinc-200 bg-white text-zinc-700 hover:border-[#C8102E] hover:text-[#C8102E]"
+                  ? "border-[#101010] bg-[#101010] text-white"
+                  : "border-zinc-200 bg-white text-zinc-700 hover:border-[#D71920] hover:text-[#D71920]"
               )}
             >
               {filter.label}
@@ -198,7 +198,7 @@ export function PublicIssuesManager({
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-100 pb-3">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded bg-[#121212] px-2.5 py-0.5 font-mono text-xs font-bold text-[#FACC15]">
+                      <span className="rounded bg-[#101010] px-2.5 py-0.5 font-mono text-xs font-bold text-[#FACC15]">
                         {item.tracking_id}
                       </span>
                       <span
@@ -209,7 +209,7 @@ export function PublicIssuesManager({
                       >
                         {statusMeta.labelEn} ({statusMeta.labelTe})
                       </span>
-                      <span className="text-xs font-semibold text-[#C8102E]">
+                      <span className="text-xs font-semibold text-[#D71920]">
                         {item.district
                           ? `${item.district.name_en} (${item.district.name_te})`
                           : "Telangana"}{" "}
@@ -217,7 +217,7 @@ export function PublicIssuesManager({
                       </span>
                     </div>
 
-                    <h2 lang="te" className="text-base font-bold text-[#121212]">
+                    <h2 lang="te" className="text-base font-bold text-[#101010]">
                       {item.title}
                     </h2>
 
@@ -246,7 +246,7 @@ export function PublicIssuesManager({
                     type="button"
                     disabled={isPending}
                     onClick={() => handleDelete(item.id, item.tracking_id)}
-                    className="rounded border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-bold text-[#C8102E] hover:bg-red-100 disabled:opacity-50"
+                    className="rounded border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-bold text-[#D71920] hover:bg-red-100 disabled:opacity-50"
                   >
                     Delete
                   </button>
@@ -298,7 +298,7 @@ export function PublicIssuesManager({
                           status: e.target.value as PublicIssueStatus,
                         })
                       }
-                      className="mt-1 w-full rounded border border-zinc-300 bg-white px-2.5 py-2 text-xs font-semibold text-[#121212] focus:border-[#C8102E] focus:outline-none"
+                      className="mt-1 w-full rounded border border-zinc-300 bg-white px-2.5 py-2 text-xs font-semibold text-[#101010] focus:border-[#D71920] focus:outline-none"
                     >
                       {PUBLIC_ISSUE_STATUSES.map((st) => (
                         <option key={st} value={st}>
@@ -324,7 +324,7 @@ export function PublicIssuesManager({
                         setDraftField(item, { adminNote: e.target.value })
                       }
                       placeholder="Add public status note in Telugu or English..."
-                      className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-xs text-[#121212] focus:border-[#C8102E] focus:outline-none"
+                      className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-xs text-[#101010] focus:border-[#D71920] focus:outline-none"
                     />
                   </div>
 
@@ -332,7 +332,7 @@ export function PublicIssuesManager({
                     type="button"
                     disabled={isPending}
                     onClick={() => handleSave(item)}
-                    className="inline-flex h-9 items-center justify-center rounded bg-[#C8102E] px-4 text-xs font-bold text-white transition-colors hover:bg-[#9E0B22] disabled:opacity-50"
+                    className="inline-flex h-9 items-center justify-center rounded bg-[#D71920] px-4 text-xs font-bold text-white transition-colors hover:bg-[#B0141A] disabled:opacity-50"
                   >
                     Save Update
                   </button>

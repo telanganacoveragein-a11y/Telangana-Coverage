@@ -110,7 +110,7 @@ export function OwnerProfileForm({ initialProfile }: OwnerProfileFormProps) {
   }
 
   const inputClass =
-    "mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] transition-colors focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20";
+    "mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20";
 
   return (
     <form
@@ -118,8 +118,8 @@ export function OwnerProfileForm({ initialProfile }: OwnerProfileFormProps) {
       className="space-y-6 rounded border border-zinc-200 bg-white p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-200 pb-4">
-        <div className="border-l-4 border-[#C8102E] pl-3">
-          <h2 className="text-lg font-extrabold uppercase tracking-wide text-[#121212]">
+        <div className="border-l-4 border-[#D71920] pl-3">
+          <h2 className="text-lg font-extrabold uppercase tracking-wide text-[#101010]">
             Editor-in-Chief / Owner Profile
           </h2>
           <p className="mt-0.5 text-xs text-zinc-600">
@@ -140,7 +140,7 @@ export function OwnerProfileForm({ initialProfile }: OwnerProfileFormProps) {
             "rounded border px-4 py-3 text-sm font-medium",
             banner.type === "success"
               ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-              : "border-[#C8102E]/40 bg-[#C8102E]/10 text-[#C8102E]"
+              : "border-[#D71920]/40 bg-[#D71920]/10 text-[#D71920]"
           )}
         >
           {banner.text}
@@ -159,7 +159,7 @@ export function OwnerProfileForm({ initialProfile }: OwnerProfileFormProps) {
         </div>
 
         <div className="min-w-0 flex-1 space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#121212]">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#101010]">
             Profile Photo
           </p>
           <p className="text-xs text-zinc-600">
@@ -167,7 +167,7 @@ export function OwnerProfileForm({ initialProfile }: OwnerProfileFormProps) {
             bar and article bylines.
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded bg-[#121212] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#C8102E]">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded bg-[#101010] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#D71920]">
               {uploadingAvatar && (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
               )}
@@ -191,7 +191,7 @@ export function OwnerProfileForm({ initialProfile }: OwnerProfileFormProps) {
                 type="button"
                 disabled={uploadingAvatar || isPending}
                 onClick={() => setAvatarUrl("")}
-                className="rounded border border-zinc-300 bg-white px-3 py-1.5 text-xs font-bold text-[#121212] hover:border-[#C8102E] hover:text-[#C8102E] disabled:opacity-50"
+                className="rounded border border-zinc-300 bg-white px-3 py-1.5 text-xs font-bold text-[#101010] hover:border-[#D71920] hover:text-[#D71920] disabled:opacity-50"
               >
                 Remove Photo
               </button>
@@ -204,7 +204,7 @@ export function OwnerProfileForm({ initialProfile }: OwnerProfileFormProps) {
         <div>
           <label
             htmlFor="owner-fullname"
-            className="block text-xs font-bold uppercase tracking-wider text-[#121212]"
+            className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
           >
             Full Name (English) *
           </label>
@@ -222,7 +222,7 @@ export function OwnerProfileForm({ initialProfile }: OwnerProfileFormProps) {
         <div>
           <label
             htmlFor="owner-fullname-te"
-            className="block text-xs font-bold uppercase tracking-wider text-[#121212]"
+            className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
           >
             Full Name (Telugu)
           </label>
@@ -240,7 +240,7 @@ export function OwnerProfileForm({ initialProfile }: OwnerProfileFormProps) {
         <div className="sm:col-span-2 lg:col-span-1">
           <label
             htmlFor="owner-designation"
-            className="block text-xs font-bold uppercase tracking-wider text-[#121212]"
+            className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
           >
             Designation / Title
           </label>
@@ -259,7 +259,7 @@ export function OwnerProfileForm({ initialProfile }: OwnerProfileFormProps) {
         <button
           type="submit"
           disabled={isPending || uploadingAvatar}
-          className="inline-flex items-center gap-1.5 rounded bg-[#C8102E] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#9E0B22] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isPending && (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

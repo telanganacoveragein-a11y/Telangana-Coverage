@@ -165,8 +165,8 @@ export function BreakingNewsManager({
   return (
     <div className="space-y-6">
       <div className="border-b border-zinc-200 pb-4">
-        <div className="border-l-4 border-[#C8102E] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#121212] sm:text-2xl">
+        <div className="border-l-4 border-[#D71920] pl-3">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
             Breaking News Ticker
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
@@ -183,7 +183,7 @@ export function BreakingNewsManager({
             "rounded border px-4 py-3 text-sm font-medium",
             banner.type === "success"
               ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-              : "border-[#C8102E]/40 bg-[#C8102E]/10 text-[#C8102E]"
+              : "border-[#D71920]/40 bg-[#D71920]/10 text-[#D71920]"
           )}
         >
           {banner.text}
@@ -196,14 +196,14 @@ export function BreakingNewsManager({
         className="space-y-5 rounded border border-zinc-200 bg-white p-5"
       >
         <div className="flex items-center justify-between border-b border-zinc-200 pb-3">
-          <h2 className="border-l-4 border-[#C8102E] pl-3 text-sm font-bold uppercase tracking-wide text-[#121212]">
+          <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
             {editingId ? "Edit Breaking News Item" : "Add Breaking News Ticker"}
           </h2>
           {editingId && (
             <button
               type="button"
               onClick={resetForm}
-              className="text-xs font-bold text-[#C8102E] hover:underline"
+              className="text-xs font-bold text-[#D71920] hover:underline"
             >
               Cancel Edit
             </button>
@@ -212,7 +212,7 @@ export function BreakingNewsManager({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Telugu Ticker Headline *
             </label>
             <input
@@ -222,12 +222,12 @@ export function BreakingNewsManager({
               value={headlineTe}
               onChange={(e) => setHeadlineTe(e.target.value)}
               placeholder="బ్రేకింగ్ న్యూస్ తెలుగు శీర్షిక..."
-              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               English Ticker Headline *
             </label>
             <input
@@ -236,20 +236,20 @@ export function BreakingNewsManager({
               value={headlineEn}
               onChange={(e) => setHeadlineEn(e.target.value)}
               placeholder="Breaking news English headline..."
-              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Link Published Article
             </label>
             <select
               value={articleId}
               onChange={(e) => setArticleId(e.target.value)}
-              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
             >
               <option value="">-- No linked story --</option>
               {publishedArticles.map((a) => (
@@ -261,7 +261,7 @@ export function BreakingNewsManager({
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Priority (Higher = First)
             </label>
             <input
@@ -270,42 +270,42 @@ export function BreakingNewsManager({
               max={999}
               value={priority}
               onChange={(e) => setPriority(Number(e.target.value))}
-              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Starts At (Optional)
             </label>
             <input
               type="datetime-local"
               value={startsAt}
               onChange={(e) => setStartsAt(e.target.value)}
-              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Ends / Expires At (Optional)
             </label>
             <input
               type="datetime-local"
               value={endsAt}
               onChange={(e) => setEndsAt(e.target.value)}
-              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
             />
           </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <label className="flex items-center gap-2 text-sm font-medium text-[#121212]">
+          <label className="flex items-center gap-2 text-sm font-medium text-[#101010]">
             <input
               type="checkbox"
               checked={isActive}
               onChange={(e) => setIsActive(e.target.checked)}
-              className="h-4 w-4 accent-[#C8102E]"
+              className="h-4 w-4 accent-[#D71920]"
             />
             <span>Active on Public Ticker</span>
           </label>
@@ -313,7 +313,7 @@ export function BreakingNewsManager({
           <button
             type="submit"
             disabled={isPending}
-            className="rounded bg-[#C8102E] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#9E0B22] disabled:opacity-60"
+            className="rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:opacity-60"
           >
             {isPending
               ? "Saving..."
@@ -341,11 +341,11 @@ export function BreakingNewsManager({
               <tbody className="divide-y divide-zinc-200">
                 {items.map((item) => (
                   <tr key={item.id} className="hover:bg-zinc-50">
-                    <td className="px-4 py-3 text-xs font-extrabold tabular-nums text-[#121212]">
+                    <td className="px-4 py-3 text-xs font-extrabold tabular-nums text-[#101010]">
                       {item.priority}
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-[#121212]">
+                      <p className="font-semibold text-[#101010]">
                         {item.text_en}
                       </p>
                       <p className="mt-0.5 text-xs text-zinc-600" lang="te">
@@ -385,7 +385,7 @@ export function BreakingNewsManager({
                       <button
                         type="button"
                         onClick={() => startEdit(item)}
-                        className="rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-bold text-[#121212] hover:border-[#121212]"
+                        className="rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-bold text-[#101010] hover:border-[#101010]"
                       >
                         Edit
                       </button>
@@ -393,7 +393,7 @@ export function BreakingNewsManager({
                         type="button"
                         disabled={isPending}
                         onClick={() => handleDelete(item)}
-                        className="rounded border border-[#C8102E]/40 bg-white px-2.5 py-1 text-xs font-bold text-[#C8102E] hover:bg-[#C8102E] hover:text-white"
+                        className="rounded border border-[#D71920]/40 bg-white px-2.5 py-1 text-xs font-bold text-[#D71920] hover:bg-[#D71920] hover:text-white"
                       >
                         Delete
                       </button>

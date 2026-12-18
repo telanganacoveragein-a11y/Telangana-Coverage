@@ -153,7 +153,44 @@ export default async function HomePage({
   const telanganaStories = homepageData.categoryStories.telangana;
   const telanganaLead = telanganaStories[0] ?? null;
   const telanganaMore = telanganaStories.slice(1);
-  const localNewsStories = homepageData.categoryStories["local-news"].slice(0, 4);
+
+  const localNewsPool = [...homepageData.categoryStories["local-news"]];
+  const seenLocalIds = new Set(localNewsPool.map((item) => item.id));
+  if (localNewsPool.length < 4) {
+    const districtCandidates = [
+      ...homepageData.latestStories,
+      ...HOMEPAGE_CATEGORY_SLUGS.flatMap(
+        (slug) => homepageData.categoryStories[slug]
+      ),
+    ];
+    for (const candidate of districtCandidates) {
+      if (localNewsPool.length >= 4) break;
+      if (!candidate.district || seenLocalIds.has(candidate.id)) continue;
+      seenLocalIds.add(candidate.id);
+      localNewsPool.push(candidate);
+    }
+  }
+  const localNewsStories = localNewsPool.slice(0, 4);
+
+  const shownIds = new Set<string>([
+    ...homepageData.heroSlides.map((s) => s.id),
+    ...latestGridStories.map((s) => s.id),
+    ...localNewsStories.map((s) => s.id),
+  ]);
+  const moreNewsPool = [
+    ...homepageData.latestStories.slice(9),
+    ...HOMEPAGE_CATEGORY_SLUGS.flatMap(
+      (slug) => homepageData.categoryStories[slug]
+    ),
+  ];
+  const moreNewsStories = [];
+  for (const item of moreNewsPool) {
+    if (moreNewsStories.length >= 8) break;
+    if (shownIds.has(item.id)) continue;
+    shownIds.add(item.id);
+    moreNewsStories.push(item);
+  }
+
   const otherCategorySlugs = HOMEPAGE_CATEGORY_SLUGS.filter(
     (slug) =>
       slug !== "telangana" &&
@@ -162,14 +199,14 @@ export default async function HomePage({
   );
 
   return (
-    <div className="mx-auto w-full max-w-[1320px] space-y-6 px-4 py-5 sm:space-y-8 sm:px-6 sm:py-7 lg:px-8">
+    <div className="mx-auto w-full max-w-[72rem] space-y-6 px-3 py-5 sm:space-y-8 sm:px-4 sm:py-7">
       <h1 className="sr-only">
         Telangana Coverage — Latest Telangana Telugu News Across 33 Districts
       </h1>
-      {/* 1. Visible Top Leaderboard Ad Slot (renders editorial ad frame when unscheduled) */}
-      <AdSlot placement="homepage_hero_top" locale={locale} />
+      {/* Top Leaderboard Ad Slot (hidden cleanly when unscheduled) */}
+      <AdSlot placement="homepage_hero_top" locale={locale} hideWhenEmpty />
 
-      {/* 2. Original Split-Hero Bento & Editorial 2-Column Grid (~68% Main / ~32% Sidebar) */}
+      {/* Band 1: Split-Hero & Editorial 2-Column Grid (lg:col-span-8 + sticky lg:col-span-4) */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
         {/* Left Main Editorial Column (lg:col-span-8) */}
         <div className="min-w-0 space-y-6 sm:space-y-8 lg:col-span-8">
@@ -180,14 +217,14 @@ export default async function HomePage({
           />
 
           {/* LATEST 3-Column Story Grid */}
-          <section className="space-y-3.5">
-            <SectionHeader
-              title="LATEST"
-              href={`/${locale}/news`}
-              viewAllLabel="VIEW ALL"
-            />
-            {latestGridStories.length > 0 ? (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+          {latestGridStories.length > 0 && (
+            <section className="space-y-3.5">
+              <SectionHeader
+                title="LATEST"
+                href={`/${locale}/news`}
+                viewAllLabel="VIEW ALL"
+              />
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {latestGridStories.map((story) => (
                   <ArticleCard
                     key={story.id}
@@ -196,15 +233,11 @@ export default async function HomePage({
                   />
                 ))}
               </div>
-            ) : (
-              <div className="rounded border border-dashed border-zinc-300 bg-[#F4F4F5] p-5 text-center text-sm text-zinc-600">
-                Latest published news updates will appear here.
-              </div>
-            )}
-          </section>
+            </section>
+          )}
 
-          {/* 2. Visible Mid-Feed Ad Banner between LATEST and Telangana State News */}
-          <AdSlot placement="homepage_in_feed" locale={locale} />
+          {/* Mid-Feed Ad Banner (hidden cleanly when unscheduled) */}
+          <AdSlot placement="homepage_in_feed" locale={locale} hideWhenEmpty />
 
           {/* Telangana State News (Horizontal Featured + List Layout) */}
           {telanganaLead && (
@@ -251,7 +284,7 @@ export default async function HomePage({
                       key={video.id}
                       className="overflow-hidden rounded border border-zinc-200 bg-white"
                     >
-                      <div className="aspect-video w-full bg-[#121212]">
+                      <div className="aspect-video w-full bg-[#101010]">
                         {embedUrl ? (
                           <iframe
                             src={embedUrl}
@@ -263,7 +296,7 @@ export default async function HomePage({
                         ) : null}
                       </div>
                       <div className="p-3">
-                        <h3 lang="te" className="font-telugu font-telugu-heading line-clamp-2 pb-[0.12em] text-sm font-normal leading-[1.45] text-[#121212]">
+                        <h3 lang="te" className="font-telugu font-telugu-heading line-clamp-2 pb-[0.12em] text-sm font-normal leading-[1.45] text-[#101010]">
                           {title}
                         </h3>
                         <time
@@ -286,11 +319,11 @@ export default async function HomePage({
           {/* 1. YouTube Live TV Card */}
           <section
             id="live-tv"
-            className="overflow-hidden rounded border border-zinc-800 bg-[#121212] text-white"
+            className="overflow-hidden rounded border border-zinc-800 bg-[#101010] text-white"
           >
             <div className="flex items-center justify-between border-b border-zinc-800 px-3.5 py-2.5">
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#C8102E] animate-pulse" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#D71920] animate-pulse" />
                 <h2 className="text-xs font-extrabold uppercase tracking-wider sm:text-sm">
                   LIVE TV
                 </h2>
@@ -329,7 +362,7 @@ export default async function HomePage({
                 </p>
                 <Link
                   href={`/${locale}/videos`}
-                  className="mt-3 rounded bg-[#C8102E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#9E0B22]"
+                  className="mt-3 rounded bg-[#D71920] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#B0141A]"
                 >
                   Watch Videos
                 </Link>
@@ -344,8 +377,8 @@ export default async function HomePage({
             variant="card"
           />
 
-          {/* 3. Visible Sidebar Ad Slot */}
-          <AdSlot placement="sidebar_top" locale={locale} />
+          {/* 3. Sidebar Ad Slot (hidden cleanly when unscheduled) */}
+          <AdSlot placement="sidebar_top" locale={locale} hideWhenEmpty />
 
           {/* 4. TRENDING Widget */}
           <TrendingWidget
@@ -384,7 +417,7 @@ export default async function HomePage({
                   <Link
                     href={`/${locale}/districts/${district.slug}`}
                     lang="te"
-                    className="block truncate rounded border border-zinc-200 bg-[#F4F4F5] px-2.5 py-1 font-medium text-[#121212] transition-colors hover:border-[#C8102E] hover:text-[#C8102E]"
+                    className="block truncate rounded border border-zinc-200 bg-[#F4F4F5] px-2.5 py-1 font-medium text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
                   >
                     {district.name_te}
                   </Link>
@@ -395,7 +428,7 @@ export default async function HomePage({
         </aside>
       </div>
 
-      {/* Full-Width LOCAL NEWS Grid below Hero+Sidebar */}
+      {/* Band 2: Full-Width 4-Column LOCAL NEWS / District News Grid */}
       {localNewsStories.length > 0 && (
         <section className="space-y-3.5 border-t border-zinc-200 pt-6 sm:pt-8">
           <SectionHeader
@@ -409,6 +442,26 @@ export default async function HomePage({
                 key={story.id}
                 article={story}
                 variant="grid"
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Band 3: Full-Width 2-Column Compact MORE NEWS List */}
+      {moreNewsStories.length > 0 && (
+        <section className="space-y-3.5 border-t border-zinc-200 pt-6 sm:pt-8">
+          <SectionHeader
+            title="MORE NEWS"
+            href={`/${locale}/news`}
+            viewAllLabel="VIEW ALL"
+          />
+          <div className="grid grid-cols-1 gap-x-6 rounded border border-zinc-200 bg-white px-4 py-1.5 md:grid-cols-2">
+            {moreNewsStories.map((story) => (
+              <ArticleCard
+                key={story.id}
+                article={story}
+                variant="compact"
               />
             ))}
           </div>

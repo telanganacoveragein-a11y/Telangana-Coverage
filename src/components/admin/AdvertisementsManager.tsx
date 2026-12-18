@@ -271,8 +271,8 @@ export function AdvertisementsManager({
   return (
     <div className="space-y-6">
       <div className="border-b border-zinc-200 pb-4">
-        <div className="border-l-4 border-[#C8102E] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#121212] sm:text-2xl">
+        <div className="border-l-4 border-[#D71920] pl-3">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
             Advertisements &amp; Sponsorships
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
@@ -289,7 +289,7 @@ export function AdvertisementsManager({
             "rounded border px-4 py-3 text-sm font-medium",
             banner.type === "success"
               ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-              : "border-[#C8102E]/40 bg-[#C8102E]/10 text-[#C8102E]"
+              : "border-[#D71920]/40 bg-[#D71920]/10 text-[#D71920]"
           )}
         >
           {banner.text}
@@ -303,14 +303,14 @@ export function AdvertisementsManager({
       >
         <div className="min-w-0 space-y-5 lg:col-span-7">
           <div className="flex items-center justify-between border-b border-zinc-200 pb-3">
-            <h2 className="border-l-4 border-[#C8102E] pl-3 text-sm font-bold uppercase tracking-wide text-[#121212]">
+            <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
               {editingId ? "Edit Advertisement" : "Create Advertisement Campaign"}
             </h2>
             {editingId && (
               <button
                 type="button"
                 onClick={resetForm}
-                className="text-xs font-bold text-[#C8102E] hover:underline"
+                className="text-xs font-bold text-[#D71920] hover:underline"
               >
                 Cancel Edit
               </button>
@@ -319,7 +319,7 @@ export function AdvertisementsManager({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
                 Campaign Title *
               </label>
               <input
@@ -327,12 +327,12 @@ export function AdvertisementsManager({
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+                className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
                 Sponsor Name
               </label>
               <input
@@ -340,14 +340,14 @@ export function AdvertisementsManager({
                 value={sponsorName}
                 onChange={(e) => setSponsorName(e.target.value)}
                 placeholder="Optional (defaults to title)"
-                className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+                className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
                 Placement Slot *
               </label>
               <select
@@ -355,13 +355,13 @@ export function AdvertisementsManager({
                 onChange={(e) =>
                   setPlacement(normalizePlacement(e.target.value))
                 }
-                className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+                className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
               >
                 {ADMIN_AD_PLACEMENTS.map((slot) => (
                   <option
                     key={slot}
                     value={slot}
-                    className="bg-white text-[#121212]"
+                    className="bg-white text-[#101010]"
                   >
                     {AD_PLACEMENT_LABELS[slot]}
                   </option>
@@ -370,7 +370,7 @@ export function AdvertisementsManager({
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
                 Destination URL *
               </label>
               <input
@@ -379,17 +379,17 @@ export function AdvertisementsManager({
                 value={targetUrl}
                 onChange={(e) => setTargetUrl(e.target.value)}
                 placeholder="https://sponsor-website.com"
-                className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+                className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
               />
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
                 Banner Image URL *
               </label>
-              <label className="cursor-pointer text-xs font-bold text-[#C8102E] hover:underline">
+              <label className="cursor-pointer text-xs font-bold text-[#D71920] hover:underline">
                 {uploading ? `Uploading ${uploadProgress}%` : "Upload Image"}
                 <input
                   type="file"
@@ -406,43 +406,43 @@ export function AdvertisementsManager({
               value={bannerImageUrl}
               onChange={(e) => setBannerImageUrl(e.target.value)}
               placeholder="Upload above or paste image URL..."
-              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
                 Start Date (Optional)
               </label>
               <input
                 type="datetime-local"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+                className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
                 End Date (Optional)
               </label>
               <input
                 type="datetime-local"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+                className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
               />
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <label className="flex items-center gap-2 text-sm font-medium text-[#121212]">
+            <label className="flex items-center gap-2 text-sm font-medium text-[#101010]">
               <input
                 type="checkbox"
                 checked={isActive}
                 onChange={(e) => setIsActive(e.target.checked)}
-                className="h-4 w-4 accent-[#C8102E]"
+                className="h-4 w-4 accent-[#D71920]"
               />
               <span>Campaign Active</span>
             </label>
@@ -450,7 +450,7 @@ export function AdvertisementsManager({
             <button
               type="submit"
               disabled={isPending}
-              className="rounded bg-[#C8102E] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#9E0B22] disabled:opacity-60"
+              className="rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:opacity-60"
             >
               {isPending
                 ? "Saving..."
@@ -543,7 +543,7 @@ export function AdvertisementsManager({
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-[#121212]">
+                      <p className="font-semibold text-[#101010]">
                         {ad.title || "Untitled Campaign"}
                       </p>
                       <p className="text-xs text-zinc-500">
@@ -578,7 +578,7 @@ export function AdvertisementsManager({
                       <button
                         type="button"
                         onClick={() => startEdit(ad)}
-                        className="rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-bold text-[#121212] hover:border-[#121212]"
+                        className="rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-bold text-[#101010] hover:border-[#101010]"
                       >
                         Edit
                       </button>
@@ -586,7 +586,7 @@ export function AdvertisementsManager({
                         type="button"
                         disabled={isPending}
                         onClick={() => handleDelete(ad)}
-                        className="rounded border border-[#C8102E]/40 bg-white px-2.5 py-1 text-xs font-bold text-[#C8102E] hover:bg-[#C8102E] hover:text-white"
+                        className="rounded border border-[#D71920]/40 bg-white px-2.5 py-1 text-xs font-bold text-[#D71920] hover:bg-[#D71920] hover:text-white"
                       >
                         Delete
                       </button>

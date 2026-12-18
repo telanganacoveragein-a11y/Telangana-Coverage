@@ -13,8 +13,8 @@ export default async function ReporterProfilePage() {
   return (
     <div className="max-w-3xl space-y-6">
       <div className="border-b border-zinc-200 pb-4">
-        <div className="border-l-4 border-[#C8102E] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-tight text-[#121212] sm:text-2xl">
+        <div className="border-l-4 border-[#D71920] pl-3">
+          <h1 className="text-xl font-extrabold uppercase tracking-tight text-[#101010] sm:text-2xl">
             Reporter Profile
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
@@ -29,7 +29,7 @@ export default async function ReporterProfilePage() {
           <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
             Email Address
           </p>
-          <p className="mt-1 truncate text-sm font-semibold text-[#121212]">
+          <p className="mt-1 truncate text-sm font-semibold text-[#101010]">
             {profile.email}
           </p>
         </div>
@@ -38,7 +38,7 @@ export default async function ReporterProfilePage() {
           <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
             Role
           </p>
-          <span className="mt-1 inline-block rounded bg-[#C8102E]/10 px-2.5 py-0.5 text-xs font-bold uppercase text-[#C8102E]">
+          <span className="mt-1 inline-block rounded bg-[#D71920]/10 px-2.5 py-0.5 text-xs font-bold uppercase text-[#D71920]">
             {profile.role}
           </span>
         </div>
@@ -47,7 +47,7 @@ export default async function ReporterProfilePage() {
           <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
             Assigned District
           </p>
-          <p className="mt-1 text-sm font-semibold text-[#121212]">
+          <p className="mt-1 text-sm font-semibold text-[#101010]">
             {assignedDistrict
               ? `${assignedDistrict.name_en} (${assignedDistrict.name_te})`
               : "All Districts / State"}

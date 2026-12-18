@@ -337,11 +337,11 @@ function renderPaperClippingCanvas({
   ctx.fillStyle = "#FFFFFF";
   ctx.fillRect(frameInset, frameInset, frameW, frameH);
 
-  ctx.strokeStyle = "#121212";
+  ctx.strokeStyle = "#101010";
   ctx.lineWidth = 3;
   ctx.strokeRect(frameInset, frameInset, frameW, frameH);
 
-  ctx.strokeStyle = "#C8102E";
+  ctx.strokeStyle = "#D71920";
   ctx.lineWidth = 1.25;
   ctx.strokeRect(
     frameInset + 7,
@@ -355,11 +355,11 @@ function renderPaperClippingCanvas({
   const innerY = frameInset + 8;
   const innerW = frameW - 16;
 
-  ctx.fillStyle = "#121212";
+  ctx.fillStyle = "#101010";
   ctx.fillRect(innerX, innerY, innerW, mastheadHeight);
 
   // Top crimson ribbon accent
-  ctx.fillStyle = "#C8102E";
+  ctx.fillStyle = "#D71920";
   ctx.fillRect(innerX, innerY, innerW, 10);
 
   // Logo badge + masthead title
@@ -423,7 +423,7 @@ function renderPaperClippingCanvas({
   ctx.font = `700 20px ${bodyFontFamily}`;
   if (categoryLabel) {
     const catWidth = ctx.measureText(categoryLabel).width + 26;
-    ctx.fillStyle = "#C8102E";
+    ctx.fillStyle = "#D71920";
     drawRoundedRectPath(ctx, badgeX, subBarY + 11, catWidth, 34, 4);
     ctx.fill();
 
@@ -434,7 +434,7 @@ function renderPaperClippingCanvas({
 
   if (districtLabel) {
     const distWidth = ctx.measureText(districtLabel).width + 26;
-    ctx.fillStyle = "#121212";
+    ctx.fillStyle = "#101010";
     drawRoundedRectPath(ctx, badgeX, subBarY + 11, distWidth, 34, 4);
     ctx.fill();
 
@@ -454,7 +454,7 @@ function renderPaperClippingCanvas({
   let drawY = subBarY + subBarHeight + 34;
 
   ctx.font = headlineFont;
-  ctx.fillStyle = "#121212";
+  ctx.fillStyle = "#101010";
   for (const line of headlineLines) {
     drawY += headlineLineHeight * 0.72;
     ctx.fillText(line, CARD_PADDING_X, drawY);
@@ -474,7 +474,7 @@ function renderPaperClippingCanvas({
     }
 
     // Crimson left accent bar next to subheadline
-    ctx.fillStyle = "#C8102E";
+    ctx.fillStyle = "#D71920";
     ctx.fillRect(CARD_PADDING_X, subStartY + 6, 5, drawY - subStartY - 12);
   }
 
@@ -522,14 +522,14 @@ function renderPaperClippingCanvas({
   ctx.fillRect(innerX, footerTopY, innerW, footerHeight);
 
   // Double horizontal rule
-  ctx.strokeStyle = "#121212";
+  ctx.strokeStyle = "#101010";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(innerX, footerTopY);
   ctx.lineTo(innerX + innerW, footerTopY);
   ctx.stroke();
 
-  ctx.strokeStyle = "#C8102E";
+  ctx.strokeStyle = "#D71920";
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(innerX, footerTopY + 5);
@@ -543,7 +543,7 @@ function renderPaperClippingCanvas({
   const ctaLabel = `Read full story at ${siteHost}`;
 
   ctx.font = `700 22px ${bodyFontFamily}`;
-  ctx.fillStyle = "#121212";
+  ctx.fillStyle = "#101010";
   ctx.fillText(bylineLabel, CARD_PADDING_X, footerTopY + 46);
 
   ctx.font = `500 18px ${bodyFontFamily}`;
@@ -551,7 +551,7 @@ function renderPaperClippingCanvas({
   ctx.fillText("E-PAPER ARCHIVE CLIPPING", CARD_PADDING_X, footerTopY + 74);
 
   ctx.font = `700 22px ${bodyFontFamily}`;
-  ctx.fillStyle = "#C8102E";
+  ctx.fillStyle = "#D71920";
   const ctaWidth = ctx.measureText(ctaLabel).width;
   ctx.fillText(ctaLabel, CANVAS_WIDTH - CARD_PADDING_X - ctaWidth, footerTopY + 56);
 
@@ -757,9 +757,9 @@ export function PaperClipGeneratorModal({
     >
       <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-2xl">
         {/* Modal Header */}
-        <div className="flex items-center justify-between border-b border-zinc-200 bg-[#121212] px-4 py-3 text-white">
+        <div className="flex items-center justify-between border-b border-zinc-200 bg-[#101010] px-4 py-3 text-white">
           <div className="flex items-center gap-2">
-            <Newspaper className="h-4 w-4 text-[#C8102E]" aria-hidden="true" />
+            <Newspaper className="h-4 w-4 text-[#D71920]" aria-hidden="true" />
             <h2
               id="paper-clip-modal-title"
               className="text-sm font-extrabold uppercase tracking-wide"
@@ -781,13 +781,13 @@ export function PaperClipGeneratorModal({
         <div className="flex-1 overflow-y-auto bg-[#F4F4F5] p-4">
           {rendering && (
             <div className="flex min-h-[320px] flex-col items-center justify-center gap-2 text-sm font-medium text-zinc-600">
-              <Loader2 className="h-6 w-6 animate-spin text-[#C8102E]" aria-hidden="true" />
+              <Loader2 className="h-6 w-6 animate-spin text-[#D71920]" aria-hidden="true" />
               <span>Rendering Telugu E-Paper clipping...</span>
             </div>
           )}
 
           {!rendering && errorMessage && (
-            <div className="rounded border border-[#C8102E]/40 bg-[#C8102E]/10 p-4 text-sm font-medium text-[#C8102E]">
+            <div className="rounded border border-[#D71920]/40 bg-[#D71920]/10 p-4 text-sm font-medium text-[#D71920]">
               {errorMessage}
             </div>
           )}
@@ -815,7 +815,7 @@ export function PaperClipGeneratorModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-zinc-700 transition-colors hover:border-[#121212] hover:text-[#121212]"
+              className="rounded border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-zinc-700 transition-colors hover:border-[#101010] hover:text-[#101010]"
             >
               Close
             </button>
@@ -823,7 +823,7 @@ export function PaperClipGeneratorModal({
               type="button"
               disabled={rendering || !pngBlob}
               onClick={handleDownload}
-              className="inline-flex items-center gap-1.5 rounded border border-[#121212] bg-[#121212] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded border border-[#101010] bg-[#101010] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Download Paper Clip (PNG)</span>
@@ -832,7 +832,7 @@ export function PaperClipGeneratorModal({
               type="button"
               disabled={rendering || !pngBlob}
               onClick={handleShareImage}
-              className="inline-flex items-center gap-1.5 rounded bg-[#C8102E] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#9E0B22] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded bg-[#D71920] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#B0141A] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Share Image</span>

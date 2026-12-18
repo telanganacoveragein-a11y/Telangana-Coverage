@@ -13,8 +13,8 @@ export default async function AdminApprovalsPage() {
   return (
     <div className="space-y-6">
       <div className="border-b border-zinc-200 pb-4">
-        <div className="border-l-4 border-[#C8102E] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#121212] sm:text-2xl">
+        <div className="border-l-4 border-[#D71920] pl-3">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
             Editorial Approval Queue
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
@@ -49,7 +49,7 @@ export default async function AdminApprovalsPage() {
                   return (
                     <tr key={item.id} className="hover:bg-zinc-50">
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-[#121212]" lang="te">
+                        <p className="font-semibold text-[#101010]" lang="te">
                           {item.titleTe || item.titleEn || item.slug}
                         </p>
                         {item.suggestedPriority !== "standard" && (
@@ -76,7 +76,7 @@ export default async function AdminApprovalsPage() {
                         </span>
                       </td>
                       <td className="px-4 py-3 text-xs text-zinc-600">
-                        <span className="font-semibold text-[#121212]">
+                        <span className="font-semibold text-[#101010]">
                           {item.categoryName}
                         </span>
                         <span className="block text-zinc-500">
@@ -104,7 +104,7 @@ export default async function AdminApprovalsPage() {
                       <td className="px-4 py-3 text-right">
                         <Link
                           href={`/admin/approvals/${item.id}`}
-                          className="inline-flex rounded bg-[#C8102E] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#9E0B22]"
+                          className="inline-flex rounded bg-[#D71920] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#B0141A]"
                         >
                           Review Story
                         </Link>

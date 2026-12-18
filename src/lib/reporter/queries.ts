@@ -41,7 +41,7 @@ export const STATUS_BADGE_STYLES: Record<
   },
   pending_review: {
     label: "Pending Review",
-    className: "bg-[#121212] text-white",
+    className: "bg-[#101010] text-white",
   },
   changes_requested: {
     label: "Changes Requested",
@@ -57,7 +57,7 @@ export const STATUS_BADGE_STYLES: Record<
   },
   rejected: {
     label: "Rejected",
-    className: "border border-[#C8102E]/30 bg-[#C8102E]/10 text-[#C8102E]",
+    className: "border border-[#D71920]/30 bg-[#D71920]/10 text-[#D71920]",
   },
   archived: {
     label: "Archived",

@@ -54,19 +54,19 @@ function TickerItemNode({
       ) : (
         <span
           aria-hidden="true"
-          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xs border border-red-200 bg-red-50 text-[#C8102E]"
+          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xs border border-red-200 bg-red-50 text-[#D71920]"
         >
           <Flame className="h-3.5 w-3.5" />
         </span>
       )}
-      <span lang="te" className="font-telugu-heading whitespace-nowrap text-sm font-normal text-[#121212] transition-colors group-hover/ticker:text-[#C8102E]">
+      <span lang="te" className="font-telugu-heading whitespace-nowrap text-sm font-normal text-[#101010] transition-colors group-hover/ticker:text-[#D71920]">
         {item.text}
       </span>
     </>
   );
 
   const linkClass =
-    "group/ticker inline-flex shrink-0 items-center gap-2.5 rounded py-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8102E]";
+    "group/ticker inline-flex shrink-0 items-center gap-2.5 rounded py-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]";
 
   if (!item.href) {
     return <span className={linkClass}>{inner}</span>;
@@ -115,7 +115,7 @@ export function BreakingTicker({
   } as CSSProperties;
 
   return (
-    <div className="w-full max-w-full overflow-x-hidden border-y border-zinc-200 bg-white text-[#121212]">
+    <div className="w-full max-w-full overflow-x-hidden border-y border-zinc-200 bg-white text-[#101010]">
       <section
         aria-label="Flash News"
         onMouseEnter={() => setIsHoverPaused(true)}
@@ -126,10 +126,10 @@ export function BreakingTicker({
             setIsFocusPaused(false);
           }
         }}
-        className="mx-auto flex w-full max-w-[1320px] items-stretch overflow-hidden px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex w-full max-w-[72rem] items-stretch overflow-hidden px-3 sm:px-4"
       >
-        {/* Broadcast Crimson Flash News Badge */}
-        <div className="flex min-h-[40px] shrink-0 items-center gap-2 bg-[#C8102E] px-3 py-2 text-xs font-bold uppercase tracking-wide text-white sm:px-4 sm:py-2.5 sm:text-sm">
+        {/* Broadcast News Red Flash News Badge */}
+        <div className="flex min-h-[40px] shrink-0 items-center gap-2 bg-[#D71920] px-3 py-2 text-xs font-bold uppercase tracking-wide text-white sm:px-4 sm:py-2.5 sm:text-sm">
           <Flame
             aria-hidden="true"
             className="h-4 w-4 shrink-0 text-white"
@@ -201,7 +201,7 @@ export function BreakingTicker({
                 : "Pause flash news ticker"
             }
             title={isUserPaused ? "Play" : "Pause"}
-            className="flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center border-l border-zinc-200 bg-zinc-50 px-3 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-[#121212] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#C8102E]"
+            className="flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center border-l border-zinc-200 bg-zinc-50 px-3 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-[#101010] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#D71920]"
           >
             {isUserPaused ? (
               <Play className="h-3.5 w-3.5" aria-hidden="true" />

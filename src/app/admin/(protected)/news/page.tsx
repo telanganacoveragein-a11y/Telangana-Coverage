@@ -40,8 +40,8 @@ export default async function AdminNewsManagementPage({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-4">
-        <div className="border-l-4 border-[#C8102E] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#121212] sm:text-2xl">
+        <div className="border-l-4 border-[#D71920] pl-3">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
             News Management
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
@@ -52,7 +52,7 @@ export default async function AdminNewsManagementPage({
 
         <Link
           href="/admin/news/create"
-          className="inline-flex min-h-[38px] items-center rounded bg-[#C8102E] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#9E0B22]"
+          className="inline-flex min-h-[38px] items-center rounded bg-[#D71920] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#B0141A]"
         >
           + Create Article
         </Link>
@@ -74,8 +74,8 @@ export default async function AdminNewsManagementPage({
               className={cn(
                 "rounded border px-3.5 py-1.5 text-xs font-bold transition-colors",
                 isCurrent
-                  ? "border-[#C8102E] bg-[#C8102E] text-white"
-                  : "border-zinc-200 bg-white text-zinc-600 hover:border-[#C8102E] hover:text-[#C8102E]"
+                  ? "border-[#D71920] bg-[#D71920] text-white"
+                  : "border-zinc-200 bg-white text-zinc-600 hover:border-[#D71920] hover:text-[#D71920]"
               )}
             >
               {tab.label}
@@ -103,7 +103,7 @@ export default async function AdminNewsManagementPage({
                   return (
                     <tr key={article.id} className="hover:bg-zinc-50">
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-[#121212]" lang="te">
+                        <p className="font-semibold text-[#101010]" lang="te">
                           {article.titleTe || article.titleEn || article.slug}
                         </p>
                         <p className="mt-1 text-xs text-zinc-500">
@@ -126,7 +126,7 @@ export default async function AdminNewsManagementPage({
                           {badge.label}
                         </span>
                         {article.scheduledFor && (
-                          <p className="mt-1 text-[11px] font-medium tabular-nums text-[#121212]">
+                          <p className="mt-1 text-[11px] font-medium tabular-nums text-[#101010]">
                             Scheduled:{" "}
                             {formatIstDateTime(article.scheduledFor, "en")}
                           </p>
@@ -138,7 +138,7 @@ export default async function AdminNewsManagementPage({
                           </p>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-xs font-bold tabular-nums text-[#121212]">
+                      <td className="px-4 py-3 text-xs font-bold tabular-nums text-[#101010]">
                         {article.viewCount.toLocaleString()}
                       </td>
                       <td className="px-4 py-3">

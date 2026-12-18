@@ -59,16 +59,16 @@ export default async function AdminDashboardPage() {
     <div className="space-y-6">
       {/* Editorial Desk Header & Quick Actions */}
       <div className="flex flex-col gap-4 border-b border-zinc-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="border-l-4 border-[#C8102E] pl-3">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#C8102E]">
+        <div className="border-l-4 border-[#D71920] pl-3">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#D71920]">
             Owner / Editor-in-Chief Desk
           </p>
-          <h1 className="mt-0.5 text-xl font-extrabold uppercase tracking-wide text-[#121212] sm:text-2xl">
+          <h1 className="mt-0.5 text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
             Editorial Command Center
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
             Signed in as{" "}
-            <span className="font-semibold text-[#121212]">
+            <span className="font-semibold text-[#101010]">
               {profile.full_name}
             </span>
           </p>
@@ -77,25 +77,25 @@ export default async function AdminDashboardPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/admin/news/create"
-            className="inline-flex min-h-[38px] items-center rounded bg-[#C8102E] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#9E0B22]"
+            className="inline-flex min-h-[38px] items-center rounded bg-[#D71920] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#B0141A]"
           >
             + New Story
           </Link>
           <Link
             href="/admin/approvals"
-            className="inline-flex min-h-[38px] items-center rounded border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-[#121212] transition-colors hover:border-[#C8102E] hover:text-[#C8102E]"
+            className="inline-flex min-h-[38px] items-center rounded border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
           >
             Review Queue ({metrics.pendingApprovals})
           </Link>
           <Link
             href="/admin/advertisements"
-            className="inline-flex min-h-[38px] items-center rounded border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-[#121212] transition-colors hover:border-[#C8102E] hover:text-[#C8102E]"
+            className="inline-flex min-h-[38px] items-center rounded border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
           >
             Manage Ads
           </Link>
           <Link
             href="/admin/media"
-            className="inline-flex min-h-[38px] items-center rounded border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-[#121212] transition-colors hover:border-[#C8102E] hover:text-[#C8102E]"
+            className="inline-flex min-h-[38px] items-center rounded border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
           >
             Media Library
           </Link>
@@ -109,9 +109,9 @@ export default async function AdminDashboardPage() {
             key={card.label}
             href={card.href}
             className={cn(
-              "group flex flex-col justify-between rounded border bg-white p-4 transition-colors hover:border-[#C8102E]",
+              "group flex flex-col justify-between rounded border bg-white p-4 transition-colors hover:border-[#D71920]",
               card.accent
-                ? "border-[#C8102E]/60 border-t-2 border-t-[#C8102E]"
+                ? "border-[#D71920]/60 border-t-2 border-t-[#D71920]"
                 : "border-zinc-200"
             )}
           >
@@ -121,7 +121,7 @@ export default async function AdminDashboardPage() {
             <p
               className={cn(
                 "mt-3 text-2xl font-extrabold tabular-nums tracking-tight",
-                card.accent ? "text-[#C8102E]" : "text-[#121212]"
+                card.accent ? "text-[#D71920]" : "text-[#101010]"
               )}
             >
               {card.value}
@@ -134,12 +134,12 @@ export default async function AdminDashboardPage() {
         {/* Pending Approval Queue Preview */}
         <section className="min-w-0 rounded border border-zinc-200 bg-white p-4 sm:p-5 lg:col-span-8">
           <div className="mb-4 flex items-center justify-between gap-3 border-b border-zinc-200 pb-3">
-            <h2 className="border-l-4 border-[#C8102E] pl-3 text-sm font-bold uppercase tracking-wide text-[#121212]">
+            <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
               Pending Approval Queue
             </h2>
             <Link
               href="/admin/approvals"
-              className="shrink-0 text-xs font-bold text-[#C8102E] hover:underline"
+              className="shrink-0 text-xs font-bold text-[#D71920] hover:underline"
             >
               Open full queue
             </Link>
@@ -162,7 +162,7 @@ export default async function AdminDashboardPage() {
                     return (
                       <tr key={item.id} className="hover:bg-zinc-50">
                         <td className="px-3 py-3">
-                          <p className="line-clamp-1 font-semibold text-[#121212]" lang="te">
+                          <p className="line-clamp-1 font-semibold text-[#101010]" lang="te">
                             {item.titleTe || item.titleEn || item.slug}
                           </p>
                           <p className="text-xs text-zinc-600">
@@ -186,7 +186,7 @@ export default async function AdminDashboardPage() {
                         <td className="px-3 py-3 text-right">
                           <Link
                             href={`/admin/approvals/${item.id}`}
-                            className="text-xs font-bold text-[#C8102E] hover:underline"
+                            className="text-xs font-bold text-[#D71920] hover:underline"
                           >
                             Review Story
                           </Link>
@@ -207,12 +207,12 @@ export default async function AdminDashboardPage() {
         {/* Recent Audit Activity */}
         <section className="min-w-0 rounded border border-zinc-200 bg-white p-4 sm:p-5 lg:col-span-4">
           <div className="mb-4 flex items-center justify-between gap-3 border-b border-zinc-200 pb-3">
-            <h2 className="border-l-4 border-[#C8102E] pl-3 text-sm font-bold uppercase tracking-wide text-[#121212]">
+            <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
               Recent Audit Activity
             </h2>
             <Link
               href="/admin/audit-logs"
-              className="shrink-0 text-xs font-bold text-[#C8102E] hover:underline"
+              className="shrink-0 text-xs font-bold text-[#D71920] hover:underline"
             >
               All logs
             </Link>
@@ -226,7 +226,7 @@ export default async function AdminDashboardPage() {
                   className="rounded border border-zinc-200 bg-[#F4F4F5] p-3 text-xs"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono font-bold text-[#121212]">
+                    <span className="font-mono font-bold text-[#101010]">
                       {log.action}
                     </span>
                     <span className="tabular-nums text-[11px] text-zinc-500">

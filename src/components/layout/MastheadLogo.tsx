@@ -93,16 +93,16 @@ export function MastheadLogo({
         <span
           className={cn(
             "break-words text-base font-extrabold tracking-tight sm:text-2xl lg:text-[26px]",
-            isDarkTheme ? "text-white" : "text-[#121212]"
+            isDarkTheme ? "text-white" : "text-[#101010]"
           )}
         >
-          <span className="text-[#C8102E]">TELANGANA</span> COVERAGE
+          <span className="text-[#D71920]">TELANGANA</span> COVERAGE
         </span>
       ) : (
         <span
           className={cn(
             "break-words text-base font-extrabold tracking-tight sm:text-2xl lg:text-[26px]",
-            isDarkTheme ? "text-white" : "text-[#121212]"
+            isDarkTheme ? "text-white" : "text-[#101010]"
           )}
         >
           {normalizedEn}

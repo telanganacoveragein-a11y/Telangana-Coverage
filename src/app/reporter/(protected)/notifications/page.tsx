@@ -16,13 +16,13 @@ export default async function ReporterNotificationsPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-4">
-        <div className="border-l-4 border-[#C8102E] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-tight text-[#121212] sm:text-2xl">
+        <div className="border-l-4 border-[#D71920] pl-3">
+          <h1 className="text-xl font-extrabold uppercase tracking-tight text-[#101010] sm:text-2xl">
             Notifications
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
             Editorial review updates, revision requests, and publication alerts (
-            <span className="font-bold tabular-nums text-[#121212]">
+            <span className="font-bold tabular-nums text-[#101010]">
               {unreadCount}
             </span>{" "}
             unread).
@@ -33,7 +33,7 @@ export default async function ReporterNotificationsPage() {
           <form action={markAllNotificationsReadAction}>
             <button
               type="submit"
-              className="rounded border border-zinc-200 bg-white px-4 py-2 text-xs font-bold text-[#121212] transition-colors hover:border-[#C8102E] hover:text-[#C8102E]"
+              className="rounded border border-zinc-200 bg-white px-4 py-2 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
             >
               Mark All as Read
             </button>
@@ -52,16 +52,16 @@ export default async function ReporterNotificationsPage() {
                   "rounded border p-4 transition-colors",
                   item.is_read
                     ? "border-zinc-200 bg-white"
-                    : "border-[#C8102E]/40 border-l-4 border-l-[#C8102E] bg-[#C8102E]/5"
+                    : "border-[#D71920]/40 border-l-4 border-l-[#D71920] bg-[#D71920]/5"
                 )}
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
                       {!item.is_read && (
-                        <span className="h-2 w-2 rounded-full bg-[#C8102E]" />
+                        <span className="h-2 w-2 rounded-full bg-[#D71920]" />
                       )}
-                      <h2 className="text-sm font-bold text-[#121212]">
+                      <h2 className="text-sm font-bold text-[#101010]">
                         {item.title}
                       </h2>
                     </div>
@@ -75,7 +75,7 @@ export default async function ReporterNotificationsPage() {
                     {item.article_id && (
                       <Link
                         href={`/reporter/articles/${item.article_id}/edit`}
-                        className="rounded bg-[#C8102E] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#9E0B22]"
+                        className="rounded bg-[#D71920] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#B0141A]"
                       >
                         Open Article
                       </Link>
@@ -84,7 +84,7 @@ export default async function ReporterNotificationsPage() {
                       <form action={markOne}>
                         <button
                           type="submit"
-                          className="rounded border border-zinc-200 bg-white px-3 py-1.5 text-xs font-bold text-[#121212] hover:border-[#121212]"
+                          className="rounded border border-zinc-200 bg-white px-3 py-1.5 text-xs font-bold text-[#101010] hover:border-[#101010]"
                         >
                           Mark as Read
                         </button>

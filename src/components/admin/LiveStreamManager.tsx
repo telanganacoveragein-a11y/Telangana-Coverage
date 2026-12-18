@@ -66,8 +66,8 @@ export function LiveStreamManager({ initialStream }: LiveStreamManagerProps) {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-4">
-        <div className="border-l-4 border-[#C8102E] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#121212] sm:text-2xl">
+        <div className="border-l-4 border-[#D71920] pl-3">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
             YouTube Live TV Broadcast Control
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
@@ -80,7 +80,7 @@ export function LiveStreamManager({ initialStream }: LiveStreamManagerProps) {
           className={cn(
             "inline-flex items-center gap-2 rounded px-4 py-1.5 text-xs font-bold uppercase tracking-wider",
             isActive
-              ? "bg-[#C8102E] text-white"
+              ? "bg-[#D71920] text-white"
               : "bg-zinc-200 text-zinc-700"
           )}
         >
@@ -101,7 +101,7 @@ export function LiveStreamManager({ initialStream }: LiveStreamManagerProps) {
             "rounded border px-4 py-3 text-sm font-medium",
             banner.type === "success"
               ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-              : "border-[#C8102E]/40 bg-[#C8102E]/10 text-[#C8102E]"
+              : "border-[#D71920]/40 bg-[#D71920]/10 text-[#D71920]"
           )}
         >
           {banner.text}
@@ -114,13 +114,13 @@ export function LiveStreamManager({ initialStream }: LiveStreamManagerProps) {
           className="space-y-5 rounded border border-zinc-200 bg-white p-5 sm:p-6 lg:col-span-6"
         >
           <div className="border-b border-zinc-200 pb-3">
-            <h2 className="border-l-4 border-[#C8102E] pl-3 text-sm font-bold uppercase tracking-wide text-[#121212]">
+            <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
               Stream Configuration
             </h2>
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               YouTube Live URL or Video ID *
             </label>
             <input
@@ -129,12 +129,12 @@ export function LiveStreamManager({ initialStream }: LiveStreamManagerProps) {
               value={youtubeUrl}
               onChange={(e) => setYoutubeUrl(e.target.value)}
               placeholder="https://www.youtube.com/live/... or watch?v=..."
-              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Broadcast Title (Telugu) *
             </label>
             <input
@@ -143,12 +143,12 @@ export function LiveStreamManager({ initialStream }: LiveStreamManagerProps) {
               lang="te"
               value={titleTe}
               onChange={(e) => setTitleTe(e.target.value)}
-              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Broadcast Title (English) *
             </label>
             <input
@@ -156,13 +156,13 @@ export function LiveStreamManager({ initialStream }: LiveStreamManagerProps) {
               required
               value={titleEn}
               onChange={(e) => setTitleEn(e.target.value)}
-              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
             />
           </div>
 
           <div className="flex items-center justify-between rounded border border-zinc-200 bg-[#F4F4F5] p-3.5">
             <div>
-              <p className="text-sm font-bold text-[#121212]">
+              <p className="text-sm font-bold text-[#101010]">
                 Broadcast Status
               </p>
               <p className="text-xs text-zinc-600">
@@ -178,7 +178,7 @@ export function LiveStreamManager({ initialStream }: LiveStreamManagerProps) {
               className={cn(
                 "rounded px-4 py-1.5 text-xs font-bold uppercase transition-colors",
                 isActive
-                  ? "bg-[#C8102E] text-white"
+                  ? "bg-[#D71920] text-white"
                   : "bg-zinc-300 text-zinc-800"
               )}
             >
@@ -189,14 +189,14 @@ export function LiveStreamManager({ initialStream }: LiveStreamManagerProps) {
           <button
             type="submit"
             disabled={isPending}
-            className="w-full rounded bg-[#C8102E] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#9E0B22] disabled:opacity-60"
+            className="w-full rounded bg-[#D71920] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:opacity-60"
           >
             {isPending ? "Updating..." : "Save Live Broadcast Settings"}
           </button>
         </form>
 
         {/* Live Embed Preview */}
-        <div className="rounded border border-zinc-200 bg-[#121212] p-4 text-white lg:col-span-6">
+        <div className="rounded border border-zinc-200 bg-[#101010] p-4 text-white lg:col-span-6">
           <div className="mb-3 flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-zinc-300">
               youtube-nocookie.com Embed Preview

@@ -28,17 +28,17 @@ export function HeaderCategoryNav({
   const isLiveActive = pathname.startsWith(`/${locale}/live`);
 
   const baseItemClass =
-    "inline-flex min-h-[40px] shrink-0 items-center border-b-2 px-3 py-2 text-xs whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#C8102E] sm:text-sm";
-  const activeItemClass = "border-[#C8102E] text-[#C8102E] font-bold";
+    "inline-flex min-h-[40px] shrink-0 items-center border-b-2 px-3 py-2 text-xs whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#D71920] sm:text-sm";
+  const activeItemClass = "border-[#D71920] text-[#D71920] font-bold";
   const inactiveItemClass =
-    "border-transparent font-semibold text-zinc-700 hover:border-zinc-300 hover:text-[#C8102E]";
+    "border-transparent font-semibold text-zinc-700 hover:border-zinc-300 hover:text-[#D71920]";
 
   return (
     <nav
       aria-label="News categories"
-      className="w-full max-w-full overflow-x-hidden border-b border-zinc-200 bg-white text-[#121212] md:sticky md:top-0 md:z-40 md:shadow-sm"
+      className="w-full max-w-full overflow-x-hidden border-b border-zinc-200 bg-white text-[#101010] md:sticky md:top-0 md:z-40 md:shadow-sm"
     >
-      <div className="mx-auto flex w-full max-w-[1320px] items-center gap-1 overflow-x-auto px-4 sm:px-6 lg:px-8 no-scrollbar">
+      <div className="mx-auto flex w-full max-w-[72rem] items-center gap-1 overflow-x-auto px-3 sm:px-4 no-scrollbar">
         <Link
           href={`/${locale}`}
           prefetch={true}
@@ -106,7 +106,7 @@ export function HeaderCategoryNav({
         >
           <span
             aria-hidden="true"
-            className="h-1.5 w-1.5 rounded-full bg-[#C8102E] animate-pulse"
+            className="h-1.5 w-1.5 rounded-full bg-[#D71920] animate-pulse"
           />
           <span>LIVE TV</span>
         </Link>

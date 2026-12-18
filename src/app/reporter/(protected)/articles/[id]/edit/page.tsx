@@ -119,19 +119,19 @@ export default async function EditReporterArticlePage({
       <div className="border-b border-zinc-200 pb-4">
         <Link
           href="/reporter/articles"
-          className="text-xs font-bold text-[#C8102E] hover:underline"
+          className="text-xs font-bold text-[#D71920] hover:underline"
         >
           ← Back to My Articles
         </Link>
-        <div className="mt-2 border-l-4 border-[#C8102E] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-tight text-[#121212] sm:text-2xl">
+        <div className="mt-2 border-l-4 border-[#D71920] pl-3">
+          <h1 className="text-xl font-extrabold uppercase tracking-tight text-[#101010] sm:text-2xl">
             {article.status === "published" || article.status === "approved"
               ? "Inspect Article"
               : "Edit Dispatch"}
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
             Status:{" "}
-            <span className="font-bold uppercase text-[#121212]">
+            <span className="font-bold uppercase text-[#101010]">
               {article.status}
             </span>
           </p>

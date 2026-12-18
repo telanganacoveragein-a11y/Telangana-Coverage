@@ -682,7 +682,7 @@ export function RichArticleEditor({
           splitOutOfInlineAncestor(coloredAncestor, range);
           try {
             document.execCommand("styleWithCSS", false, "false");
-            document.execCommand("foreColor", false, "#121212");
+            document.execCommand("foreColor", false, "#101010");
           } catch {
             // Ignore
           }
@@ -691,7 +691,7 @@ export function RichArticleEditor({
         } else if (activeFormats.textColor) {
           try {
             document.execCommand("styleWithCSS", false, "false");
-            document.execCommand("foreColor", false, "#121212");
+            document.execCommand("foreColor", false, "#101010");
           } catch {
             // Ignore
           }
@@ -708,7 +708,7 @@ export function RichArticleEditor({
 
       try {
         document.execCommand("styleWithCSS", false, "false");
-        document.execCommand("foreColor", false, "#121212");
+        document.execCommand("foreColor", false, "#101010");
       } catch {
         // Ignore
       }
@@ -1671,11 +1671,11 @@ export function RichArticleEditor({
     cn(
       toolbarBtnBase,
       isActive
-        ? "border-[#C8102E]/40 bg-[#C8102E]/10 text-[#C8102E]"
-        : "border-transparent text-[#121212] hover:border-zinc-300 hover:bg-white hover:text-[#C8102E]"
+        ? "border-[#D71920]/40 bg-[#D71920]/10 text-[#D71920]"
+        : "border-transparent text-[#101010] hover:border-zinc-300 hover:bg-white hover:text-[#D71920]"
     );
   const caseBtnClass =
-    "inline-flex h-7 items-center justify-center rounded border border-zinc-200 bg-white px-2 text-[11px] font-bold tracking-tight text-zinc-700 transition-colors hover:border-[#C8102E] hover:text-[#C8102E] disabled:cursor-not-allowed disabled:opacity-45";
+    "inline-flex h-7 items-center justify-center rounded border border-zinc-200 bg-white px-2 text-[11px] font-bold tracking-tight text-zinc-700 transition-colors hover:border-[#D71920] hover:text-[#D71920] disabled:cursor-not-allowed disabled:opacity-45";
 
   const showPlaceholder =
     !value.trim() && activeFormats.block === "p" && inWriteMode;
@@ -1684,7 +1684,7 @@ export function RichArticleEditor({
   return (
     <div
       className={cn(
-        "mt-1.5 rounded border border-zinc-200 bg-white transition-colors focus-within:border-[#C8102E] focus-within:ring-2 focus-within:ring-[#C8102E]/20",
+        "mt-1.5 rounded border border-zinc-200 bg-white transition-colors focus-within:border-[#D71920] focus-within:ring-2 focus-within:ring-[#D71920]/20",
         disabled && "bg-[#F4F4F5]",
         className
       )}
@@ -1814,7 +1814,7 @@ export function RichArticleEditor({
                         className={cn(
                           "flex h-8 w-full items-center justify-center rounded border transition-transform hover:scale-105",
                           isActive
-                            ? "border-[#121212] ring-2 ring-[#C8102E]/40"
+                            ? "border-[#101010] ring-2 ring-[#D71920]/40"
                             : "border-zinc-200"
                         )}
                       >
@@ -1831,7 +1831,7 @@ export function RichArticleEditor({
                   role="menuitem"
                   onMouseDown={handleToolbarMouseDown}
                   onClick={() => applyTextColor(null)}
-                  className="mt-2.5 flex w-full items-center justify-center gap-1 rounded border border-zinc-200 bg-zinc-50 px-2 py-1 text-[11px] font-semibold text-zinc-700 transition-colors hover:border-[#C8102E] hover:bg-white hover:text-[#C8102E]"
+                  className="mt-2.5 flex w-full items-center justify-center gap-1 rounded border border-zinc-200 bg-zinc-50 px-2 py-1 text-[11px] font-semibold text-zinc-700 transition-colors hover:border-[#D71920] hover:bg-white hover:text-[#D71920]"
                 >
                   <X className="h-3 w-3" aria-hidden="true" />
                   <span>Remove Color</span>
@@ -1894,7 +1894,7 @@ export function RichArticleEditor({
                         "flex h-7 w-full items-center justify-center rounded border transition-transform hover:scale-105",
                         activeFormats.highlight?.toLowerCase() ===
                           item.swatch.toLowerCase()
-                          ? "border-[#121212] ring-2 ring-[#C8102E]/40"
+                          ? "border-[#101010] ring-2 ring-[#D71920]/40"
                           : "border-zinc-200"
                       )}
                       style={{ backgroundColor: item.swatch }}
@@ -1906,7 +1906,7 @@ export function RichArticleEditor({
                   role="menuitem"
                   onMouseDown={handleToolbarMouseDown}
                   onClick={() => applyHighlightColor("remove")}
-                  className="mt-2.5 flex w-full items-center justify-center gap-1 rounded border border-zinc-200 bg-zinc-50 px-2 py-1 text-[11px] font-semibold text-zinc-700 transition-colors hover:border-[#C8102E] hover:bg-white hover:text-[#C8102E]"
+                  className="mt-2.5 flex w-full items-center justify-center gap-1 rounded border border-zinc-200 bg-zinc-50 px-2 py-1 text-[11px] font-semibold text-zinc-700 transition-colors hover:border-[#D71920] hover:bg-white hover:text-[#D71920]"
                 >
                   <X className="h-3 w-3" aria-hidden="true" />
                   <span>Remove Highlight</span>
@@ -2047,8 +2047,8 @@ export function RichArticleEditor({
             className={cn(
               "inline-flex h-7 items-center justify-center gap-1 rounded border px-2 text-[11px] font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-45",
               mediaOpen
-                ? "border-[#C8102E] bg-[#C8102E] text-white"
-                : "border-zinc-200 bg-white text-[#121212] hover:border-[#C8102E] hover:text-[#C8102E]"
+                ? "border-[#D71920] bg-[#D71920] text-white"
+                : "border-zinc-200 bg-white text-[#101010] hover:border-[#D71920] hover:text-[#D71920]"
             )}
           >
             <ImagePlus className="h-3.5 w-3.5" aria-hidden="true" />
@@ -2070,8 +2070,8 @@ export function RichArticleEditor({
             className={cn(
               "inline-flex items-center gap-1 rounded px-2.5 py-1 text-[11px] font-bold transition-colors",
               inWriteMode
-                ? "bg-[#121212] text-white"
-                : "text-zinc-600 hover:text-[#121212]"
+                ? "bg-[#101010] text-white"
+                : "text-zinc-600 hover:text-[#101010]"
             )}
           >
             <Pencil className="h-3 w-3" aria-hidden="true" />
@@ -2090,8 +2090,8 @@ export function RichArticleEditor({
             className={cn(
               "inline-flex items-center gap-1 rounded px-2.5 py-1 text-[11px] font-bold transition-colors",
               inPreviewMode
-                ? "bg-[#C8102E] text-white"
-                : "text-zinc-600 hover:text-[#121212]"
+                ? "bg-[#D71920] text-white"
+                : "text-zinc-600 hover:text-[#101010]"
             )}
           >
             <Eye className="h-3 w-3" aria-hidden="true" />
@@ -2124,8 +2124,8 @@ export function RichArticleEditor({
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-bold transition-colors",
                   mediaTab === "upload"
-                    ? "bg-[#121212] text-white"
-                    : "border border-zinc-200 bg-white text-zinc-700 hover:border-[#121212]"
+                    ? "bg-[#101010] text-white"
+                    : "border border-zinc-200 bg-white text-zinc-700 hover:border-[#101010]"
                 )}
               >
                 <Upload className="h-3.5 w-3.5" aria-hidden="true" />
@@ -2141,8 +2141,8 @@ export function RichArticleEditor({
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-bold transition-colors",
                   mediaTab === "url"
-                    ? "bg-[#121212] text-white"
-                    : "border border-zinc-200 bg-white text-zinc-700 hover:border-[#121212]"
+                    ? "bg-[#101010] text-white"
+                    : "border border-zinc-200 bg-white text-zinc-700 hover:border-[#101010]"
                 )}
               >
                 <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -2158,8 +2158,8 @@ export function RichArticleEditor({
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-bold transition-colors",
                   mediaTab === "gallery"
-                    ? "bg-[#121212] text-white"
-                    : "border border-zinc-200 bg-white text-zinc-700 hover:border-[#121212]"
+                    ? "bg-[#101010] text-white"
+                    : "border border-zinc-200 bg-white text-zinc-700 hover:border-[#101010]"
                 )}
               >
                 <Images className="h-3.5 w-3.5" aria-hidden="true" />
@@ -2174,7 +2174,7 @@ export function RichArticleEditor({
                 editorRef.current?.focus();
               }}
               aria-label="Close insert media panel"
-              className="rounded border border-zinc-200 bg-white p-1 text-zinc-600 hover:border-[#C8102E] hover:text-[#C8102E]"
+              className="rounded border border-zinc-200 bg-white p-1 text-zinc-600 hover:border-[#D71920] hover:text-[#D71920]"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -2195,22 +2195,22 @@ export function RichArticleEditor({
                   ? "చిత్రం లేదా వీడియో వివరణ..."
                   : "Brief caption shown below the image or video..."
               }
-              className="mt-1 w-full rounded border border-zinc-200 bg-white px-2.5 py-1.5 text-xs text-[#121212] focus:border-[#C8102E] focus:outline-none"
+              className="mt-1 w-full rounded border border-zinc-200 bg-white px-2.5 py-1.5 text-xs text-[#101010] focus:border-[#D71920] focus:outline-none"
             />
           </div>
 
           {mediaError && (
-            <p className="rounded border border-[#C8102E]/40 bg-[#C8102E]/10 px-2.5 py-1.5 text-xs font-medium text-[#C8102E]">
+            <p className="rounded border border-[#D71920]/40 bg-[#D71920]/10 px-2.5 py-1.5 text-xs font-medium text-[#D71920]">
               {mediaError}
             </p>
           )}
 
           {mediaTab === "upload" && (
-            <label className="flex cursor-pointer flex-col items-center justify-center rounded border border-dashed border-zinc-300 bg-white px-4 py-4 text-center transition-colors hover:border-[#C8102E]">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#121212]">
+            <label className="flex cursor-pointer flex-col items-center justify-center rounded border border-dashed border-zinc-300 bg-white px-4 py-4 text-center transition-colors hover:border-[#D71920]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#101010]">
                 {uploadingMedia && (
                   <Loader2
-                    className="h-3.5 w-3.5 animate-spin text-[#C8102E]"
+                    className="h-3.5 w-3.5 animate-spin text-[#D71920]"
                     aria-hidden="true"
                   />
                 )}
@@ -2223,7 +2223,7 @@ export function RichArticleEditor({
               {uploadingMedia && (
                 <div className="mt-2 h-1.5 w-44 max-w-full overflow-hidden rounded-full bg-zinc-200">
                   <div
-                    className="h-full bg-[#C8102E] transition-all duration-150"
+                    className="h-full bg-[#D71920] transition-all duration-150"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
@@ -2254,13 +2254,13 @@ export function RichArticleEditor({
                       ? "https://www.youtube.com/watch?v=... or https://youtu.be/..."
                       : "https://... (Image URL or YouTube URL)"
                   }
-                  className="rounded border border-zinc-200 bg-white px-2.5 py-1.5 text-xs text-[#121212] focus:border-[#C8102E] focus:outline-none sm:col-span-2"
+                  className="rounded border border-zinc-200 bg-white px-2.5 py-1.5 text-xs text-[#101010] focus:border-[#D71920] focus:outline-none sm:col-span-2"
                 />
                 <select
                   value={urlKind}
                   onChange={(e) => setUrlKind(e.target.value as UrlMediaKind)}
                   aria-label="Media type"
-                  className="rounded border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-[#121212] focus:border-[#C8102E] focus:outline-none"
+                  className="rounded border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-[#101010] focus:border-[#D71920] focus:outline-none"
                 >
                   <option value="auto">Auto-detect type</option>
                   <option value="image">Image URL</option>
@@ -2274,7 +2274,7 @@ export function RichArticleEditor({
                 <button
                   type="button"
                   onClick={handleInsertUrl}
-                  className="rounded bg-[#C8102E] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#9E0B22]"
+                  className="rounded bg-[#D71920] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#B0141A]"
                 >
                   Insert at Cursor
                 </button>
@@ -2287,7 +2287,7 @@ export function RichArticleEditor({
               {galleryItems.length === 0 ? (
                 <p className="rounded border border-zinc-200 bg-white px-3 py-4 text-center text-xs text-zinc-500">
                   No Gallery Media uploaded yet. Use the{" "}
-                  <span className="font-bold text-[#121212]">Upload File</span>{" "}
+                  <span className="font-bold text-[#101010]">Upload File</span>{" "}
                   tab or upload in the Gallery Media section above.
                 </p>
               ) : (
@@ -2329,7 +2329,7 @@ export function RichArticleEditor({
                                 caption: mediaCaption,
                               })
                             }
-                            className="shrink-0 rounded bg-[#121212] px-2 py-0.5 text-[10px] font-bold text-white transition-colors hover:bg-[#C8102E]"
+                            className="shrink-0 rounded bg-[#101010] px-2 py-0.5 text-[10px] font-bold text-white transition-colors hover:bg-[#D71920]"
                           >
                             Insert
                           </button>
@@ -2409,7 +2409,7 @@ export function RichArticleEditor({
             onPaste={handleEditorPaste}
             style={{ minHeight: `${minHeightPx}px` }}
             className={cn(
-              "tc-wysiwyg-editor block w-full resize-y overflow-y-auto px-4 py-3 text-sm leading-relaxed text-[#121212] focus:outline-none sm:text-[15px]",
+              "tc-wysiwyg-editor block w-full resize-y overflow-y-auto px-4 py-3 text-sm leading-relaxed text-[#101010] focus:outline-none sm:text-[15px]",
               isTelugu && "leading-[1.85]",
               disabled && "cursor-not-allowed bg-[#F4F4F5] text-zinc-600",
               textareaClassName
@@ -2424,12 +2424,12 @@ export function RichArticleEditor({
           className="min-h-[260px] bg-white px-4 py-4 sm:px-5"
         >
           {previewTitle?.trim() && (
-            <h4 className="mb-2 text-lg font-extrabold leading-snug text-[#121212]">
+            <h4 className="mb-2 text-lg font-extrabold leading-snug text-[#101010]">
               {previewTitle}
             </h4>
           )}
           {previewSummary?.trim() && (
-            <div className="mb-3 rounded-r border-l-4 border-[#C8102E] bg-[#F4F4F5] p-2.5 text-xs font-semibold text-[#121212] sm:text-sm">
+            <div className="mb-3 rounded-r border-l-4 border-[#D71920] bg-[#F4F4F5] p-2.5 text-xs font-semibold text-[#101010] sm:text-sm">
               {previewSummary}
             </div>
           )}

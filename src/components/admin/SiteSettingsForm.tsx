@@ -143,13 +143,13 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
   }
 
   const inputClass =
-    "mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] transition-colors focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20";
+    "mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="border-b border-zinc-200 pb-4">
-        <div className="border-l-4 border-[#C8102E] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#121212] sm:text-2xl">
+        <div className="border-l-4 border-[#D71920] pl-3">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
             Website Settings
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
@@ -166,7 +166,7 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
             "rounded border px-4 py-3 text-sm font-medium",
             banner.type === "success"
               ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-              : "border-[#C8102E]/40 bg-[#C8102E]/10 text-[#C8102E]"
+              : "border-[#D71920]/40 bg-[#D71920]/10 text-[#D71920]"
           )}
         >
           {banner.text}
@@ -176,13 +176,13 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
       {/* Brand Identity & Logo */}
       <section className="space-y-5 rounded border border-zinc-200 bg-white p-5">
         <h2 className="border-b border-zinc-200 pb-3">
-          <span className="border-l-4 border-[#C8102E] pl-3 text-sm font-bold uppercase tracking-wide text-[#121212]">
+          <span className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
             Brand Identity &amp; Logo
           </span>
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Brand Name (English) *
             </label>
             <input
@@ -194,7 +194,7 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Brand Name (Telugu) *
             </label>
             <input
@@ -207,7 +207,7 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Tagline
             </label>
             <input
@@ -219,10 +219,10 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
           </div>
           <div>
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
                 Logo URL
               </label>
-              <label className="cursor-pointer text-xs font-bold text-[#C8102E] hover:underline">
+              <label className="cursor-pointer text-xs font-bold text-[#D71920] hover:underline">
                 {uploadingLogo ? `Uploading ${logoProgress}%` : "Upload Logo"}
                 <input
                   type="file"
@@ -257,13 +257,13 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
       {/* Contact Details */}
       <section className="space-y-5 rounded border border-zinc-200 bg-white p-5">
         <h2 className="border-b border-zinc-200 pb-3">
-          <span className="border-l-4 border-[#C8102E] pl-3 text-sm font-bold uppercase tracking-wide text-[#121212]">
+          <span className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
             Newsroom Contact Details
           </span>
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Contact Email
             </label>
             <input
@@ -274,7 +274,7 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Contact Phone
             </label>
             <input
@@ -285,7 +285,7 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Office Address
             </label>
             <input
@@ -301,13 +301,13 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
       {/* Social Media & YouTube */}
       <section className="space-y-5 rounded border border-zinc-200 bg-white p-5">
         <h2 className="border-b border-zinc-200 pb-3">
-          <span className="border-l-4 border-[#C8102E] pl-3 text-sm font-bold uppercase tracking-wide text-[#121212]">
+          <span className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
             Social Media &amp; YouTube Channel URLs
           </span>
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               YouTube Channel URL
             </label>
             <input
@@ -319,7 +319,7 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Facebook URL
             </label>
             <input
@@ -330,7 +330,7 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               X / Twitter URL
             </label>
             <input
@@ -341,7 +341,7 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Instagram URL
             </label>
             <input
@@ -353,7 +353,7 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
           </div>
           <div className="sm:col-span-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
                 Official WhatsApp Channel URL
               </label>
               <a
@@ -390,13 +390,13 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
       {/* Default Bilingual SEO Metadata */}
       <section className="space-y-5 rounded border border-zinc-200 bg-white p-5">
         <h2 className="border-b border-zinc-200 pb-3">
-          <span className="border-l-4 border-[#C8102E] pl-3 text-sm font-bold uppercase tracking-wide text-[#121212]">
+          <span className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
             Default Bilingual SEO Metadata
           </span>
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Default SEO Title (Telugu)
             </label>
             <input
@@ -408,7 +408,7 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Default SEO Title (English)
             </label>
             <input
@@ -419,7 +419,7 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Default SEO Description (Telugu)
             </label>
             <textarea
@@ -431,7 +431,7 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Default SEO Description (English)
             </label>
             <textarea
@@ -447,13 +447,13 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
       {/* Footer Text */}
       <section className="space-y-5 rounded border border-zinc-200 bg-white p-5">
         <h2 className="border-b border-zinc-200 pb-3">
-          <span className="border-l-4 border-[#C8102E] pl-3 text-sm font-bold uppercase tracking-wide text-[#121212]">
+          <span className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
             Footer Editorial Summary
           </span>
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Footer About Text (Telugu)
             </label>
             <textarea
@@ -465,7 +465,7 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Footer About Text (English)
             </label>
             <textarea
@@ -482,7 +482,7 @@ export function SiteSettingsForm({ initialSettings }: SiteSettingsFormProps) {
         <button
           type="submit"
           disabled={isPending}
-          className="rounded bg-[#C8102E] px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#9E0B22] disabled:opacity-60"
+          className="rounded bg-[#D71920] px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:opacity-60"
         >
           {isPending ? "Saving Settings..." : "Save Website Settings"}
         </button>

@@ -39,6 +39,7 @@ const EMPTY_STYLE: InlineRunStyle = {
 
 const DEFAULT_INK_HEXES = new Set([
   "#000000",
+  "#101010",
   "#111111",
   "#121212",
   "#18181b",
@@ -227,7 +228,7 @@ export function createMediaCardElement(
     );
     removeBtn.title = options.isTelugu ? "తొలగించండి" : "Remove media";
     removeBtn.className =
-      "absolute right-2 top-2 z-10 inline-flex h-7 w-7 items-center justify-center rounded-full border border-black/15 bg-black/75 text-white shadow-sm transition-opacity hover:bg-[#C8102E] opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100";
+      "absolute right-2 top-2 z-10 inline-flex h-7 w-7 items-center justify-center rounded-full border border-black/15 bg-black/75 text-white shadow-sm transition-opacity hover:bg-[#D71920] opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100";
 
     const svgNS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNS, "svg");
@@ -257,7 +258,7 @@ export function createMediaCardElement(
 
     if (media.youtubeEmbedUrl) {
       const card = document.createElement("div");
-      card.className = "relative flex aspect-video max-h-[300px] w-full items-center justify-center bg-[#121212] overflow-hidden";
+      card.className = "relative flex aspect-video max-h-[300px] w-full items-center justify-center bg-[#101010] overflow-hidden";
 
       if (youtubeThumb) {
         const thumbImg = document.createElement("img");
@@ -274,7 +275,7 @@ export function createMediaCardElement(
 
       const playBadge = document.createElement("div");
       playBadge.className =
-        "flex h-12 w-12 items-center justify-center rounded-full bg-[#C8102E] text-white shadow-md";
+        "flex h-12 w-12 items-center justify-center rounded-full bg-[#D71920] text-white shadow-md";
       const svgNS = "http://www.w3.org/2000/svg";
       const playSvg = document.createElementNS(svgNS, "svg");
       playSvg.setAttribute("viewBox", "0 0 24 24");
@@ -605,6 +606,8 @@ function deriveElementStyle(
       if (normalized) {
         next.color = normalized;
       } else if (
+        rawColor.trim().toLowerCase() === "#101010" ||
+        rawColor.trim().toLowerCase() === "rgb(16, 16, 16)" ||
         rawColor.trim().toLowerCase() === "#121212" ||
         rawColor.trim().toLowerCase() === "rgb(18, 18, 18)" ||
         rawColor.trim().toLowerCase() === "#000000" ||

@@ -335,7 +335,7 @@ export function ShareButtons({
               e.stopPropagation();
               setPaperClipOpen(true);
             }}
-            className="inline-flex min-h-[34px] items-center gap-1.5 rounded border border-[#C8102E]/40 bg-white px-2.5 py-1 text-xs font-semibold text-[#C8102E] transition-colors hover:border-[#C8102E] hover:bg-[#C8102E]/10"
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded border border-[#D71920]/40 bg-white px-2.5 py-1 text-xs font-semibold text-[#D71920] transition-colors hover:border-[#D71920] hover:bg-[#D71920]/10"
           >
             <Newspaper className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
             <span>Paper Clip</span>

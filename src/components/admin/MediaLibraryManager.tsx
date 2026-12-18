@@ -115,8 +115,8 @@ export function MediaLibraryManager({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-4">
-        <div className="border-l-4 border-[#C8102E] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#121212] sm:text-2xl">
+        <div className="border-l-4 border-[#D71920] pl-3">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
             Media Library
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
@@ -125,7 +125,7 @@ export function MediaLibraryManager({
           </p>
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded bg-[#C8102E] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#9E0B22]">
+        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded bg-[#D71920] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#B0141A]">
           {uploading && (
             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
           )}
@@ -150,11 +150,11 @@ export function MediaLibraryManager({
           name="q"
           defaultValue={initialSearch}
           placeholder="Filter by file name..."
-          className="flex-1 rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+          className="flex-1 rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
         />
         <button
           type="submit"
-          className="rounded border border-zinc-200 bg-white px-4 py-2 text-sm font-bold text-[#121212] transition-colors hover:border-[#C8102E] hover:text-[#C8102E]"
+          className="rounded border border-zinc-200 bg-white px-4 py-2 text-sm font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
         >
           Filter
         </button>
@@ -167,7 +167,7 @@ export function MediaLibraryManager({
             "rounded border px-4 py-3 text-sm font-medium",
             banner.type === "success"
               ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-              : "border-[#C8102E]/40 bg-[#C8102E]/10 text-[#C8102E]"
+              : "border-[#D71920]/40 bg-[#D71920]/10 text-[#D71920]"
           )}
         >
           {banner.text}
@@ -203,7 +203,7 @@ export function MediaLibraryManager({
 
               <div className="flex flex-1 flex-col justify-between p-3.5 text-xs">
                 <div>
-                  <p className="truncate font-bold text-[#121212]">
+                  <p className="truncate font-bold text-[#101010]">
                     {item.file_name}
                   </p>
                   <p className="mt-1 tabular-nums text-zinc-500">
@@ -221,7 +221,7 @@ export function MediaLibraryManager({
                   <button
                     type="button"
                     onClick={() => handleCopyUrl(item)}
-                    className="flex-1 rounded border border-zinc-200 bg-[#F4F4F5] px-2.5 py-1 font-bold text-[#121212] hover:border-[#121212]"
+                    className="flex-1 rounded border border-zinc-200 bg-[#F4F4F5] px-2.5 py-1 font-bold text-[#101010] hover:border-[#101010]"
                   >
                     {copiedId === item.id ? "Copied!" : "Copy URL"}
                   </button>
@@ -229,7 +229,7 @@ export function MediaLibraryManager({
                     type="button"
                     disabled={isPending}
                     onClick={() => handleDelete(item)}
-                    className="rounded border border-[#C8102E]/40 bg-white px-2.5 py-1 font-bold text-[#C8102E] hover:bg-[#C8102E] hover:text-white disabled:opacity-50"
+                    className="rounded border border-[#D71920]/40 bg-white px-2.5 py-1 font-bold text-[#D71920] hover:bg-[#D71920] hover:text-white disabled:opacity-50"
                   >
                     Delete
                   </button>

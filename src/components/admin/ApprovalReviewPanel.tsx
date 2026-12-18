@@ -186,7 +186,7 @@ export function ApprovalReviewPanel({
     <div className="space-y-5 rounded border border-zinc-200 bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
         <div>
-          <h2 className="border-l-4 border-[#C8102E] pl-3 text-sm font-bold uppercase tracking-wide text-[#121212]">
+          <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
             Editorial Review Decision
           </h2>
           <p className="mt-1 text-xs text-zinc-600">
@@ -197,7 +197,7 @@ export function ApprovalReviewPanel({
 
         <Link
           href={`/admin/news/${articleId}/edit`}
-          className="rounded border border-zinc-200 bg-[#F4F4F5] px-3 py-1.5 text-xs font-bold text-[#121212] transition-colors hover:border-[#C8102E] hover:text-[#C8102E]"
+          className="rounded border border-zinc-200 bg-[#F4F4F5] px-3 py-1.5 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
         >
           Edit Telugu Content
         </Link>
@@ -230,7 +230,7 @@ export function ApprovalReviewPanel({
                 type="button"
                 disabled={isPending}
                 onClick={handleConfirmSuggestedApproval}
-                className="rounded bg-[#121212] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#C8102E] disabled:opacity-60"
+                className="rounded bg-[#101010] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#D71920] disabled:opacity-60"
               >
                 {isPending ? "Working..." : quickConfirmLabel}
               </button>
@@ -239,36 +239,36 @@ export function ApprovalReviewPanel({
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-5">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#101010]">
               Confirm Placement:
             </span>
 
-            <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#121212]">
+            <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#101010]">
               <input
                 type="checkbox"
                 checked={isLead}
                 onChange={(e) => setIsLead(e.target.checked)}
-                className="h-4 w-4 accent-[#C8102E]"
+                className="h-4 w-4 accent-[#D71920]"
               />
               <span>Lead Story</span>
             </label>
 
-            <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#121212]">
+            <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#101010]">
               <input
                 type="checkbox"
                 checked={isSupporting}
                 onChange={(e) => setIsSupporting(e.target.checked)}
-                className="h-4 w-4 accent-[#C8102E]"
+                className="h-4 w-4 accent-[#D71920]"
               />
               <span>Supporting Story</span>
             </label>
 
-            <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#121212]">
+            <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#101010]">
               <input
                 type="checkbox"
                 checked={isBreaking}
                 onChange={(e) => setIsBreaking(e.target.checked)}
-                className="h-4 w-4 accent-[#C8102E]"
+                className="h-4 w-4 accent-[#D71920]"
               />
               <span>Breaking News</span>
             </label>
@@ -282,7 +282,7 @@ export function ApprovalReviewPanel({
                 setIsSupporting(false);
                 setIsBreaking(false);
               }}
-              className="text-xs font-bold text-zinc-600 underline hover:text-[#C8102E]"
+              className="text-xs font-bold text-zinc-600 underline hover:text-[#D71920]"
             >
               Reset to Standard
             </button>
@@ -297,7 +297,7 @@ export function ApprovalReviewPanel({
             "rounded border px-3.5 py-2.5 text-sm font-medium",
             banner.type === "success"
               ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-              : "border-[#C8102E]/40 bg-[#C8102E]/10 text-[#C8102E]"
+              : "border-[#D71920]/40 bg-[#D71920]/10 text-[#D71920]"
           )}
         >
           {banner.text}
@@ -317,7 +317,7 @@ export function ApprovalReviewPanel({
           value={feedback}
           onChange={(e) => setFeedback(e.target.value)}
           placeholder="Specify factual checks, Telugu spelling adjustments, headline edits, or image requirements..."
-          className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+          className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
         />
       </div>
 
@@ -358,7 +358,7 @@ export function ApprovalReviewPanel({
           type="button"
           disabled={isPending}
           onClick={() => handleDecision("rejected")}
-          className="inline-flex items-center gap-1.5 rounded border border-[#C8102E] bg-white px-4 py-2 text-sm font-bold text-[#C8102E] transition-colors hover:bg-[#C8102E] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded border border-[#D71920] bg-white px-4 py-2 text-sm font-bold text-[#D71920] transition-colors hover:bg-[#D71920] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isPending && activeAction === "rejected" && (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -375,7 +375,7 @@ export function ApprovalReviewPanel({
             type="button"
             disabled={isPending}
             onClick={handlePublishNow}
-            className="ml-auto inline-flex items-center gap-1.5 rounded bg-[#C8102E] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#9E0B22] disabled:cursor-not-allowed disabled:opacity-60"
+            className="ml-auto inline-flex items-center gap-1.5 rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isPending && activeAction === "publish" && (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

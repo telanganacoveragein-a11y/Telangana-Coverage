@@ -72,16 +72,16 @@ export default async function ReporterDashboardPage() {
     <div className="space-y-6">
       {/* Editorial Desk Header & Quick Actions */}
       <div className="flex flex-col gap-4 border-b border-zinc-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="border-l-4 border-[#C8102E] pl-3">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#C8102E]">
+        <div className="border-l-4 border-[#D71920] pl-3">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#D71920]">
             Reporter Dispatch Portal
           </p>
-          <h1 className="mt-0.5 text-xl font-extrabold uppercase tracking-tight text-[#121212] sm:text-2xl">
+          <h1 className="mt-0.5 text-xl font-extrabold uppercase tracking-tight text-[#101010] sm:text-2xl">
             Reporter Workspace
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
             Welcome back,{" "}
-            <span className="font-semibold text-[#121212]">
+            <span className="font-semibold text-[#101010]">
               {profile.full_name}
             </span>
           </p>
@@ -90,25 +90,25 @@ export default async function ReporterDashboardPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/reporter/articles/new"
-            className="inline-flex min-h-[38px] items-center rounded bg-[#C8102E] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#9E0B22]"
+            className="inline-flex min-h-[38px] items-center rounded bg-[#D71920] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#B0141A]"
           >
             + New Article
           </Link>
           <Link
             href="/reporter/articles"
-            className="inline-flex min-h-[38px] items-center rounded border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-[#121212] transition-colors hover:border-[#C8102E] hover:text-[#C8102E]"
+            className="inline-flex min-h-[38px] items-center rounded border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
           >
             My Articles
           </Link>
           <Link
             href="/reporter/notifications"
-            className="inline-flex min-h-[38px] items-center rounded border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-[#121212] transition-colors hover:border-[#C8102E] hover:text-[#C8102E]"
+            className="inline-flex min-h-[38px] items-center rounded border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
           >
             Notifications
           </Link>
           <Link
             href="/reporter/profile"
-            className="inline-flex min-h-[38px] items-center rounded border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-[#121212] transition-colors hover:border-[#C8102E] hover:text-[#C8102E]"
+            className="inline-flex min-h-[38px] items-center rounded border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
           >
             Profile
           </Link>
@@ -122,9 +122,9 @@ export default async function ReporterDashboardPage() {
             key={card.label}
             href={card.href}
             className={cn(
-              "group flex flex-col justify-between rounded border bg-white p-4 transition-colors hover:border-[#C8102E]",
+              "group flex flex-col justify-between rounded border bg-white p-4 transition-colors hover:border-[#D71920]",
               card.accent
-                ? "border-[#C8102E]/60 border-t-2 border-t-[#C8102E]"
+                ? "border-[#D71920]/60 border-t-2 border-t-[#D71920]"
                 : "border-zinc-200"
             )}
           >
@@ -134,7 +134,7 @@ export default async function ReporterDashboardPage() {
             <p
               className={cn(
                 "mt-3 text-2xl font-extrabold tabular-nums tracking-tight",
-                card.accent ? "text-[#C8102E]" : "text-[#121212]"
+                card.accent ? "text-[#D71920]" : "text-[#101010]"
               )}
             >
               {card.value}
@@ -147,12 +147,12 @@ export default async function ReporterDashboardPage() {
         {/* Recent Submissions Table */}
         <section className="min-w-0 rounded border border-zinc-200 bg-white p-4 sm:p-5 lg:col-span-8">
           <div className="mb-4 flex items-center justify-between gap-3 border-b border-zinc-200 pb-3">
-            <h2 className="border-l-4 border-[#C8102E] pl-3 text-sm font-bold uppercase tracking-wide text-[#121212]">
+            <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
               Recent Submissions
             </h2>
             <Link
               href="/reporter/articles"
-              className="shrink-0 text-xs font-bold text-[#C8102E] hover:underline"
+              className="shrink-0 text-xs font-bold text-[#D71920] hover:underline"
             >
               View all
             </Link>
@@ -175,7 +175,7 @@ export default async function ReporterDashboardPage() {
                     return (
                       <tr key={item.id} className="hover:bg-zinc-50">
                         <td className="px-3 py-3">
-                          <p className="line-clamp-1 font-semibold text-[#121212]" lang="te">
+                          <p className="line-clamp-1 font-semibold text-[#101010]" lang="te">
                             {item.headlineTe || item.headlineEn || item.slug}
                           </p>
                           <p className="text-xs tabular-nums text-zinc-500">
@@ -198,7 +198,7 @@ export default async function ReporterDashboardPage() {
                         <td className="px-3 py-3 text-right">
                           <Link
                             href={`/reporter/articles/${item.id}/edit`}
-                            className="text-xs font-bold text-[#C8102E] hover:underline"
+                            className="text-xs font-bold text-[#D71920] hover:underline"
                           >
                             {item.status === "draft" ||
                             item.status === "changes_requested"
@@ -217,7 +217,7 @@ export default async function ReporterDashboardPage() {
               No submissions yet. Create your first Telugu dispatch using the{" "}
               <Link
                 href="/reporter/articles/new"
-                className="font-bold text-[#C8102E] hover:underline"
+                className="font-bold text-[#D71920] hover:underline"
               >
                 New Article
               </Link>{" "}
@@ -229,12 +229,12 @@ export default async function ReporterDashboardPage() {
         {/* Recent Owner Feedback Panel */}
         <section className="min-w-0 rounded border border-zinc-200 bg-white p-4 sm:p-5 lg:col-span-4">
           <div className="mb-4 flex items-center justify-between gap-3 border-b border-zinc-200 pb-3">
-            <h2 className="border-l-4 border-[#C8102E] pl-3 text-sm font-bold uppercase tracking-wide text-[#121212]">
+            <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
               Recent Owner Feedback
             </h2>
             <Link
               href="/reporter/notifications"
-              className="shrink-0 text-xs font-bold text-[#C8102E] hover:underline"
+              className="shrink-0 text-xs font-bold text-[#D71920] hover:underline"
             >
               Alerts
             </Link>
@@ -248,7 +248,7 @@ export default async function ReporterDashboardPage() {
                   className="rounded border border-zinc-200 bg-[#F4F4F5] p-3"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold uppercase text-[#C8102E]">
+                    <span className="text-[11px] font-bold uppercase text-[#D71920]">
                       {review.decision.replace("_", " ")}
                     </span>
                     <span className="text-[11px] tabular-nums text-zinc-500">
@@ -257,7 +257,7 @@ export default async function ReporterDashboardPage() {
                   </div>
                   <Link
                     href={`/reporter/articles/${review.article_id}/edit`}
-                    className="mt-1 block line-clamp-1 text-xs font-bold text-[#121212] hover:text-[#C8102E]"
+                    className="mt-1 block line-clamp-1 text-xs font-bold text-[#101010] hover:text-[#D71920]"
                   >
                     {review.articleTitle}
                   </Link>

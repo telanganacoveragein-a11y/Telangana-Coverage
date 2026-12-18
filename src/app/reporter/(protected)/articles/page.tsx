@@ -31,8 +31,8 @@ export default async function ReporterArticlesPage({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-4">
-        <div className="border-l-4 border-[#C8102E] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-tight text-[#121212] sm:text-2xl">
+        <div className="border-l-4 border-[#D71920] pl-3">
+          <h1 className="text-xl font-extrabold uppercase tracking-tight text-[#101010] sm:text-2xl">
             My Articles
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
@@ -43,7 +43,7 @@ export default async function ReporterArticlesPage({
 
         <Link
           href="/reporter/articles/new"
-          className="inline-flex min-h-[38px] items-center rounded bg-[#C8102E] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#9E0B22]"
+          className="inline-flex min-h-[38px] items-center rounded bg-[#D71920] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#B0141A]"
         >
           + New Article
         </Link>
@@ -65,8 +65,8 @@ export default async function ReporterArticlesPage({
               className={cn(
                 "rounded border px-3.5 py-1.5 text-xs font-bold transition-colors",
                 isCurrent
-                  ? "border-[#C8102E] bg-[#C8102E] text-white"
-                  : "border-zinc-200 bg-white text-zinc-600 hover:border-[#C8102E] hover:text-[#C8102E]"
+                  ? "border-[#D71920] bg-[#D71920] text-white"
+                  : "border-zinc-200 bg-white text-zinc-600 hover:border-[#D71920] hover:text-[#D71920]"
               )}
             >
               {tab.label}
@@ -99,12 +99,12 @@ export default async function ReporterArticlesPage({
                   return (
                     <tr key={article.id} className="hover:bg-zinc-50">
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-[#121212]" lang="te">
+                        <p className="font-semibold text-[#101010]" lang="te">
                           {article.headlineTe || article.headlineEn || article.slug}
                         </p>
                       </td>
                       <td className="px-4 py-3 text-xs text-zinc-600">
-                        <span className="font-semibold text-[#121212]">
+                        <span className="font-semibold text-[#101010]">
                           {article.categoryName}
                         </span>
                         {article.districtName && (
@@ -129,7 +129,7 @@ export default async function ReporterArticlesPage({
                       <td className="space-x-3 px-4 py-3 text-right">
                         <Link
                           href={`/reporter/articles/${article.id}/edit`}
-                          className="text-xs font-bold text-[#C8102E] hover:underline"
+                          className="text-xs font-bold text-[#D71920] hover:underline"
                         >
                           {canEdit ? "Edit" : "Inspect"}
                         </Link>
@@ -137,7 +137,7 @@ export default async function ReporterArticlesPage({
                           <Link
                             href={`/te/news/${article.slug}`}
                             target="_blank"
-                            className="text-xs font-bold text-[#121212] hover:text-[#C8102E] hover:underline"
+                            className="text-xs font-bold text-[#101010] hover:text-[#D71920] hover:underline"
                           >
                             View Public
                           </Link>

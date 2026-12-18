@@ -48,7 +48,7 @@ export default function ForgotPasswordPage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-[#F4F4F5] px-4 py-10 sm:px-6">
       <div className="w-full max-w-md overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm">
-        <div className="h-1.5 w-full bg-[#C8102E]" />
+        <div className="h-1.5 w-full bg-[#D71920]" />
 
         <div className="border-b border-zinc-200 bg-white px-6 py-5 text-center">
           <Link href="/te" className="inline-flex justify-center">
@@ -62,16 +62,16 @@ export default function ForgotPasswordPage() {
             />
           </Link>
           <div className="mt-3">
-            <span className="inline-flex items-center gap-1.5 rounded border border-zinc-200 bg-[#F4F4F5] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#121212]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C8102E]" />
+            <span className="inline-flex items-center gap-1.5 rounded border border-zinc-200 bg-[#F4F4F5] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#101010]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D71920]" />
               ACCOUNT RECOVERY
             </span>
           </div>
         </div>
 
         <div className="p-6 sm:p-8">
-          <div className="border-l-4 border-[#C8102E] pl-3">
-            <h1 className="text-lg font-extrabold uppercase tracking-wide text-[#121212]">
+          <div className="border-l-4 border-[#D71920] pl-3">
+            <h1 className="text-lg font-extrabold uppercase tracking-wide text-[#101010]">
               Forgot Password
             </h1>
             <p className="mt-1 text-sm text-zinc-600">
@@ -86,7 +86,7 @@ export default function ForgotPasswordPage() {
               className={
                 statusMessage.type === "success"
                   ? "mt-4 rounded border border-emerald-300 bg-emerald-50 px-3.5 py-2.5 text-sm font-medium text-emerald-800"
-                  : "mt-4 rounded border border-[#C8102E]/40 bg-[#C8102E]/10 px-3.5 py-2.5 text-sm font-medium text-[#C8102E]"
+                  : "mt-4 rounded border border-[#D71920]/40 bg-[#D71920]/10 px-3.5 py-2.5 text-sm font-medium text-[#D71920]"
               }
             >
               {statusMessage.text}
@@ -97,7 +97,7 @@ export default function ForgotPasswordPage() {
             <div>
               <label
                 htmlFor="forgot-email"
-                className="block text-xs font-bold uppercase tracking-wider text-[#121212]"
+                className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
               >
                 Email Address
               </label>
@@ -109,24 +109,24 @@ export default function ForgotPasswordPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-[#121212] transition-colors focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20"
+                className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-[#101010] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
               />
             </div>
 
             <button
               type="submit"
               disabled={isPending}
-              className="w-full rounded bg-[#C8102E] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#9E0B22] disabled:opacity-60"
+              className="w-full rounded bg-[#D71920] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:opacity-60"
             >
               {isPending ? "Sending link..." : "Send Reset Link"}
             </button>
           </form>
 
           <div className="mt-6 flex items-center justify-between border-t border-zinc-200 pt-4 text-xs text-zinc-600">
-            <Link href="/reporter/login" className="font-medium hover:text-[#C8102E]">
+            <Link href="/reporter/login" className="font-medium hover:text-[#D71920]">
               Reporter Sign In
             </Link>
-            <Link href="/admin/login" className="font-medium hover:text-[#C8102E]">
+            <Link href="/admin/login" className="font-medium hover:text-[#D71920]">
               Admin Sign In
             </Link>
           </div>

@@ -48,7 +48,7 @@ export default function Icon() {
             left: 0,
             right: 0,
             height: 7,
-            background: "#C8102E",
+            background: "#D71920",
             display: "flex",
           }}
         />

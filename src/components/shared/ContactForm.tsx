@@ -128,14 +128,14 @@ export function ContactForm({ locale, districts }: ContactFormProps) {
             defaultValue=""
             className="mt-1 w-full rounded border border-tc-border bg-tc-white px-3 py-2 text-sm text-tc-black focus:border-tc-red focus:outline-none"
           >
-            <option value="" className="bg-white text-[#121212]">
+            <option value="" className="bg-white text-[#101010]">
               -- Select District --
             </option>
             {safeDistricts.map((district) => (
               <option
                 key={district.id}
                 value={district.id}
-                className="bg-white text-[#121212]"
+                className="bg-white text-[#101010]"
               >
                 {district.name_te}
               </option>

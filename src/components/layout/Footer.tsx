@@ -2,6 +2,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/AdSlot";
+import { getActiveAdByPlacement } from "@/data/media-ads";
 import { ResponsiveNewsImage } from "@/components/shared/ResponsiveNewsImage";
 import { ScrollToTopButton } from "@/components/shared/ScrollToTopButton";
 import { WhatsAppLineIcon } from "@/components/shared/social-icons";
@@ -43,10 +44,11 @@ const KEY_TELANGANA_DISTRICTS = [
 
 export async function Footer({ locale, categories }: FooterProps) {
   const currentYear = new Date().getFullYear();
-  const [siteSettings, resolvedCategories, recentResult] = await Promise.all([
+  const [siteSettings, resolvedCategories, recentResult, footerAd] = await Promise.all([
     getPublicSiteSettings(),
     categories ? Promise.resolve(categories) : getActiveCategories(),
     getPaginatedArticles({ locale, page: 1, pageSize: 4 }),
+    getActiveAdByPlacement("footer_banner"),
   ]);
 
   const footerCategories = (
@@ -71,22 +73,31 @@ export async function Footer({ locale, categories }: FooterProps) {
         siteSettings.footerAboutTe ||
         "Trusted Telugu news portal covering all 33 districts of Telangana with breaking updates and live television.";
 
-  return (
-    <footer className="mt-12 border-t border-zinc-200 bg-[#121212] text-white">
-      {/* Visible Footer Leaderboard Ad Slot */}
-      <div className="border-b border-zinc-800 bg-[#18181B]">
-        <div className="mx-auto w-full max-w-[1320px] px-4 py-5 sm:px-6 lg:px-8">
-          <AdSlot placement="footer_banner" locale={locale} />
-        </div>
-      </div>
+  const hasFooterAd = Boolean(
+    footerAd?.image_url?.trim() &&
+      (footerAd.target_url.startsWith("https://") ||
+        footerAd.target_url.startsWith("http://") ||
+        footerAd.target_url.startsWith("/"))
+  );
 
-      {/* 4-Column Deep Charcoal Broadsheet Footer Grid */}
-      <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+  return (
+    <footer className="mt-12 border-t border-zinc-200 bg-[#101010] text-white">
+      {/* Visible Footer Leaderboard Ad Slot */}
+      {hasFooterAd && (
+        <div className="border-b border-zinc-800 bg-[#18181B]">
+          <div className="mx-auto w-full max-w-[72rem] px-3 py-5 sm:px-4">
+            <AdSlot placement="footer_banner" locale={locale} hideWhenEmpty />
+          </div>
+        </div>
+      )}
+
+      {/* 4-Column Deep Black Broadsheet Footer Grid */}
+      <div className="mx-auto grid w-full max-w-[72rem] grid-cols-1 gap-8 px-3 py-10 sm:px-4 md:grid-cols-2 lg:grid-cols-4">
         {/* Column 1: Brand Identity, Mission, Contact & Advertise With Us CTA */}
         <div className="space-y-4">
           <Link
             href={`/${locale}`}
-            className="inline-flex items-center rounded-sm bg-white px-3 py-1.5 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8102E]"
+            className="inline-flex items-center rounded-sm bg-white px-3 py-1.5 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]"
           >
             <Image
               src={resolvedLogoSrc}
@@ -106,7 +117,7 @@ export async function Footer({ locale, categories }: FooterProps) {
             {siteSettings.contactEmail && (
               <p className="flex items-center gap-2">
                 <Mail
-                  className="h-3.5 w-3.5 shrink-0 text-[#C8102E]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#D71920]"
                   aria-hidden="true"
                 />
                 <a
@@ -120,7 +131,7 @@ export async function Footer({ locale, categories }: FooterProps) {
             {siteSettings.contactPhone && (
               <p className="flex items-center gap-2">
                 <Phone
-                  className="h-3.5 w-3.5 shrink-0 text-[#C8102E]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#D71920]"
                   aria-hidden="true"
                 />
                 <a
@@ -134,7 +145,7 @@ export async function Footer({ locale, categories }: FooterProps) {
             {siteSettings.officeAddress && (
               <p className="flex items-center gap-2">
                 <MapPin
-                  className="h-3.5 w-3.5 shrink-0 text-[#C8102E]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#D71920]"
                   aria-hidden="true"
                 />
                 <span>{siteSettings.officeAddress}</span>
@@ -145,7 +156,7 @@ export async function Footer({ locale, categories }: FooterProps) {
           <div>
             <Link
               href={`/${locale}/contact`}
-              className="inline-flex items-center rounded bg-[#C8102E] px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-[#9E0B22]"
+              className="inline-flex items-center rounded bg-[#D71920] px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-[#B0141A]"
             >
               Advertise With Us
             </Link>
@@ -167,7 +178,7 @@ export async function Footer({ locale, categories }: FooterProps) {
                       ? `/${locale}/districts`
                       : `/${locale}/categories/${item.slug}`
                   }
-                  className="transition-colors hover:text-[#C8102E] hover:underline"
+                  className="transition-colors hover:text-[#D71920] hover:underline"
                 >
                   {item.name_en}
                 </Link>
@@ -200,7 +211,7 @@ export async function Footer({ locale, categories }: FooterProps) {
                 <Link
                   href={`/${locale}/districts/${district.slug}`}
                   lang="te"
-                  className="transition-colors hover:text-[#C8102E] hover:underline"
+                  className="transition-colors hover:text-[#D71920] hover:underline"
                 >
                   {district.name_te}
                 </Link>
@@ -211,7 +222,7 @@ export async function Footer({ locale, categories }: FooterProps) {
           <div className="mt-4">
             <Link
               href={`/${locale}/districts`}
-              className="inline-flex items-center rounded border border-zinc-700 bg-[#18181B] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:border-[#C8102E] hover:bg-[#C8102E]"
+              className="inline-flex items-center rounded border border-zinc-700 bg-[#18181B] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:border-[#D71920] hover:bg-[#D71920]"
             >
               View All 33 Districts
             </Link>
@@ -255,7 +266,7 @@ export async function Footer({ locale, categories }: FooterProps) {
                       <div className="min-w-0 flex-1">
                         <p
                           lang="te"
-                          className="line-clamp-2 text-xs font-normal leading-snug text-zinc-100 transition-colors group-hover:text-[#C8102E]"
+                          className="line-clamp-2 text-xs font-normal leading-snug text-zinc-100 transition-colors group-hover:text-[#D71920]"
                         >
                           {post.title}
                         </p>
@@ -288,7 +299,7 @@ export async function Footer({ locale, categories }: FooterProps) {
 
       {/* Bottom Legal, Staff, Social & Scroll-to-Top Bar */}
       <div className="border-t border-zinc-800 bg-zinc-950">
-        <div className="mx-auto flex w-full max-w-[1320px] flex-col items-center justify-between gap-3 px-4 py-4 text-xs text-zinc-400 sm:px-6 lg:flex-row lg:px-8">
+        <div className="mx-auto flex w-full max-w-[72rem] flex-col items-center justify-between gap-3 px-3 py-4 text-xs text-zinc-400 sm:px-4 lg:flex-row">
           <p className="text-center lg:text-left">
             © {currentYear} Telangana Coverage. All rights reserved.
           </p>

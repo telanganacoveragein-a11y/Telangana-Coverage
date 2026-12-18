@@ -58,7 +58,7 @@ export default function AppleIcon() {
             left: 0,
             right: 0,
             height: 14,
-            background: "#C8102E",
+            background: "#D71920",
             display: "flex",
           }}
         />

@@ -3,7 +3,7 @@ export function HomeSkeleton() {
     <div
       aria-busy="true"
       aria-label="Loading newsroom feed"
-      className="mx-auto w-full max-w-[1320px] animate-pulse space-y-6 px-4 py-5 sm:space-y-8 sm:px-6 sm:py-7 lg:px-8"
+      className="mx-auto w-full max-w-[72rem] animate-pulse space-y-6 px-3 py-5 sm:space-y-8 sm:px-4 sm:py-7"
     >
       {/* Top Leaderboard Placeholder */}
       <div className="h-20 w-full rounded bg-zinc-200/80 sm:h-24" />
@@ -72,7 +72,7 @@ export function ArticleListSkeleton() {
     <div
       aria-busy="true"
       aria-label="Loading stories"
-      className="mx-auto w-full max-w-[1320px] animate-pulse space-y-6 px-4 py-5 sm:space-y-8 sm:px-6 sm:py-7 lg:px-8"
+      className="mx-auto w-full max-w-[72rem] animate-pulse space-y-6 px-3 py-5 sm:space-y-8 sm:px-4 sm:py-7"
     >
       <div className="border-b-2 border-zinc-200 pb-4">
         <div className="h-3 w-36 rounded bg-zinc-200" />
@@ -112,7 +112,7 @@ export function ArticleDetailSkeleton() {
     <div
       aria-busy="true"
       aria-label="Loading article"
-      className="mx-auto w-full max-w-[1320px] animate-pulse px-4 py-5 sm:px-6 sm:py-7 lg:px-8"
+      className="mx-auto w-full max-w-[72rem] animate-pulse px-3 py-5 sm:px-4 sm:py-7"
     >
       <div className="mb-4 h-3 w-48 rounded bg-zinc-200" />
 

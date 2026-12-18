@@ -30,7 +30,7 @@ function renderStatusTransition(metadata: Record<string, unknown>) {
       )}
       {prev && next && <span className="text-zinc-400">to</span>}
       {next && (
-        <span className="rounded bg-[#C8102E]/10 px-2 py-0.5 text-[#C8102E]">
+        <span className="rounded bg-[#D71920]/10 px-2 py-0.5 text-[#D71920]">
           {next}
         </span>
       )}
@@ -45,8 +45,8 @@ export default async function AdminAuditLogsPage() {
   return (
     <div className="space-y-6">
       <div className="border-b border-zinc-200 pb-4">
-        <div className="border-l-4 border-[#C8102E] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#121212] sm:text-2xl">
+        <div className="border-l-4 border-[#D71920] pl-3">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
             Newsroom Audit Logs
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
@@ -76,23 +76,23 @@ export default async function AdminAuditLogsPage() {
                       {formatIstDateTime(log.created_at, "en")}
                     </td>
                     <td className="px-4 py-3">
-                      <span className="font-semibold text-[#121212]">
+                      <span className="font-semibold text-[#101010]">
                         {log.actorName}
                       </span>
                       <span
                         className={cn(
                           "ml-2 rounded px-2 py-0.5 text-[10px] font-bold uppercase",
                           log.actorRole === "owner"
-                            ? "bg-[#C8102E]/10 text-[#C8102E]"
+                            ? "bg-[#D71920]/10 text-[#D71920]"
                             : log.actorRole === "reporter"
-                              ? "border border-zinc-300 bg-[#F4F4F5] text-[#121212]"
+                              ? "border border-zinc-300 bg-[#F4F4F5] text-[#101010]"
                               : "bg-zinc-200 text-zinc-700"
                         )}
                       >
                         {log.actorRole}
                       </span>
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs font-bold text-[#121212]">
+                    <td className="px-4 py-3 font-mono text-xs font-bold text-[#101010]">
                       {log.action}
                     </td>
                     <td className="px-4 py-3 text-xs text-zinc-600">

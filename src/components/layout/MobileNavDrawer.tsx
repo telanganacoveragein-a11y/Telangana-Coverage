@@ -100,7 +100,7 @@ export function MobileNavDrawer({
         aria-label="Open navigation menu"
         className={
           variant === "light"
-            ? "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded border border-zinc-300 bg-white text-[#121212] transition-colors hover:border-[#C8102E] hover:text-[#C8102E] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#C8102E] md:hidden"
+            ? "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded border border-zinc-300 bg-white text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#D71920] md:hidden"
             : "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded border border-white/25 bg-tc-red-dark/70 text-tc-white transition-colors hover:bg-tc-red-dark focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white md:hidden"
         }
       >

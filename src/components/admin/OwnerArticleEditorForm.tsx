@@ -140,7 +140,7 @@ export function OwnerArticleEditorForm({
           "flex flex-wrap items-center justify-between gap-3 rounded border px-4 py-3 text-sm font-medium",
           banner.type === "success"
             ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-            : "border-[#C8102E]/40 bg-[#C8102E]/10 text-[#C8102E]"
+            : "border-[#D71920]/40 bg-[#D71920]/10 text-[#D71920]"
         )}
       >
         <span>{banner.text}</span>
@@ -148,7 +148,7 @@ export function OwnerArticleEditorForm({
           <button
             type="button"
             onClick={() => router.refresh()}
-            className="shrink-0 rounded bg-[#121212] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#C8102E]"
+            className="shrink-0 rounded bg-[#101010] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#D71920]"
           >
             Refresh Page
           </button>
@@ -302,13 +302,13 @@ export function OwnerArticleEditorForm({
   }
 
   const inputClass =
-    "mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#121212] transition-colors focus:border-[#C8102E] focus:outline-none focus:ring-2 focus:ring-[#C8102E]/20";
+    "mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20";
 
   function renderTeluguEditionInputs() {
     return (
       <div className="space-y-5 rounded border border-zinc-200 bg-white p-5">
         <h3 className="border-b border-zinc-200 pb-3">
-          <span className="border-l-4 border-[#C8102E] pl-3 text-sm font-bold uppercase tracking-wide text-[#121212]">
+          <span className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
             తెలుగు ఎడిషన్ (Telugu Edition)
           </span>
         </h3>
@@ -316,7 +316,7 @@ export function OwnerArticleEditorForm({
         <div>
           <label
             htmlFor="owner-te-title"
-            className="block text-xs font-bold uppercase tracking-wider text-[#121212]"
+            className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
           >
             హెడ్‌లైన్ (Headline) *
           </label>
@@ -333,7 +333,7 @@ export function OwnerArticleEditorForm({
         <div>
           <label
             htmlFor="owner-te-subtitle"
-            className="block text-xs font-bold uppercase tracking-wider text-[#121212]"
+            className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
           >
             సబ్-హెడ్‌లైన్ (Subheadline)
           </label>
@@ -350,7 +350,7 @@ export function OwnerArticleEditorForm({
         <div>
           <label
             htmlFor="owner-te-content"
-            className="block text-xs font-bold uppercase tracking-wider text-[#121212]"
+            className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
           >
             పూర్తి వార్త (Full Article Content) *
           </label>
@@ -378,14 +378,14 @@ export function OwnerArticleEditorForm({
 
       <div className="space-y-5 rounded border border-zinc-200 bg-white p-5">
         <h2 className="border-b border-zinc-200 pb-3">
-          <span className="border-l-4 border-[#C8102E] pl-3 text-sm font-bold uppercase tracking-wide text-[#121212]">
+          <span className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
             Classification, Placement &amp; Media
           </span>
         </h2>
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Category *
             </label>
             <select
@@ -402,7 +402,7 @@ export function OwnerArticleEditorForm({
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Telangana District
             </label>
             <select
@@ -421,32 +421,32 @@ export function OwnerArticleEditorForm({
 
           {/* Placement Flags */}
           <div className="flex flex-wrap items-center gap-6 rounded border border-zinc-200 bg-[#F4F4F5] px-4 py-3 lg:col-span-2">
-            <label className="flex items-center gap-2 text-sm font-semibold text-[#121212]">
+            <label className="flex items-center gap-2 text-sm font-semibold text-[#101010]">
               <input
                 type="checkbox"
                 checked={isLead}
                 onChange={(e) => setIsLead(e.target.checked)}
-                className="h-4 w-4 accent-[#C8102E]"
+                className="h-4 w-4 accent-[#D71920]"
               />
               <span>Lead Story</span>
             </label>
 
-            <label className="flex items-center gap-2 text-sm font-semibold text-[#121212]">
+            <label className="flex items-center gap-2 text-sm font-semibold text-[#101010]">
               <input
                 type="checkbox"
                 checked={isSupporting}
                 onChange={(e) => setIsSupporting(e.target.checked)}
-                className="h-4 w-4 accent-[#C8102E]"
+                className="h-4 w-4 accent-[#D71920]"
               />
               <span>Supporting Story</span>
             </label>
 
-            <label className="flex items-center gap-2 text-sm font-semibold text-[#121212]">
+            <label className="flex items-center gap-2 text-sm font-semibold text-[#101010]">
               <input
                 type="checkbox"
                 checked={isBreaking}
                 onChange={(e) => setIsBreaking(e.target.checked)}
-                className="h-4 w-4 accent-[#C8102E]"
+                className="h-4 w-4 accent-[#D71920]"
               />
               <span>Breaking News Badge</span>
             </label>
@@ -454,7 +454,7 @@ export function OwnerArticleEditorForm({
 
           {/* Featured Image */}
           <div className="space-y-2">
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               Featured Image
             </label>
             {featuredImageUrl ? (
@@ -477,7 +477,7 @@ export function OwnerArticleEditorForm({
                   />
                 )}
                 <div className="absolute right-2 top-2 flex items-center gap-1.5">
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded bg-[#121212]/85 px-2.5 py-1 text-xs font-bold text-white hover:bg-[#121212]">
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded bg-[#101010]/85 px-2.5 py-1 text-xs font-bold text-white hover:bg-[#101010]">
                     {uploadingFeatured && (
                       <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
                     )}
@@ -499,17 +499,17 @@ export function OwnerArticleEditorForm({
                       setFeaturedImageUrl("");
                       setFeaturedMediaId("");
                     }}
-                    className="rounded bg-[#121212]/85 px-2.5 py-1 text-xs font-bold text-white hover:bg-[#C8102E] disabled:opacity-60"
+                    className="rounded bg-[#101010]/85 px-2.5 py-1 text-xs font-bold text-white hover:bg-[#D71920] disabled:opacity-60"
                   >
                     Remove
                   </button>
                 </div>
               </div>
             ) : (
-              <label className="flex cursor-pointer flex-col items-center justify-center rounded border border-dashed border-zinc-200 bg-[#F4F4F5] p-6 text-center transition-colors hover:border-[#C8102E]">
-                <span className="inline-flex items-center gap-2 text-sm font-bold text-[#121212]">
+              <label className="flex cursor-pointer flex-col items-center justify-center rounded border border-dashed border-zinc-200 bg-[#F4F4F5] p-6 text-center transition-colors hover:border-[#D71920]">
+                <span className="inline-flex items-center gap-2 text-sm font-bold text-[#101010]">
                   {uploadingFeatured && (
-                    <Loader2 className="h-4 w-4 animate-spin text-[#C8102E]" aria-hidden="true" />
+                    <Loader2 className="h-4 w-4 animate-spin text-[#D71920]" aria-hidden="true" />
                   )}
                   <span>
                     {uploadingFeatured
@@ -520,7 +520,7 @@ export function OwnerArticleEditorForm({
                 {uploadingFeatured && (
                   <div className="mt-2 h-1.5 w-48 max-w-full overflow-hidden rounded-full bg-zinc-200">
                     <div
-                      className="h-full bg-[#C8102E] transition-all duration-150"
+                      className="h-full bg-[#D71920] transition-all duration-150"
                       style={{ width: `${featuredProgress}%` }}
                     />
                   </div>
@@ -538,7 +538,7 @@ export function OwnerArticleEditorForm({
 
           {/* YouTube Video */}
           <div className="space-y-2">
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#121212]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
               YouTube Video URL / ID
             </label>
             <input
@@ -549,7 +549,7 @@ export function OwnerArticleEditorForm({
               className={inputClass}
             />
             {youtubeEmbedUrl && (
-              <div className="aspect-video w-full overflow-hidden rounded border border-zinc-200 bg-[#121212]">
+              <div className="aspect-video w-full overflow-hidden rounded border border-zinc-200 bg-[#101010]">
                 <iframe
                   src={youtubeEmbedUrl}
                   title="YouTube video preview"
@@ -563,12 +563,12 @@ export function OwnerArticleEditorForm({
           {/* Gallery Uploader */}
           <div className="space-y-3 lg:col-span-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#121212]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#101010]">
                 Gallery Images ({galleryMedia.length})
               </span>
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-zinc-200 bg-[#F4F4F5] px-3 py-1.5 text-xs font-bold text-[#121212] transition-colors hover:border-[#C8102E] hover:text-[#C8102E]">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-zinc-200 bg-[#F4F4F5] px-3 py-1.5 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]">
                 {uploadingGallery && (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#C8102E]" aria-hidden="true" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#D71920]" aria-hidden="true" />
                 )}
                 <span>
                   {uploadingGallery
@@ -613,7 +613,7 @@ export function OwnerArticleEditorForm({
                       type="button"
                       onClick={() => handleInsertGalleryItem(item)}
                       title="Insert into Telugu article at cursor"
-                      className="absolute left-1.5 top-1.5 rounded bg-[#121212]/90 px-2 py-0.5 text-[11px] font-bold text-white transition-colors hover:bg-[#C8102E]"
+                      className="absolute left-1.5 top-1.5 rounded bg-[#101010]/90 px-2 py-0.5 text-[11px] font-bold text-white transition-colors hover:bg-[#D71920]"
                     >
                       Insert into Article
                     </button>
@@ -624,7 +624,7 @@ export function OwnerArticleEditorForm({
                           prev.filter((g) => g.id !== item.id)
                         )
                       }
-                      className="absolute right-1.5 top-1.5 rounded bg-[#121212]/85 px-2 py-0.5 text-[11px] font-bold text-white hover:bg-[#C8102E]"
+                      className="absolute right-1.5 top-1.5 rounded bg-[#101010]/85 px-2 py-0.5 text-[11px] font-bold text-white hover:bg-[#D71920]"
                     >
                       Remove
                     </button>
@@ -648,7 +648,7 @@ export function OwnerArticleEditorForm({
           type="button"
           disabled={isPending || uploadingFeatured || uploadingGallery}
           onClick={() => handleSave("draft")}
-          className="inline-flex items-center gap-1.5 rounded border border-zinc-200 bg-white px-4 py-2 text-sm font-bold text-[#121212] transition-colors hover:border-[#121212] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded border border-zinc-200 bg-white px-4 py-2 text-sm font-bold text-[#101010] transition-colors hover:border-[#101010] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isPending && savingIntent === "draft" && (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -680,7 +680,7 @@ export function OwnerArticleEditorForm({
           type="button"
           disabled={isPending || uploadingFeatured || uploadingGallery}
           onClick={() => handleSave("published")}
-          className="inline-flex items-center gap-1.5 rounded bg-[#C8102E] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#9E0B22] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isPending && savingIntent === "published" && (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

@@ -33,14 +33,14 @@ export const EDITORIAL_PRIORITY_OPTIONS: ReadonlyArray<EditorialPriorityOption> 
       label: "Lead Story Candidate",
       shortLabel: "Lead Candidate",
       description: "Top front-page banner candidate",
-      badgeClassName: "bg-[#121212] text-white",
+      badgeClassName: "bg-[#101010] text-white",
     },
     {
       value: "breaking",
       label: "Breaking / Spot News",
       shortLabel: "Breaking / Spot",
       description: "Urgent ticker & spot news priority",
-      badgeClassName: "bg-[#C8102E] text-white",
+      badgeClassName: "bg-[#D71920] text-white",
     },
   ];
 

@@ -26,7 +26,7 @@ const FILTERS: ReadonlyArray<{ key: string; label: string }> = [
 ];
 
 const STATUS_STYLE: Record<FeedbackStatus, string> = {
-  new: "bg-[#C8102E] text-white",
+  new: "bg-[#D71920] text-white",
   reviewed: "bg-emerald-600 text-white",
   archived: "bg-zinc-200 text-zinc-700",
 };
@@ -94,8 +94,8 @@ export function FeedbackInboxManager({
   return (
     <div className="space-y-6">
       <div className="border-b border-zinc-200 pb-4">
-        <div className="border-l-4 border-[#C8102E] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#121212] sm:text-2xl">
+        <div className="border-l-4 border-[#D71920] pl-3">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
             Reader Feedback Inbox
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
@@ -119,8 +119,8 @@ export function FeedbackInboxManager({
               className={cn(
                 "rounded border px-3.5 py-1.5 text-xs font-bold transition-colors",
                 activeFilter === tab.key
-                  ? "border-[#C8102E] bg-[#C8102E] text-white"
-                  : "border-zinc-200 bg-white text-zinc-600 hover:border-[#C8102E] hover:text-[#C8102E]"
+                  ? "border-[#D71920] bg-[#D71920] text-white"
+                  : "border-zinc-200 bg-white text-zinc-600 hover:border-[#D71920] hover:text-[#D71920]"
               )}
             >
               {tab.label}
@@ -136,7 +136,7 @@ export function FeedbackInboxManager({
             "rounded border px-4 py-3 text-sm font-medium",
             banner.type === "success"
               ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-              : "border-[#C8102E]/40 bg-[#C8102E]/10 text-[#C8102E]"
+              : "border-[#D71920]/40 bg-[#D71920]/10 text-[#D71920]"
           )}
         >
           {banner.text}
@@ -161,13 +161,13 @@ export function FeedbackInboxManager({
                     >
                       {item.status}
                     </span>
-                    <h2 className="text-base font-bold text-[#121212]">
+                    <h2 className="text-base font-bold text-[#101010]">
                       {item.subject}
                     </h2>
                   </div>
                   <p className="mt-1 text-xs text-zinc-500">
                     From{" "}
-                    <span className="font-semibold text-[#121212]">
+                    <span className="font-semibold text-[#101010]">
                       {item.name}
                     </span>
                     {item.email ? ` • ${item.email}` : ""}
@@ -202,7 +202,7 @@ export function FeedbackInboxManager({
                     type="button"
                     disabled={isPending}
                     onClick={() => handleStatusChange(item.id, "archived")}
-                    className="rounded border border-zinc-200 bg-[#F4F4F5] px-3 py-1.5 text-xs font-bold text-[#121212] hover:border-[#121212] disabled:opacity-50"
+                    className="rounded border border-zinc-200 bg-[#F4F4F5] px-3 py-1.5 text-xs font-bold text-[#101010] hover:border-[#101010] disabled:opacity-50"
                   >
                     Archive
                   </button>
@@ -212,7 +212,7 @@ export function FeedbackInboxManager({
                   type="button"
                   disabled={isPending}
                   onClick={() => handleDelete(item.id)}
-                  className="rounded border border-[#C8102E]/40 bg-white px-3 py-1.5 text-xs font-bold text-[#C8102E] hover:bg-[#C8102E] hover:text-white disabled:opacity-50"
+                  className="rounded border border-[#D71920]/40 bg-white px-3 py-1.5 text-xs font-bold text-[#D71920] hover:bg-[#D71920] hover:text-white disabled:opacity-50"
                 >
                   Delete
                 </button>
