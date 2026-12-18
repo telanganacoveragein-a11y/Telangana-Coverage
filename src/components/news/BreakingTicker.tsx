@@ -32,17 +32,17 @@ function TickerItemNode({
   const inner = (
     <>
       {thumbSrc && !isFallbackThumb ? (
-        <span className="relative h-7 w-9 shrink-0 overflow-hidden rounded-xs border border-zinc-200 bg-white">
+        <span className="relative h-7 w-10 shrink-0 overflow-hidden rounded-sm border border-zinc-200 bg-white">
           <ResponsiveNewsImage
             src={thumbSrc}
             alt=""
-            sizes="36px"
+            sizes="40px"
             paddedClassName="bg-white p-0.5"
             imageClassName="object-cover object-top"
           />
         </span>
       ) : thumbSrc ? (
-        <span className="relative h-7 w-10 shrink-0 overflow-hidden rounded-xs border border-zinc-200 bg-white">
+        <span className="relative h-7 w-10 shrink-0 overflow-hidden rounded-sm border border-zinc-200 bg-white">
           <ResponsiveNewsImage
             src={thumbSrc}
             alt=""
@@ -54,7 +54,7 @@ function TickerItemNode({
       ) : (
         <span
           aria-hidden="true"
-          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xs border border-red-200 bg-red-50 text-[#D71920]"
+          className="inline-flex h-7 w-10 shrink-0 items-center justify-center rounded-sm border border-red-200 bg-red-50 text-[#D71920]"
         >
           <Flame className="h-3.5 w-3.5" />
         </span>
@@ -64,9 +64,9 @@ function TickerItemNode({
         style={{
           fontFamily:
             "var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif",
-          lineHeight: 1.38,
+          lineHeight: 1.35,
         }}
-        className="font-telugu-heading whitespace-nowrap text-[15.5px] font-normal leading-[1.38] text-[#101010] transition-colors group-hover/ticker:text-[#D71920] md:text-[16.5px]"
+        className="font-telugu-heading whitespace-nowrap text-[15.5px] font-normal leading-[1.35] text-[#101010] transition-colors group-hover/ticker:text-[#D71920]"
       >
         {item.text}
       </span>
@@ -134,65 +134,47 @@ export function BreakingTicker({
             setIsFocusPaused(false);
           }
         }}
-        className="mx-auto flex w-full max-w-[72rem] items-stretch overflow-hidden px-3 sm:px-4"
+        className="mx-auto flex h-11 w-full max-w-[72rem] items-center overflow-hidden px-3 sm:px-4"
       >
         {/* Broadcast News Red Flash News Badge */}
-        <div className="flex min-h-[40px] shrink-0 items-center gap-2 bg-[#D71920] px-3 py-2 text-xs font-bold uppercase tracking-wide text-white sm:px-4 sm:py-2.5 sm:text-sm">
+        <div className="flex h-full shrink-0 items-center gap-1.5 whitespace-nowrap bg-[#D71920] px-4 text-[12px] font-bold uppercase tracking-wide text-white">
           <Flame
             aria-hidden="true"
-            className="h-4 w-4 shrink-0 text-white"
+            className="h-3.5 w-3.5 shrink-0 text-white"
           />
           <span>FLASH NEWS</span>
         </div>
 
         {/* Crisp White Scrolling Marquee Track */}
         {hasMultiple ? (
-          <div className="tc-ticker-viewport relative flex min-w-0 flex-1 items-center overflow-hidden bg-white px-3 py-1.5 sm:px-4 no-scrollbar">
+          <div className="tc-ticker-viewport relative flex h-full min-w-0 flex-1 items-center overflow-hidden bg-white px-4 no-scrollbar">
             <div
-              className="tc-ticker-track animate-marquee flex w-max items-center"
+              className="tc-ticker-track animate-marquee flex w-max items-center hover:[animation-play-state:paused]"
               data-paused={isPaused ? "true" : "false"}
               style={trackStyle}
             >
-              <div className="flex shrink-0 items-center gap-4 pr-4">
+              <div className="flex shrink-0 items-center gap-8 pr-8">
                 {items.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex shrink-0 items-center gap-4"
-                  >
+                  <div key={item.id} className="flex shrink-0 items-center">
                     <TickerItemNode item={item} />
-                    <span
-                      aria-hidden="true"
-                      className="text-xs font-bold text-zinc-300"
-                    >
-                      •
-                    </span>
                   </div>
                 ))}
               </div>
 
               <div
                 aria-hidden="true"
-                className="tc-ticker-duplicate flex shrink-0 items-center gap-4 pr-4"
+                className="tc-ticker-duplicate flex shrink-0 items-center gap-8 pr-8"
               >
                 {items.map((item) => (
-                  <div
-                    key={`dup-${item.id}`}
-                    className="flex shrink-0 items-center gap-4"
-                  >
+                  <div key={`dup-${item.id}`} className="flex shrink-0 items-center">
                     <TickerItemNode item={item} tabIndex={-1} />
-                    <span
-                      aria-hidden="true"
-                      className="text-xs font-bold text-zinc-300"
-                    >
-                      •
-                    </span>
                   </div>
                 ))}
               </div>
             </div>
           </div>
         ) : (
-          <div className="flex min-w-0 flex-1 items-center overflow-x-auto bg-white px-3 py-1.5 sm:px-4 no-scrollbar">
+          <div className="flex h-full min-w-0 flex-1 items-center overflow-x-auto bg-white px-4 no-scrollbar">
             <TickerItemNode item={items[0]} />
           </div>
         )}
@@ -209,7 +191,7 @@ export function BreakingTicker({
                 : "Pause flash news ticker"
             }
             title={isUserPaused ? "Play" : "Pause"}
-            className="flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center border-l border-zinc-200 bg-zinc-50 px-3 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-[#101010] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#D71920]"
+            className="flex h-full min-w-[40px] shrink-0 items-center justify-center border-l border-zinc-200 bg-zinc-50 px-3 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-[#101010] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#D71920]"
           >
             {isUserPaused ? (
               <Play className="h-3.5 w-3.5" aria-hidden="true" />

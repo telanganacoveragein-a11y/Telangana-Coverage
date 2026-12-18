@@ -60,8 +60,8 @@ export function TrendingWidget({
         </Link>
       </div>
 
-      {/* Compact Horizontal Rows: 72x54px Thumbnail Left + 2-Line Bold Headline Right */}
-      <ol className="divide-y divide-tc-border">
+      {/* Compact Horizontal Rows: 80x56px Thumbnail Left + 2-Line Headline Right */}
+      <ol className="divide-y divide-gray-200">
         {articles.slice(0, maxItems).map((article, index) => {
           const rank = index + 1;
           const href = `/${article.locale}/news/${article.slug}`;
@@ -70,11 +70,11 @@ export function TrendingWidget({
           const timestamp = formatRelativeIstTime(article.publishedAt, "en");
 
           return (
-            <li key={article.id} className="group flex items-start gap-3 p-3">
+            <li key={article.id} className="group flex items-start gap-3 px-3 py-2.5">
               <Link
                 href={href}
                 prefetch={true}
-                className="relative h-[54px] w-[72px] shrink-0 overflow-hidden rounded border border-tc-border bg-white"
+                className="relative h-14 w-20 shrink-0 overflow-hidden rounded-sm border border-tc-border bg-white"
               >
                 {(() => {
                   const rawUrl = article.featuredImageUrl;
@@ -101,7 +101,7 @@ export function TrendingWidget({
                     <ResponsiveNewsImage
                       src={displaySrc}
                       alt={article.title}
-                      sizes="72px"
+                      sizes="80px"
                       isFallback={isFallback}
                       paddedClassName="bg-white p-1.5"
                       imageClassName="object-cover object-top transition-transform duration-300 group-hover:scale-105"
@@ -123,7 +123,7 @@ export function TrendingWidget({
               </Link>
 
               <div className="min-w-0 flex-1">
-                <h3 lang="te" className="font-telugu font-telugu-heading line-clamp-2 pb-[0.12em] text-[15.5px] font-normal leading-[1.4] text-tc-black md:text-[16.5px]">
+                <h3 lang="te" className="font-telugu font-telugu-heading line-clamp-2 pb-[0.1em] text-[15px] font-normal leading-[1.4] text-tc-black">
                   <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
                     {article.title}
                   </Link>
