@@ -52,7 +52,7 @@ export default async function GrievanceRedressalPage({
   const officerName =
     siteSettings?.grievanceOfficerName || "Rathnam Salavadi";
   const contactEmail =
-    siteSettings?.contactEmail || "contact@telanganacoverage.in";
+    siteSettings?.contactEmail || "telanganacoverage.in@gmail.com";
   const officeAddress =
     siteSettings?.officeAddress || "Hyderabad, Telangana, India";
 

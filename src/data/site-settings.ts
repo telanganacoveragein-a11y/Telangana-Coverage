@@ -72,7 +72,7 @@ const DEFAULT_PUBLIC_SETTINGS: PublicSiteSettings = {
   brandNameTe: "తెలంగాణ కవరేజ్",
   tagline: "Independent Digital News Across 33 Districts",
   logoUrl: null,
-  contactEmail: "contact@telanganacoverage.in",
+  contactEmail: "telanganacoverage.in@gmail.com",
   officeAddress: "Hyderabad, Telangana, India",
   grievanceOfficerName: DEFAULT_GRIEVANCE_OFFICER_NAME,
   whatsappChannelUrl: DEFAULT_WHATSAPP_URL,

@@ -14,7 +14,7 @@ import type { District } from "@/types/database";
 
 export const revalidate = 60;
 
-const FALLBACK_CONTACT_EMAIL = "contact@telanganacoverage.in";
+const FALLBACK_CONTACT_EMAIL = "telanganacoverage.in@gmail.com";
 const FALLBACK_OFFICE_ADDRESS = "Hyderabad, Telangana, India";
 
 export async function generateMetadata({

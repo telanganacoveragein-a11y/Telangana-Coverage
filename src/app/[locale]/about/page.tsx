@@ -40,7 +40,7 @@ export default async function AboutPage({
 
   const pageTitle = "About Telangana Coverage";
 
-  let contactEmail = "contact@telanganacoverage.in";
+  let contactEmail = "telanganacoverage.in@gmail.com";
   let officeAddress = "Hyderabad, Telangana, India";
   let grievanceOfficerName = "Rathnam Salavadi";
 
