@@ -67,7 +67,7 @@ export function PublicIssuesPortal({
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      setSubmitError("Photo size must be 5 MB or less. (ఫోటో పరిమాణం 5 MB మించకూడదు.)");
+      setSubmitError("Photo size must be 5 MB or less.");
       event.target.value = "";
       return;
     }
@@ -133,8 +133,7 @@ export function PublicIssuesPortal({
 
       if (!response.ok || !payload?.trackingId) {
         setSubmitError(
-          payload?.error ||
-            "Unable to submit issue. Please try again. (సమస్యను నమోదు చేయడంలో లోపం జరిగింది.)"
+          payload?.error || "Unable to submit issue. Please try again."
         );
         return;
       }
@@ -149,9 +148,7 @@ export function PublicIssuesPortal({
       setDescription("");
       clearEvidence();
     } catch {
-      setSubmitError(
-        "Network error. Please try again. (నెట్‌వర్క్ లోపం జరిగింది.)"
-      );
+      setSubmitError("Network error. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -161,9 +158,7 @@ export function PublicIssuesPortal({
     event.preventDefault();
     const cleaned = trackInput.trim().toUpperCase();
     if (!cleaned) {
-      setTrackError(
-        "Please enter your Tracking ID. (దయచేసి ట్రాకింగ్ ఐడీని నమోదు చేయండి.)"
-      );
+      setTrackError("Please enter your Tracking ID.");
       return;
     }
 
@@ -183,38 +178,31 @@ export function PublicIssuesPortal({
 
       if (!response.ok || !payload?.issue) {
         setTrackError(
-          payload?.error ||
-            "No issue found for this Tracking ID. (ఈ ట్రాకింగ్ ఐడీతో వివరాలు కనుగొనబడలేదు.)"
+          payload?.error || "No issue found for this Tracking ID."
         );
         return;
       }
 
       setTrackedIssue(payload.issue);
     } catch {
-      setTrackError(
-        "Unable to check status right now. (స్థితిని తనిఖీ చేయడంలో లోపం జరిగింది.)"
-      );
+      setTrackError("Unable to check status right now.");
     } finally {
       setIsTracking(false);
     }
   }
 
   return (
-    <div
-      lang="te"
-      className="mx-auto w-full max-w-[1320px] space-y-6 px-4 py-6 sm:px-6 lg:px-8"
-    >
-      {/* Header Bar */}
+    <div className="mx-auto w-full max-w-[1320px] space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+      {/* Header Banner */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border-b-4 border-[#D71920] bg-[#101010] px-5 py-4 text-white shadow-sm">
         <div>
           <h1 className="text-xl font-extrabold tracking-tight sm:text-2xl">
-            Telangana Coverage - Public Issues Portal (తెలంగాణ కవరేజ్ - ప్రజా
-            సమస్యల వేదిక)
+            Public Issues Portal (
+            <span lang="te">ప్రజా సమస్యల వేదిక</span>)
           </h1>
           <p className="mt-1 text-xs text-zinc-300 sm:text-sm">
             Report civic &amp; local issues in your area — our editorial desk
-            reviews and highlights them. (మీ ప్రాంతంలోని ప్రజా సమస్యలను మా
-            దృష్టికి తీసుకురండి.)
+            reviews and highlights them.
           </p>
         </div>
 
@@ -222,7 +210,7 @@ export function PublicIssuesPortal({
           href={`/${locale}`}
           className="inline-flex shrink-0 items-center rounded bg-[#D71920] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#b91c1c] sm:text-sm"
         >
-          Go to Home Page (హోమ్ పేజీకి వెళ్ళండి)
+          Back to Home
         </Link>
       </div>
 
@@ -231,15 +219,14 @@ export function PublicIssuesPortal({
         {/* Card 1 — Submit Issue Form */}
         <section className="rounded-lg border border-zinc-200 bg-white p-5 shadow-xs sm:p-6 lg:col-span-7">
           <h2 className="border-b-2 border-[#D71920] pb-2.5 text-lg font-extrabold text-[#101010] sm:text-xl">
-            ✍️ Submit Your Issue (మీ సమస్యను నమోదు చేయండి)
+            ✍️ Submit Your Issue
           </h2>
 
           {/* Privacy Callout */}
           <div className="mt-4 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium leading-relaxed text-emerald-950 sm:text-sm">
-            🔒 Don&apos;t worry — your details are safe. Your name and phone
-            number are kept confidential, or you can submit anonymously. (భయం
-            వద్దు — మీ వివరాలు సురక్షితం. మీ పేరు లేదా ఫోన్ నంబర్ బహిర్గతం
-            చేయబడవు. కావాలంటే పూర్తిగా అనామకంగా ఫిర్యాదు నమోదు చేయవచ్చు.)
+            🔒 Your details are safe. Name and phone are kept confidential, or
+            you can submit anonymously. (
+            <span lang="te">మీ వివరాలు సురక్షితం.</span>)
           </div>
 
           {/* Success Tracking ID Card */}
@@ -255,11 +242,11 @@ export function PublicIssuesPortal({
                 />
                 <div className="min-w-0 flex-1 space-y-2">
                   <p className="text-sm font-bold">
-                    Issue submitted successfully! (మీ సమస్య విజయవంతంగా నమోదు
-                    చేయబడింది!)
+                    Issue submitted successfully! Save your Tracking ID to check
+                    status updates:
                   </p>
                   <p className="text-xs font-semibold text-emerald-900">
-                    Tracking ID (ట్రాకింగ్ ఐడీ):
+                    Tracking ID:
                   </p>
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="rounded bg-[#101010] px-3.5 py-1.5 font-mono text-base font-extrabold tracking-wider text-[#facc15]">
@@ -273,12 +260,12 @@ export function PublicIssuesPortal({
                       {copiedTrackingId ? (
                         <>
                           <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Copied! (కాపీ అయింది!)</span>
+                          <span>Copied!</span>
                         </>
                       ) : (
                         <>
                           <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Copy (కాపీ చేయండి)</span>
+                          <span>Copy</span>
                         </>
                       )}
                     </button>
@@ -307,8 +294,8 @@ export function PublicIssuesPortal({
                 className="mt-0.5 h-4 w-4 shrink-0 accent-[#D71920]"
               />
               <span>
-                🔒 Keep my name and phone number confidential (నా పేరు, ఫోన్
-                నంబర్ గోప్యంగా ఉంచండి - పేరు, నంబర్ రాయనవసరం లేదు)
+                Keep my name &amp; phone confidential (
+                <span lang="te">నా పేరు, ఫోన్ గోప్యంగా ఉంచండి</span>)
               </span>
             </label>
 
@@ -319,7 +306,7 @@ export function PublicIssuesPortal({
                     htmlFor="issue-reporter-name"
                     className="block text-sm font-bold text-[#101010]"
                   >
-                    Full Name (మీ పూర్తి పేరు) *
+                    Full Name *
                   </label>
                   <input
                     id="issue-reporter-name"
@@ -327,7 +314,7 @@ export function PublicIssuesPortal({
                     required={!isAnonymous}
                     value={reporterName}
                     onChange={(e) => setReporterName(e.target.value)}
-                    placeholder="Enter your name (మీ పేరు నమోదు చేయండి)"
+                    placeholder="Enter your full name"
                     className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none"
                   />
                 </div>
@@ -337,7 +324,7 @@ export function PublicIssuesPortal({
                     htmlFor="issue-reporter-phone"
                     className="block text-sm font-bold text-[#101010]"
                   >
-                    Phone Number / WhatsApp (ఫోన్ నంబర్) *
+                    Phone / WhatsApp *
                   </label>
                   <input
                     id="issue-reporter-phone"
@@ -345,7 +332,7 @@ export function PublicIssuesPortal({
                     required={!isAnonymous}
                     value={reporterPhone}
                     onChange={(e) => setReporterPhone(e.target.value)}
-                    placeholder="10-digit mobile number (10 అంకెల మొబైల్ నంబర్)"
+                    placeholder="10-digit mobile number"
                     className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none"
                   />
                 </div>
@@ -358,7 +345,7 @@ export function PublicIssuesPortal({
                   htmlFor="issue-district"
                   className="block text-sm font-bold text-[#101010]"
                 >
-                  Select District (జిల్లా ఎంచుకోండి) *
+                  District *
                 </label>
                 <select
                   id="issue-district"
@@ -367,9 +354,7 @@ export function PublicIssuesPortal({
                   onChange={(e) => setDistrictId(e.target.value)}
                   className="mt-1 w-full rounded border border-zinc-300 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none"
                 >
-                  <option value="">
-                    -- Select District (జిల్లాను ఎంచుకోండి) --
-                  </option>
+                  <option value="">-- Select District --</option>
                   {districts.map((dist) => (
                     <option key={dist.id} value={dist.id}>
                       {dist.name_en} ({dist.name_te})
@@ -383,7 +368,7 @@ export function PublicIssuesPortal({
                   htmlFor="issue-location"
                   className="block text-sm font-bold text-[#101010]"
                 >
-                  Mandal / Village / Ward (మండలం / గ్రామం / వార్డు) *
+                  Mandal / Village / Ward *
                 </label>
                 <input
                   id="issue-location"
@@ -391,7 +376,7 @@ export function PublicIssuesPortal({
                   required
                   value={locationDetail}
                   onChange={(e) => setLocationDetail(e.target.value)}
-                  placeholder="e.g., Amberpet, Ward 12 (ఉదా: అంబర్‌పేట్, వార్డు 12)"
+                  placeholder="e.g., Amberpet, Ward 12"
                   className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none"
                 />
               </div>
@@ -402,7 +387,7 @@ export function PublicIssuesPortal({
                 htmlFor="issue-title"
                 className="block text-sm font-bold text-[#101010]"
               >
-                Issue Title (సమస్య శీర్షిక - క్లుప్తంగా) *
+                Issue Title *
               </label>
               <input
                 id="issue-title"
@@ -410,7 +395,7 @@ export function PublicIssuesPortal({
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g., No drinking water for 4 days (ఉదా: గత నాలుగు రోజులుగా తాగునీటి సరఫరా లేదు)"
+                placeholder="e.g., No drinking water for 4 days"
                 className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none"
               />
             </div>
@@ -420,7 +405,7 @@ export function PublicIssuesPortal({
                 htmlFor="issue-description"
                 className="block text-sm font-bold text-[#101010]"
               >
-                Full Issue Details (సమస్య పూర్తి వివరాలు) *
+                Issue Details *
               </label>
               <textarea
                 id="issue-description"
@@ -428,7 +413,7 @@ export function PublicIssuesPortal({
                 required
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Describe the issue, since when it started, and who is affected (సమస్య ఎప్పటి నుండి ఉంది, స్థానికులు ఎదుర్కొంటున్న ఇబ్బందులను వివరంగా రాయండి...)"
+                placeholder="Describe the issue, when it started, and who is affected..."
                 className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none"
               />
             </div>
@@ -438,8 +423,7 @@ export function PublicIssuesPortal({
                 htmlFor="issue-evidence"
                 className="block text-sm font-bold text-[#101010]"
               >
-                Upload Photo — Optional, JPG/PNG/WEBP (ఫోటో అప్‌లోడ్ చేయండి -
-                ఐచ్ఛికం)
+                Upload Photo (Optional — JPG, PNG, WEBP)
               </label>
               <div className="mt-1 flex flex-wrap items-center gap-3">
                 <label className="inline-flex cursor-pointer items-center gap-2 rounded border border-zinc-300 bg-zinc-50 px-3.5 py-2 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]">
@@ -447,7 +431,7 @@ export function PublicIssuesPortal({
                   <span>
                     {evidenceFile
                       ? evidenceFile.name
-                      : "Choose Photo (ఫోటో ఎంచుకోండి - Max 5MB)"}
+                      : "Choose Photo (Max 5MB)"}
                   </span>
                   <input
                     id="issue-evidence"
@@ -465,7 +449,7 @@ export function PublicIssuesPortal({
                     className="inline-flex items-center gap-1 rounded border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-bold text-[#D71920] hover:bg-red-100"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Remove (తొలగించు)</span>
+                    <span>Remove</span>
                   </button>
                 )}
               </div>
@@ -494,9 +478,13 @@ export function PublicIssuesPortal({
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               )}
               <span>
-                {isSubmitting
-                  ? "Submitting... (పంపిస్తున్నాము...)"
-                  : "📢 Send Issue to Telangana Coverage (సమస్యను తెలంగాణ కవరేజ్‌కు పంపండి)"}
+                {isSubmitting ? (
+                  "Submitting..."
+                ) : (
+                  <>
+                    📢 Submit Issue (<span lang="te">సమస్యను పంపండి</span>)
+                  </>
+                )}
               </span>
             </button>
           </form>
@@ -506,19 +494,19 @@ export function PublicIssuesPortal({
         <section className="space-y-4 lg:col-span-5">
           <div className="rounded-lg border border-zinc-200 bg-white p-5 shadow-xs sm:p-6">
             <h2 className="border-b-2 border-[#101010] pb-2.5 text-lg font-extrabold text-[#101010] sm:text-xl">
-              🔍 Track Your Issue (మీ ఫిర్యాదు స్థితిని తెలుసుకోండి)
+              🔍 Track Your Issue
             </h2>
 
             <form onSubmit={handleTrackSubmit} className="mt-4 space-y-3">
               <label htmlFor="track-id-input" className="sr-only">
-                Tracking ID (ట్రాకింగ్ ఐడీ)
+                Tracking ID
               </label>
               <input
                 id="track-id-input"
                 type="text"
                 value={trackInput}
                 onChange={(e) => setTrackInput(e.target.value)}
-                placeholder="Enter your Tracking ID, e.g. TC-2026-1234 (మీ ట్రాకింగ్ ఐడీ ఎంటర్ చేయండి)"
+                placeholder="Enter Tracking ID (e.g., TC-2026-1234)"
                 className="w-full rounded border border-zinc-300 px-3 py-2.5 text-sm text-[#101010] placeholder:text-zinc-500 focus:border-[#D71920] focus:outline-none"
               />
               <button
@@ -531,7 +519,7 @@ export function PublicIssuesPortal({
                 ) : (
                   <Search className="h-4 w-4" aria-hidden="true" />
                 )}
-                <span>Check Status (స్థితి తనిఖీ చేయండి)</span>
+                <span>Check Status</span>
               </button>
             </form>
 
@@ -556,9 +544,8 @@ export function PublicIssuesPortal({
                       "bg-zinc-200 text-zinc-800"
                     }`}
                   >
-                    {PUBLIC_ISSUE_STATUS_META[trackedIssue.status]
-                      ? `${PUBLIC_ISSUE_STATUS_META[trackedIssue.status].labelEn} (${PUBLIC_ISSUE_STATUS_META[trackedIssue.status].labelTe})`
-                      : trackedIssue.status}
+                    {PUBLIC_ISSUE_STATUS_META[trackedIssue.status]?.labelEn ??
+                      trackedIssue.status}
                   </span>
                 </div>
 
@@ -568,7 +555,7 @@ export function PublicIssuesPortal({
 
                 <p className="text-xs text-zinc-600">
                   {trackedIssue.district
-                    ? `${trackedIssue.district.name_en} (${trackedIssue.district.name_te}) • `
+                    ? `${trackedIssue.district.name_en} • `
                     : ""}
                   {trackedIssue.location_detail}
                 </p>
@@ -576,14 +563,14 @@ export function PublicIssuesPortal({
                 {trackedIssue.admin_note && (
                   <div className="rounded border border-zinc-200 bg-white p-3 text-xs leading-relaxed text-[#101010]">
                     <p className="font-bold text-[#D71920]">
-                      Editorial Update (ఎడిటోరియల్ అప్‌డేట్):
+                      Editorial Update:
                     </p>
                     <p className="mt-1">{trackedIssue.admin_note}</p>
                   </div>
                 )}
 
                 <p className="text-[11px] text-zinc-500">
-                  Last Updated (చివరి అప్‌డేట్):{" "}
+                  Last Updated:{" "}
                   {formatIstDateTime(trackedIssue.updated_at, "en")}
                 </p>
               </div>
@@ -595,13 +582,12 @@ export function PublicIssuesPortal({
       {/* Card 3 — Resolved Issues */}
       <section className="rounded-lg border border-zinc-200 bg-white p-5 shadow-xs sm:p-6">
         <h2 className="border-b-2 border-emerald-600 pb-2.5 text-lg font-extrabold text-[#101010] sm:text-xl">
-          ✅ Resolved Issues List (పరిష్కారమైన సమస్యల జాబితా)
+          ✅ Resolved Issues
         </h2>
 
         {resolvedIssues.length === 0 ? (
           <p className="py-6 text-center text-sm font-medium text-zinc-600">
-            No resolved issues yet. (ప్రస్తుతం పరిష్కారమైన సమస్యల జాబితాలో
-            ఫిర్యాదులు ఏవీ లేవు.)
+            No resolved issues yet.
           </p>
         ) : (
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -616,8 +602,7 @@ export function PublicIssuesPortal({
                       {item.tracking_id}
                     </span>
                     <span className="rounded-full border border-emerald-300 bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-900">
-                      {PUBLIC_ISSUE_STATUS_META.resolved.labelEn} (
-                      {PUBLIC_ISSUE_STATUS_META.resolved.labelTe})
+                      {PUBLIC_ISSUE_STATUS_META.resolved.labelEn}
                     </span>
                   </div>
 
@@ -626,9 +611,7 @@ export function PublicIssuesPortal({
                   </h3>
 
                   <p className="text-xs font-semibold text-[#D71920]">
-                    {item.district
-                      ? `${item.district.name_en} (${item.district.name_te}) • `
-                      : ""}
+                    {item.district ? `${item.district.name_en} • ` : ""}
                     {item.location_detail}
                   </p>
 
@@ -638,9 +621,7 @@ export function PublicIssuesPortal({
 
                   {item.admin_note && (
                     <div className="rounded border border-emerald-200 bg-white px-3 py-2 text-xs text-emerald-950">
-                      <span className="font-bold">
-                        Resolution Note (పరిష్కార వివరాలు):{" "}
-                      </span>
+                      <span className="font-bold">Resolution Note: </span>
                       {item.admin_note}
                     </div>
                   )}
@@ -660,8 +641,7 @@ export function PublicIssuesPortal({
                 </div>
 
                 <p className="text-[11px] text-zinc-500">
-                  Resolved on (పరిష్కరించబడిన తేదీ):{" "}
-                  {formatIstDateTime(item.updated_at, "en")}
+                  Resolved on: {formatIstDateTime(item.updated_at, "en")}
                 </p>
               </article>
             ))}

@@ -25,7 +25,7 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(siteUrl),
-    title: "ప్రజా సమస్యల వేదిక | Public Issues - Telangana Coverage",
+    title: "Public Issues Portal (ప్రజా సమస్యల వేదిక) | Telangana Coverage",
     description:
       "మీ ప్రాంతంలోని ప్రజా సమస్యలను నమోదు చేయండి, ట్రాకింగ్ ఐడీతో ఫిర్యాదు స్థితిని తెలుసుకోండి మరియు పరిష్కారమైన సమస్యలను చూడండి.",
     robots: PUBLIC_INDEX_ROBOTS,
