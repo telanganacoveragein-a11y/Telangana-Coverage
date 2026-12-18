@@ -25,7 +25,11 @@ export function HeaderSearchBar({
         action={`/${locale}/search`}
         method="get"
         role="search"
-        className="hidden shrink-0 items-center md:flex"
+        className={
+          isNavy
+            ? "hidden shrink-0 items-center overflow-hidden rounded-full bg-white p-0.5 shadow-xs md:flex"
+            : "hidden shrink-0 items-center md:flex"
+        }
       >
         <label htmlFor={`header-desktop-search-${variant}`} className="sr-only">
           వార్తలు వెతకండి
@@ -38,7 +42,7 @@ export function HeaderSearchBar({
           lang="te"
           className={
             isNavy
-              ? "h-8 w-44 rounded-l border border-white/25 bg-white px-2.5 text-xs text-[#121212] placeholder:text-zinc-500 focus:border-[#D71920] focus:outline-none lg:w-56"
+              ? "h-7 w-40 rounded-l-full bg-transparent px-3 text-xs text-[#121212] placeholder:text-zinc-500 focus:outline-none lg:w-52"
               : isLight
                 ? "h-9 w-56 rounded-l border border-zinc-300 bg-[#F4F4F5] px-3 text-xs text-[#121212] placeholder:text-zinc-500 focus:border-[#D71920] focus:bg-white focus:outline-none lg:w-72"
                 : "h-8 w-40 rounded-l border border-white/25 bg-tc-white px-2.5 text-xs text-tc-black placeholder:text-zinc-500 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white lg:w-52"
@@ -49,7 +53,7 @@ export function HeaderSearchBar({
           aria-label="Search"
           className={
             isNavy
-              ? "inline-flex h-8 items-center justify-center rounded-r border border-l-0 border-[#D71920] bg-[#D71920] px-2.5 text-white transition-colors hover:bg-[#A91218] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white"
+              ? "inline-flex h-7 w-8 items-center justify-center rounded-full bg-[#D71920] text-white transition-colors hover:bg-[#0B2545] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0B2545]"
               : isLight
                 ? "inline-flex h-9 items-center justify-center rounded-r border border-l-0 border-[#121212] bg-[#121212] px-3 text-white transition-colors hover:border-[#D71920] hover:bg-[#D71920] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#D71920]"
                 : "inline-flex h-8 items-center justify-center rounded-r border border-l-0 border-white/25 bg-tc-black px-2.5 text-tc-white transition-colors hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white"

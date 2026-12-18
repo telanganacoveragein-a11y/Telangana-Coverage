@@ -128,40 +128,42 @@ export async function AdSlot({
         <aside
           aria-label="Advertisement"
           className={cn(
-            "flex flex-col justify-between overflow-hidden rounded border-2 border-dashed border-[#002B5B]/25 bg-gradient-to-br from-[#F8FAFC] to-[#EEF2FF] p-3.5 text-center shadow-xs",
+            "flex flex-col justify-between overflow-hidden rounded border border-zinc-300 bg-gradient-to-br from-[#F8FAFC] to-[#EEF2FF] text-center shadow-xs",
             className
           )}
         >
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">
-            ADVERTISEMENT
-          </span>
-          <div className="my-3 space-y-1.5">
-            <p className="text-base font-extrabold tracking-wide text-[#002B5B]">
+          <div className="space-y-1.5 px-3.5 py-5">
+            <span className="inline-block rounded bg-white/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">
+              ADVERTISEMENT
+            </span>
+            <p className="pt-1 text-base font-extrabold tracking-wide text-[#0B2545]">
               YOUR BRAND HERE
             </p>
             <p className="text-[11px] font-medium text-zinc-600">
-              Reach readers across all 33 Telangana districts
+              Reach Readers Across 33 Districts
             </p>
-          </div>
-          <div className="space-y-1.5 border-t border-[#002B5B]/15 pt-2.5">
-            <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#D71920]">
-              AD DESK
-            </p>
-            <a
-              href={formatTelHref(resolvedPhone)}
-              className="inline-flex items-center justify-center gap-1 text-xs font-bold text-[#002B5B] hover:text-[#D71920] hover:underline"
-            >
-              <Phone className="h-3 w-3 shrink-0" aria-hidden="true" />
-              <span>Contact {resolvedPhone}</span>
-            </a>
-            <div>
+            <div className="pt-1">
               <Link
                 href={`/${locale}/contact`}
-                className="inline-block rounded bg-[#002B5B] px-3 py-1 text-[11px] font-bold text-white transition-colors hover:bg-[#D71920]"
+                className="inline-block rounded border border-[#D71920] bg-white px-3 py-1 text-[11px] font-bold text-[#D71920] transition-colors hover:bg-[#D71920] hover:text-white"
               >
                 Advertise With Us
               </Link>
             </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-1.5 bg-[#0B2545] px-3 py-2 text-[11px] font-bold text-white">
+            <span className="text-[#FACC15]">AD DESK</span>
+            <span aria-hidden="true" className="text-white/50">
+              /
+            </span>
+            <a
+              href={formatTelHref(resolvedPhone)}
+              className="inline-flex items-center gap-1 hover:text-[#FACC15] hover:underline"
+            >
+              <Phone className="h-3 w-3 shrink-0" aria-hidden="true" />
+              <span>Contact : {resolvedPhone}</span>
+            </a>
           </div>
         </aside>
       );

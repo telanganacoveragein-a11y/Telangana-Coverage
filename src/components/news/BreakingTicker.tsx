@@ -92,14 +92,14 @@ export function BreakingTicker({ items, locale }: BreakingTickerProps) {
         }}
         className="mx-auto flex w-full max-w-[1320px] items-center gap-2 overflow-hidden px-4 py-1.5 sm:px-6 lg:px-8"
       >
-        {/* Lightning Icon + BREAKING / స్పాట్ న్యూస్ : Label */}
+        {/* Lightning Icon + BREAKING / ఫ్లాష్ న్యూస్ : Label */}
         <div className="flex shrink-0 items-center gap-1.5 rounded-xs bg-[#A91218] px-2.5 py-1 text-xs font-extrabold tracking-wide text-white sm:text-sm">
           <Zap
             aria-hidden="true"
             className="h-3.5 w-3.5 shrink-0 fill-[#FACC15] text-[#FACC15]"
           />
           <span className="whitespace-nowrap">
-            BREAKING / <span lang="te">స్పాట్ న్యూస్ :</span>
+            BREAKING / <span lang="te">ఫ్లాష్ న్యూస్ :</span>
           </span>
         </div>
 
@@ -180,7 +180,7 @@ export function BreakingTicker({ items, locale }: BreakingTickerProps) {
 
           <Link
             href={`/${locale}/live`}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded border border-white bg-[#A91218] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-[#D71920] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white bg-[#B91C1C] px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-[#D71920] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <span
               aria-hidden="true"

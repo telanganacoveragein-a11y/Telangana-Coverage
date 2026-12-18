@@ -119,3 +119,23 @@ export function formatRelativeIstTime(
 
   return formatIstDate(date, locale);
 }
+
+/**
+ * Format compact IST date & time for the Top Utility Bar (e.g., "Fri, Dec 18, 2026 | 11:34 AM").
+ */
+export function formatUtilityIstDateTime(dateInput: Date = new Date()): string {
+  const datePart = new Intl.DateTimeFormat("en-US", {
+    timeZone: IST_TIME_ZONE,
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }).format(dateInput);
+  const timePart = new Intl.DateTimeFormat("en-US", {
+    timeZone: IST_TIME_ZONE,
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).format(dateInput);
+  return `${datePart} | ${timePart}`;
+}

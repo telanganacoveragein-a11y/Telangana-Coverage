@@ -8,6 +8,7 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 import { SectionHeader } from "@/components/home/SectionHeader";
 import { TelanganaMapOutline } from "@/components/layout/HeritageAccents";
 import { ArticleCard } from "@/components/news/ArticleCard";
@@ -139,22 +140,17 @@ const TELANGANA_QUICK_TOPICS = [
   { labelTe: "రాష్ట్ర రాజకీయాలు", slug: "politics" },
 ] as const;
 
-const FEATURED_DISTRICT_SLUGS = [
-  "jangaon",
-  "warangal",
-  "hanumakonda",
-  "khammam",
-  "nizamabad",
-  "karimnagar",
-  "medak",
-  "sangareddy",
-  "mahabubnagar",
-  "hyderabad",
-  "nalgonda",
-  "adilabad",
-  "siddipet",
-  "suryapet",
-] as const;
+const KEY_PIPE_DISTRICTS: ReadonlyArray<{ slug: string; labelTe: string }> = [
+  { slug: "jangaon", labelTe: "జనగామ" },
+  { slug: "warangal", labelTe: "వరంగల్" },
+  { slug: "hanumakonda", labelTe: "హనుమకొండ" },
+  { slug: "khammam", labelTe: "ఖమ్మం" },
+  { slug: "nizamabad", labelTe: "నిజామాబాద్" },
+  { slug: "karimnagar", labelTe: "కరీంనగర్" },
+  { slug: "medak", labelTe: "మెదక్" },
+  { slug: "sangareddy", labelTe: "సంగారెడ్డి" },
+  { slug: "mahabubnagar", labelTe: "మహబూబ్‌నగర్" },
+];
 
 function resolveArticleMedia(article: PublishedArticle) {
   const rawUrl = article.featuredImageUrl;
@@ -195,6 +191,15 @@ export default async function HomePage({
 
   const districts =
     dbDistricts.length > 0 ? dbDistricts : TELANGANA_DISTRICTS;
+  const districtSlugSet = new Set(districts.map((d) => d.slug));
+  const pipeDistricts = KEY_PIPE_DISTRICTS.filter((d) =>
+    districtSlugSet.has(d.slug)
+  );
+  const resolvedPipeDistricts =
+    pipeDistricts.length > 0
+      ? pipeDistricts
+      : districts.slice(0, 9).map((d) => ({ slug: d.slug, labelTe: d.name_te }));
+
   const liveEmbedUrl = liveStream
     ? getYouTubeEmbedUrl(liveStream.youtube_url || liveStream.youtube_video_id)
     : null;
@@ -203,7 +208,7 @@ export default async function HomePage({
   const youtubeChannelUrl =
     siteSettings.social.youtubeChannelUrl || DEFAULT_YOUTUBE_CHANNEL_URL;
 
-  // Deduplicated Hero + Middle 4 + Lower Latest 5 story selection
+  // Deduplicated Hero + Middle 4 + Lower Latest 4 story selection
   const allCandidateStories: PublishedArticle[] = [];
   const seenCandidateIds = new Set<string>();
   const addCandidate = (item: PublishedArticle | null | undefined) => {
@@ -221,28 +226,14 @@ export default async function HomePage({
   const middleStackStories = allCandidateStories.slice(1, 5);
   const lowerLatestStories =
     allCandidateStories.length > 5
-      ? allCandidateStories.slice(5, 10)
-      : homepageData.latestStories.slice(0, 5);
+      ? allCandidateStories.slice(5, 9)
+      : homepageData.latestStories.slice(0, 4);
 
   const mostReadList = (
     trendingArticles.length > 0 ? trendingArticles : allCandidateStories
   ).slice(0, 5);
 
   const telanganaStories = homepageData.categoryStories.telangana.slice(0, 2);
-
-  // Order districts for the "జిల్లాల వారీగా వార్తలు" box
-  const districtBySlug = new Map(districts.map((d) => [d.slug, d]));
-  const highlightedDistricts = [
-    ...FEATURED_DISTRICT_SLUGS.map((slug) => districtBySlug.get(slug)).filter(
-      (d): d is NonNullable<typeof d> => Boolean(d)
-    ),
-    ...districts.filter(
-      (d) =>
-        !FEATURED_DISTRICT_SLUGS.includes(
-          d.slug as (typeof FEATURED_DISTRICT_SLUGS)[number]
-        )
-    ),
-  ].slice(0, 12);
 
   const otherCategorySlugs = HOMEPAGE_CATEGORY_SLUGS.filter(
     (slug) =>
@@ -257,15 +248,15 @@ export default async function HomePage({
         Telangana Coverage — Latest Telangana Telugu News Across 33 Districts
       </h1>
 
-      {/* 5. Above-the-Fold Hero Section (3-Column Desktop Grid: ~55% / ~25% / ~20%) */}
+      {/* 5. Hero 3-Column Section (~48% / ~29% / ~23%) */}
       <section
         aria-label="ప్రధాన వార్తలు"
-        className="grid grid-cols-1 gap-4 lg:grid-cols-[55fr_25fr_20fr] lg:gap-4"
+        className="grid grid-cols-1 gap-4 lg:grid-cols-[48fr_29fr_23fr] lg:gap-4"
       >
-        {/* Left (~55%): Large Featured Hero Story Card */}
+        {/* Left Column (~48%): Main Featured Story */}
         <div className="min-w-0">
           {heroStory && heroMedia ? (
-            <article className="group relative flex min-h-[320px] flex-col justify-end overflow-hidden rounded border border-zinc-200 bg-[#0A192F] shadow-xs sm:min-h-[400px] lg:h-full lg:min-h-[430px]">
+            <article className="group relative flex min-h-[320px] flex-col justify-end overflow-hidden rounded border border-zinc-200 bg-[#0B2545] shadow-xs sm:min-h-[400px] lg:h-full lg:min-h-[430px]">
               <Link
                 href={`/${heroStory.locale}/news/${heroStory.slug}`}
                 prefetch={true}
@@ -284,7 +275,7 @@ export default async function HomePage({
                   <ResponsiveNewsImage
                     src={heroMedia.thumbSrc}
                     alt={heroStory.title}
-                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    sizes="(max-width: 1024px) 100vw, 48vw"
                     priority
                     isFallback={heroMedia.isFallback}
                     paddedClassName="bg-white p-8"
@@ -293,7 +284,7 @@ export default async function HomePage({
                 )}
               </Link>
 
-              {/* Bottom Dark Gradient Overlay */}
+              {/* Dark Bottom Gradient Scrim */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/95 via-black/60 to-black/15"
@@ -314,7 +305,7 @@ export default async function HomePage({
                 )}
               </div>
 
-              {/* Hero Overlay Content */}
+              {/* Hero Content */}
               <div className="relative z-20 space-y-2 p-4 text-white sm:p-5">
                 <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-200">
                   <span className="inline-flex items-center gap-1 font-bold text-[#FACC15]">
@@ -360,7 +351,7 @@ export default async function HomePage({
                     href={`/${heroStory.locale}/news/${heroStory.slug}`}
                     prefetch={true}
                     lang="te"
-                    className="inline-flex items-center gap-1.5 rounded bg-[#D71920] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#A91218] sm:text-sm"
+                    className="inline-flex items-center gap-1.5 rounded bg-[#D71920] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#B91C1C] sm:text-sm"
                   >
                     <span>పూర్తి వార్త చదవండి</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -375,7 +366,7 @@ export default async function HomePage({
           )}
         </div>
 
-        {/* Middle (~25%): 4 Stacked Compact Story Cards */}
+        {/* Center Column (~29%): Vertical Stack of 4 Medium News Cards */}
         <div className="min-w-0">
           {middleStackStories.length > 0 ? (
             <div className="flex h-full flex-col divide-y divide-zinc-200 rounded border border-zinc-200 bg-white">
@@ -390,7 +381,7 @@ export default async function HomePage({
                     <Link
                       href={href}
                       prefetch={true}
-                      className="relative h-[68px] w-[92px] shrink-0 overflow-hidden rounded-xs border border-zinc-200 bg-[#F4F4F5]"
+                      className="relative h-[68px] w-[96px] shrink-0 overflow-hidden rounded-xs border border-zinc-200 bg-[#F4F4F5]"
                     >
                       {media.isVideo && media.rawUrl && !media.thumbSrc ? (
                         <video
@@ -404,7 +395,7 @@ export default async function HomePage({
                         <ResponsiveNewsImage
                           src={media.thumbSrc}
                           alt={story.title}
-                          sizes="92px"
+                          sizes="96px"
                           isFallback={media.isFallback}
                           paddedClassName="bg-white p-1.5"
                           imageClassName="object-cover object-top transition-transform duration-300 group-hover:scale-105"
@@ -449,7 +440,7 @@ export default async function HomePage({
           )}
         </div>
 
-        {/* Right (~20%): Ad Desk / Sponsor Slot + YouTube LIVE Widget */}
+        {/* Right Column (~23%): Ad Desk Card + YouTube LIVE Card */}
         <aside className="flex min-w-0 flex-col justify-between gap-4">
           <AdSlot
             placement="sidebar_top"
@@ -458,39 +449,31 @@ export default async function HomePage({
             fallbackContactPhone={contactPhone}
           />
 
-          {/* YouTube LIVE Widget Card */}
+          {/* YouTube LIVE Card */}
           <section
             id="live-tv"
             aria-label="YouTube LIVE"
-            className="overflow-hidden rounded border border-zinc-200 bg-[#0A192F] text-white shadow-xs"
+            className="overflow-hidden rounded border border-zinc-200 bg-white shadow-xs"
           >
-            <div className="flex items-center justify-between gap-2 bg-[#002B5B] px-3 py-2 border-b border-white/15">
+            {/* Red Header Bar */}
+            <div className="flex items-center justify-between gap-2 bg-[#D71920] px-3 py-2 text-white">
               <div className="flex items-center gap-1.5">
                 <YouTubeLineIcon
-                  className="h-4 w-4 shrink-0 text-[#FF0000]"
+                  className="h-4 w-4 shrink-0 text-white"
                   aria-hidden="true"
                 />
                 <span className="text-xs font-extrabold tracking-wide">
-                  YouTube
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-xs bg-[#D71920] px-1.5 py-0.5 text-[10px] font-extrabold uppercase">
-                  <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-                  <span>LIVE</span>
+                  YouTube LIVE
                 </span>
               </div>
-
-              <a
-                href={youtubeChannelUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-xs bg-[#D71920] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-[#A91218]"
-              >
-                Subscribe
-              </a>
+              <span className="inline-flex items-center gap-1 rounded-full border border-white/80 bg-[#B91C1C] px-2 py-0.5 text-[10px] font-extrabold uppercase">
+                <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
+                <span>LIVE</span>
+              </span>
             </div>
 
             {liveEmbedUrl && liveStream ? (
-              <div>
+              <div className="bg-[#0B2545] text-white">
                 <div className="aspect-video w-full bg-black">
                   <iframe
                     src={liveEmbedUrl}
@@ -500,70 +483,72 @@ export default async function HomePage({
                     allowFullScreen
                   />
                 </div>
-                <div className="flex items-center justify-between gap-2 px-3 py-2">
-                  <p
-                    lang="te"
-                    className="line-clamp-1 text-xs font-semibold text-zinc-100"
-                  >
-                    {liveStream.title_te || liveStream.title_en}
-                  </p>
-                  <Link
-                    href={`/${locale}/live`}
-                    className="shrink-0 text-[11px] font-bold text-[#FACC15] hover:underline"
-                  >
-                    WATCH
-                  </Link>
-                </div>
+                <p
+                  lang="te"
+                  className="line-clamp-1 border-b border-white/10 px-3 py-1.5 text-xs font-semibold text-zinc-100"
+                >
+                  {liveStream.title_te || liveStream.title_en}
+                </p>
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center bg-gradient-to-b from-[#0A192F] to-[#121212] px-3 py-5 text-center">
+              <div className="flex flex-col items-center justify-center bg-gradient-to-b from-[#0B2545] to-[#121212] px-3 py-5 text-center text-white">
                 <Tv
-                  className="mb-1.5 h-7 w-7 text-[#D71920]"
+                  className="mb-1.5 h-7 w-7 text-[#FACC15]"
                   aria-hidden="true"
                 />
-                <p className="text-xs font-bold text-white">
-                  Telangana Coverage Live TV
-                </p>
-                <p className="mt-0.5 text-[11px] text-zinc-300">
-                  24×7 News Bulletins &amp; District Reports
-                </p>
-                <div className="mt-3 flex items-center gap-2">
-                  <Link
-                    href={`/${locale}/live`}
-                    className="rounded bg-[#D71920] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#A91218]"
-                  >
-                    Live Page
-                  </Link>
-                  <Link
-                    href={`/${locale}/videos`}
-                    className="rounded border border-white/25 px-2.5 py-1 text-[11px] font-semibold text-zinc-200 hover:bg-white/10"
-                  >
-                    Videos
-                  </Link>
-                </div>
+                <p className="text-xs font-bold">24×7 News &amp; Live TV</p>
+                <Link
+                  href={`/${locale}/live`}
+                  className="mt-2 rounded bg-[#D71920] px-3 py-1 text-[11px] font-bold text-white hover:bg-[#B91C1C]"
+                >
+                  Watch Live
+                </Link>
               </div>
             )}
+
+            {/* Channel Footer Bar: Telangana Coverage + Red Subscribe Button */}
+            <div className="flex items-center justify-between gap-2 bg-zinc-50 px-3 py-2">
+              <div className="min-w-0">
+                <p className="truncate text-xs font-extrabold text-[#0B2545]">
+                  Telangana Coverage
+                </p>
+              </div>
+              <a
+                href={youtubeChannelUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 rounded bg-[#D71920] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-[#B91C1C]"
+              >
+                Subscribe
+              </a>
+            </div>
           </section>
         </aside>
       </section>
 
-      {/* 6. Lower 3-Column News Grid */}
+      {/* 6. Lower 3-Column Editorial Grid */}
       <section
         aria-label="తాజా వార్తలు, తెలంగాణ మరియు ఎక్కువగా చదివిన వార్తలు"
         className="grid grid-cols-1 gap-5 lg:grid-cols-12"
       >
-        {/* Left Column: తాజా వార్తలు (Red Diagonal-Stripe Header + 4-5 Cards) */}
+        {/* Left Column: తాజా వార్తలు (Red Header Bar with Slanted Stripe Accent + 4 Cards) */}
         <div className="min-w-0 lg:col-span-5">
           <div className="overflow-hidden rounded border border-zinc-200 bg-white">
-            <div className="tc-diagonal-red-header flex items-center justify-between px-4 py-2.5 text-white">
-              <h2 lang="te" className="text-base font-extrabold tracking-tight">
-                తాజా వార్తలు
-              </h2>
+            <div className="flex items-center justify-between bg-[#D71920] px-3.5 py-2 text-white">
+              <div className="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="tc-diagonal-red-header inline-block h-5 w-4 rounded-xs border border-white/40"
+                />
+                <h2 lang="te" className="text-base font-extrabold tracking-tight">
+                  తాజా వార్తలు
+                </h2>
+              </div>
               <Link
                 href={`/${locale}/news`}
                 prefetch={true}
                 lang="te"
-                className="inline-flex items-center gap-1 rounded bg-[#002B5B] px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-[#0A2463]"
+                className="inline-flex items-center gap-1 text-xs font-bold text-white hover:text-[#FACC15] hover:underline"
               >
                 <span>మరిన్ని వార్తలు</span>
                 <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -572,7 +557,7 @@ export default async function HomePage({
 
             {lowerLatestStories.length > 0 ? (
               <div className="divide-y divide-zinc-200">
-                {lowerLatestStories.map((story) => {
+                {lowerLatestStories.slice(0, 4).map((story) => {
                   const media = resolveArticleMedia(story);
                   const href = `/${story.locale}/news/${story.slug}`;
                   return (
@@ -613,7 +598,7 @@ export default async function HomePage({
                           {story.district && (
                             <>
                               <span className="text-zinc-400">•</span>
-                              <span lang="te" className="text-[#002B5B]">
+                              <span lang="te" className="text-[#0B2545]">
                                 {story.district.name_te}
                               </span>
                             </>
@@ -654,7 +639,7 @@ export default async function HomePage({
         <div className="min-w-0 space-y-5 lg:col-span-4">
           {/* Box 1: తెలంగాణ వార్తలు */}
           <div className="overflow-hidden rounded border border-zinc-200 bg-white">
-            <div className="flex items-center justify-between border-b-2 border-[#D71920] bg-[#002B5B] px-3.5 py-2 text-white">
+            <div className="flex items-center justify-between border-b-2 border-[#D71920] bg-[#0B2545] px-3.5 py-2 text-white">
               <h2 lang="te" className="text-sm font-extrabold sm:text-base">
                 తెలంగాణ వార్తలు
               </h2>
@@ -669,7 +654,7 @@ export default async function HomePage({
             </div>
 
             <div className="p-3.5">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-4">
                 <Link
                   href={`/${locale}/categories/telangana`}
                   aria-label="తెలంగాణ వార్తలు"
@@ -678,17 +663,22 @@ export default async function HomePage({
                   <TelanganaMapOutline className="h-28 w-28 sm:h-32 sm:w-32" />
                 </Link>
 
-                <ul className="min-w-0 flex-1 space-y-1.5">
+                <ul className="min-w-0 flex-1 space-y-2">
                   {TELANGANA_QUICK_TOPICS.map((topic) => (
                     <li key={topic.labelTe}>
                       <Link
                         href={`/${locale}/categories/${topic.slug}`}
                         prefetch={true}
                         lang="te"
-                        className="flex items-center justify-between rounded border border-zinc-200 bg-[#F4F4F5] px-2.5 py-1.5 text-xs font-bold text-[#002B5B] transition-colors hover:border-[#D71920] hover:bg-[#D71920] hover:text-white"
+                        className="group flex items-center gap-2 text-xs font-bold text-[#0B2545] transition-colors hover:text-[#D71920] sm:text-sm"
                       >
-                        <span className="truncate">{topic.labelTe}</span>
-                        <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+                        <span
+                          aria-hidden="true"
+                          className="h-2 w-2 shrink-0 rounded-full bg-[#D71920]"
+                        />
+                        <span className="truncate group-hover:underline">
+                          {topic.labelTe}
+                        </span>
                       </Link>
                     </li>
                   ))}
@@ -713,9 +703,9 @@ export default async function HomePage({
             </div>
           </div>
 
-          {/* Box 2: జిల్లాల వారీగా వార్తలు */}
+          {/* Box 2: జిల్లాల వారీగా వార్తలు (Pipe-separated district links) */}
           <div className="overflow-hidden rounded border border-zinc-200 bg-white">
-            <div className="flex items-center justify-between border-b-2 border-[#D71920] bg-[#002B5B] px-3.5 py-2 text-white">
+            <div className="flex items-center justify-between border-b-2 border-[#D71920] bg-[#0B2545] px-3.5 py-2 text-white">
               <h2 lang="te" className="text-sm font-extrabold sm:text-base">
                 జిల్లాల వారీగా వార్తలు
               </h2>
@@ -730,44 +720,42 @@ export default async function HomePage({
             </div>
 
             <div className="p-3.5">
-              <div className="flex flex-wrap gap-1.5">
-                {highlightedDistricts.map((district) => (
-                  <Link
-                    key={district.slug}
-                    href={`/${locale}/districts/${district.slug}`}
-                    prefetch={true}
-                    lang="te"
-                    className="inline-flex items-center rounded border border-zinc-200 bg-[#F4F4F5] px-2.5 py-1 text-xs font-semibold text-[#121212] transition-colors hover:border-[#D71920] hover:bg-[#D71920] hover:text-white"
-                  >
-                    {district.name_te}
-                  </Link>
+              <div
+                lang="te"
+                className="flex flex-wrap items-center gap-x-2 gap-y-2 text-xs font-bold text-[#0B2545] sm:text-sm"
+              >
+                {resolvedPipeDistricts.map((district, idx) => (
+                  <Fragment key={district.slug}>
+                    {idx > 0 && (
+                      <span aria-hidden="true" className="text-zinc-300 font-normal">
+                        |
+                      </span>
+                    )}
+                    <Link
+                      href={`/${locale}/district/${district.slug}`}
+                      prefetch={true}
+                      className="transition-colors hover:text-[#D71920] hover:underline"
+                    >
+                      {district.labelTe}
+                    </Link>
+                  </Fragment>
                 ))}
-                <Link
-                  href={`/${locale}/districts`}
-                  prefetch={true}
-                  lang="te"
-                  className="inline-flex items-center rounded border border-[#002B5B] bg-[#002B5B] px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-[#D71920] hover:border-[#D71920]"
-                >
-                  మరిన్ని →
-                </Link>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Right Column: ఎక్కువగా చదివిన వార్తలు (Star Icon + Red Header + 1-5 Red Circles) */}
+        {/* Right Column: ఎక్కువగా చదివిన వార్తలు (Red Header + Star Icon + 1-5 Circular Red Badges) */}
         <aside className="min-w-0 lg:col-span-3">
           <div className="overflow-hidden rounded border border-zinc-200 bg-white">
-            <div className="flex items-center justify-between bg-[#D71920] px-3.5 py-2.5 text-white">
-              <div className="flex items-center gap-2">
-                <Star
-                  className="h-4 w-4 shrink-0 fill-[#FACC15] text-[#FACC15]"
-                  aria-hidden="true"
-                />
-                <h2 lang="te" className="text-sm font-extrabold sm:text-base">
-                  ఎక్కువగా చదివిన వార్తలు
-                </h2>
-              </div>
+            <div className="flex items-center gap-2 bg-[#D71920] px-3.5 py-2.5 text-white">
+              <Star
+                className="h-4 w-4 shrink-0 fill-[#FACC15] text-[#FACC15]"
+                aria-hidden="true"
+              />
+              <h2 lang="te" className="text-sm font-extrabold sm:text-base">
+                ఎక్కువగా చదివిన వార్తలు
+              </h2>
             </div>
 
             {mostReadList.length > 0 ? (
