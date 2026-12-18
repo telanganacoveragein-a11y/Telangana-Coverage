@@ -1,3 +1,4 @@
+import { SquarePen } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { DistrictBar } from "@/components/layout/DistrictBar";
@@ -79,8 +80,8 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
             </span>
           </div>
 
-          {/* MIDDLE: Scrolling Issue CTA + Fixed Yellow Pill Button */}
-          <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
+          {/* MIDDLE: Scrolling Issue CTA + Fixed News Red Button */}
+          <div className="flex min-w-0 flex-1 items-center gap-3 overflow-hidden">
             <div className="min-w-0 flex-1 overflow-hidden">
               <div className="animate-tc-marquee items-center">
                 <span
@@ -120,9 +121,10 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
             <Link
               href={`/${locale}/issues`}
               lang="te"
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[#facc15] px-3 py-1 text-[12.5px] font-bold text-[#101010] transition-colors hover:bg-[#eab308]"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded bg-[#D71920] px-2.5 py-1.5 text-[12px] font-semibold leading-none text-white transition-colors hover:bg-[#b8141a]"
             >
-              📝 సమస్య నమోదు
+              <SquarePen className="h-[13px] w-[13px] shrink-0" aria-hidden="true" />
+              <span>సమస్య నమోదు</span>
             </Link>
           </div>
 
