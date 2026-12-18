@@ -619,7 +619,7 @@ export function ArticleBodyRenderer({
       lang={locale}
       data-font-scale="md"
       className={cn(
-        "tc-article-prose article-body font-telugu mt-5 break-words text-[#1a1a1a]",
+        "tc-article-prose article-body font-telugu mt-5 break-words text-[#111827]",
         bodyLineHeight,
         className
       )}

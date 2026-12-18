@@ -151,30 +151,40 @@ h3.line-clamp-3 {
 .tc-article-prose,
 .article-body {
   font-family: var(--font-mandali), var(--font-mallanna), var(--font-source-sans-3), sans-serif;
-  color: #1a1a1a;
+  color: #111827;
   letter-spacing: 0.01em;
 }
 
 .tc-article-prose[data-font-scale="sm"] {
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 
 .tc-article-prose[data-font-scale="md"] {
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
 }
 
 @media (min-width: 768px) {
   .tc-article-prose[data-font-scale="md"] {
-    font-size: 1.125rem;
+    font-size: 1.3rem;
   }
 }
 
 .tc-article-prose[data-font-scale="lg"] {
-  font-size: 1.25rem;
+  font-size: 1.375rem;
 }
 
 .tc-article-prose[data-font-scale="xl"] {
-  font-size: 1.375rem;
+  font-size: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .tc-article-prose[data-font-scale="lg"] {
+    font-size: 1.45rem;
+  }
+
+  .tc-article-prose[data-font-scale="xl"] {
+    font-size: 1.6rem;
+  }
 }
 
 .article-body p,
@@ -183,8 +193,8 @@ article.font-telugu p,
 article .tc-article-prose p {
   font-family: var(--font-mandali), var(--font-mallanna), var(--font-source-sans-3), sans-serif;
   font-weight: 400;
-  font-size: 1.0625rem;
-  color: #1a1a1a;
+  font-size: 1.125rem;
+  color: #111827;
   line-height: 1.9;
   letter-spacing: 0.01em;
   margin-bottom: 1.25rem;
@@ -196,20 +206,30 @@ article .tc-article-prose p {
   .tc-article-prose p,
   article.font-telugu p,
   article .tc-article-prose p {
-    font-size: 1.125rem;
+    font-size: 1.3rem;
   }
 }
 
 .tc-article-prose[data-font-scale="sm"] p {
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 
 .tc-article-prose[data-font-scale="lg"] p {
-  font-size: 1.25rem;
+  font-size: 1.375rem;
 }
 
 .tc-article-prose[data-font-scale="xl"] p {
-  font-size: 1.375rem;
+  font-size: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .tc-article-prose[data-font-scale="lg"] p {
+    font-size: 1.45rem;
+  }
+
+  .tc-article-prose[data-font-scale="xl"] p {
+    font-size: 1.6rem;
+  }
 }
 
 .tc-article-prose p:last-child,
