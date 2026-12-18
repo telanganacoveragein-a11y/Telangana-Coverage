@@ -13,7 +13,7 @@ export function PublicIssuesBanner({ locale = "te" }: PublicIssuesBannerProps) {
           📢 మీ ప్రాంతంలో సమస్యలు ఉన్నాయా? తెలంగాణ కవరేజ్ దృష్టికి తీసుకురండి!
         </p>
         <Link
-          href={`/${locale}/contact`}
+          href={`/${locale}/issues`}
           lang="te"
           className="inline-flex items-center justify-center rounded-full bg-[#facc15] px-4 py-1.5 text-xs font-bold whitespace-nowrap text-[#101010] shadow-sm transition-colors hover:bg-[#eab308] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-sm"
         >

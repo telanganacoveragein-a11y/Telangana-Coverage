@@ -19,6 +19,7 @@ const ADMIN_NAV_ITEMS: NewsroomNavItem[] = [
   { label: "Breaking News", href: "/admin/breaking-news" },
   { label: "Advertisements", href: "/admin/advertisements" },
   { label: "Feedback", href: "/admin/feedback" },
+  { label: "Public Issues", href: "/admin/issues" },
   { label: "Analytics", href: "/admin/analytics" },
   { label: "Settings", href: "/admin/settings" },
   { label: "Audit Logs", href: "/admin/audit-logs" },
