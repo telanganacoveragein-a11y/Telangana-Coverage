@@ -2,7 +2,6 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { AdSlot } from "@/components/shared/AdSlot";
-import { getActiveAdByPlacement } from "@/data/media-ads";
 import { ResponsiveNewsImage } from "@/components/shared/ResponsiveNewsImage";
 import { ScrollToTopButton } from "@/components/shared/ScrollToTopButton";
 import { WhatsAppLineIcon } from "@/components/shared/social-icons";
@@ -57,15 +56,13 @@ export async function Footer({ locale, categories }: FooterProps) {
     pageSize: 4,
     totalPages: 1,
   };
-  let footerAd: Awaited<ReturnType<typeof getActiveAdByPlacement>> = null;
 
   try {
-    [siteSettings, resolvedCategories, recentResult, footerAd] =
+    [siteSettings, resolvedCategories, recentResult] =
       await Promise.all([
         getPublicSiteSettings(),
         categories ? Promise.resolve(categories) : getActiveCategories(),
         getPaginatedArticles({ locale, page: 1, pageSize: 4 }),
-        getActiveAdByPlacement("footer_banner"),
       ]);
   } catch (error) {
     console.error("[Footer] Failed to load footer data:", error);
@@ -93,24 +90,14 @@ export async function Footer({ locale, categories }: FooterProps) {
         siteSettings.footerAboutTe ||
         "Trusted Telugu news portal covering all 33 districts of Telangana with breaking updates and live television.";
 
-  const targetUrl = footerAd?.target_url?.trim() || "";
-  const hasFooterAd = Boolean(
-    footerAd?.image_url?.trim() &&
-      (targetUrl.startsWith("https://") ||
-        targetUrl.startsWith("http://") ||
-        targetUrl.startsWith("/"))
-  );
-
   return (
     <footer className="mt-12 border-t border-zinc-200 bg-[#101010] text-white">
       {/* Visible Footer Leaderboard Ad Slot */}
-      {hasFooterAd && (
-        <div className="border-b border-zinc-800 bg-[#18181B]">
-          <div className="mx-auto w-full max-w-[72rem] px-3 py-5 sm:px-4">
-            <AdSlot placement="footer_banner" locale={locale} hideWhenEmpty />
-          </div>
+      <div className="border-b border-zinc-800 bg-[#18181B]">
+        <div className="mx-auto w-full max-w-[72rem] px-3 py-5 sm:px-4">
+          <AdSlot placement="footer_banner" locale={locale} />
         </div>
-      )}
+      </div>
 
       {/* 4-Column Deep Black Broadsheet Footer Grid */}
       <div className="mx-auto grid w-full max-w-[72rem] grid-cols-1 gap-8 px-3 py-10 sm:px-4 md:grid-cols-2 lg:grid-cols-4">

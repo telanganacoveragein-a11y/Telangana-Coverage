@@ -191,7 +191,7 @@ export default async function HomePage({
         console.error("[HomePage] getActiveLiveStream failed:", err);
         return null;
       }),
-      getPublishedVideos(3).catch((err) => {
+      getPublishedVideos(4).catch((err) => {
         console.error("[HomePage] getPublishedVideos failed:", err);
         return [];
       }),
@@ -219,47 +219,12 @@ export default async function HomePage({
   const categoryStories =
     homepageData?.categoryStories ?? EMPTY_HOMEPAGE_DATA.categoryStories;
 
-  const latestGridStories = latestStories.slice(0, 6);
+  const latestGridStories = latestStories.slice(0, 9);
+  const sidebarLatestStories = latestStories.slice(0, 6);
   const telanganaStories = categoryStories.telangana ?? [];
   const telanganaLead = telanganaStories[0] ?? null;
   const telanganaMore = telanganaStories.slice(1);
-
-  const localNewsPool = [...(categoryStories["local-news"] ?? [])];
-  const seenLocalIds = new Set(localNewsPool.map((item) => item.id));
-  if (localNewsPool.length < 4) {
-    const districtCandidates = [
-      ...latestStories,
-      ...HOMEPAGE_CATEGORY_SLUGS.flatMap(
-        (slug) => categoryStories[slug] ?? []
-      ),
-    ];
-    for (const candidate of districtCandidates) {
-      if (localNewsPool.length >= 4) break;
-      if (!candidate.district || seenLocalIds.has(candidate.id)) continue;
-      seenLocalIds.add(candidate.id);
-      localNewsPool.push(candidate);
-    }
-  }
-  const localNewsStories = localNewsPool.slice(0, 4);
-
-  const shownIds = new Set<string>([
-    ...heroSlides.map((s) => s.id),
-    ...latestGridStories.map((s) => s.id),
-    ...localNewsStories.map((s) => s.id),
-  ]);
-  const moreNewsPool = [
-    ...latestStories.slice(6),
-    ...HOMEPAGE_CATEGORY_SLUGS.flatMap(
-      (slug) => categoryStories[slug] ?? []
-    ),
-  ];
-  const moreNewsStories = [];
-  for (const item of moreNewsPool) {
-    if (moreNewsStories.length >= 8) break;
-    if (shownIds.has(item.id)) continue;
-    shownIds.add(item.id);
-    moreNewsStories.push(item);
-  }
+  const localNewsStories = (categoryStories["local-news"] ?? []).slice(0, 4);
 
   const otherCategorySlugs = HOMEPAGE_CATEGORY_SLUGS.filter(
     (slug) =>
@@ -273,10 +238,10 @@ export default async function HomePage({
       <h1 className="sr-only">
         Telangana Coverage — Latest Telangana Telugu News Across 33 Districts
       </h1>
-      {/* Top Leaderboard Ad Slot (hidden cleanly when unscheduled) */}
-      <AdSlot placement="homepage_hero_top" locale={locale} hideWhenEmpty />
+      {/* 1. Visible Top Leaderboard Ad Slot */}
+      <AdSlot placement="homepage_hero_top" locale={locale} />
 
-      {/* Band 1: Split-Hero & Editorial 2-Column Grid (lg:col-span-8 + sticky lg:col-span-4) */}
+      {/* 2. Split-Hero & Editorial 2-Column Grid (lg:col-span-8 Main / lg:col-span-4 Sidebar) */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
         {/* Left Main Editorial Column (lg:col-span-8) */}
         <div className="min-w-0 space-y-8 md:space-y-10 lg:col-span-8">
@@ -287,13 +252,13 @@ export default async function HomePage({
           />
 
           {/* LATEST 3-Column Story Grid */}
-          {latestGridStories.length > 0 && (
-            <section className="space-y-3.5">
-              <SectionHeader
-                title="LATEST"
-                href={`/${locale}/news`}
-                viewAllLabel="VIEW ALL"
-              />
+          <section className="space-y-3.5">
+            <SectionHeader
+              title="LATEST"
+              href={`/${locale}/news`}
+              viewAllLabel="VIEW ALL"
+            />
+            {latestGridStories.length > 0 ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {latestGridStories.map((story) => (
                   <ArticleCard
@@ -303,11 +268,15 @@ export default async function HomePage({
                   />
                 ))}
               </div>
-            </section>
-          )}
+            ) : (
+              <div className="rounded border border-dashed border-zinc-300 bg-[#F4F4F5] p-5 text-center text-sm text-zinc-600">
+                Latest published news updates will appear here.
+              </div>
+            )}
+          </section>
 
-          {/* Mid-Feed Ad Banner (hidden cleanly when unscheduled) */}
-          <AdSlot placement="homepage_in_feed" locale={locale} hideWhenEmpty />
+          {/* Mid-Page Horizontal Ad Banner */}
+          <AdSlot placement="homepage_in_feed" locale={locale} />
 
           {/* Telangana State News (Horizontal Featured + List Layout) */}
           {telanganaLead && (
@@ -343,18 +312,18 @@ export default async function HomePage({
                 viewAllLabel="VIEW ALL"
               />
 
-              {videos.length === 1 ? (
-                (() => {
-                  const video = videos[0];
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {videos.map((video) => {
                   const embedUrl = getYouTubeEmbedUrl(
                     video.youtube_url || video.youtube_video_id
                   );
                   const title = video.title_te || video.title_en;
-                  const description =
-                    video.description_te || video.description_en;
                   return (
-                    <article className="flex flex-col overflow-hidden rounded border border-zinc-200 bg-white sm:flex-row">
-                      <div className="aspect-video w-full shrink-0 bg-[#101010] sm:w-3/5">
+                    <article
+                      key={video.id}
+                      className="overflow-hidden rounded border border-zinc-200 bg-white"
+                    >
+                      <div className="aspect-video w-full bg-[#101010]">
                         {embedUrl ? (
                           <iframe
                             src={embedUrl}
@@ -365,26 +334,13 @@ export default async function HomePage({
                           />
                         ) : null}
                       </div>
-                      <div className="flex flex-1 flex-col justify-between p-3 sm:p-4">
-                        <div>
-                          <span className="inline-block rounded bg-[#D71920]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#D71920]">
-                            VIDEO BULLETIN
-                          </span>
-                          <h3
-                            lang="te"
-                            className="font-telugu font-telugu-heading mt-2 line-clamp-3 pb-[0.12em] text-[17.5px] font-normal leading-[1.42] text-[#101010] md:text-[18.5px]"
-                          >
-                            {title}
-                          </h3>
-                          {description && (
-                            <p
-                              lang="te"
-                              className="font-telugu mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-tc-ink-muted md:text-[15.5px]"
-                            >
-                              {description}
-                            </p>
-                          )}
-                        </div>
+                      <div className="p-3 sm:p-4">
+                        <h3
+                          lang="te"
+                          className="font-telugu font-telugu-heading line-clamp-2 pb-[0.12em] text-[17.5px] font-normal leading-[1.42] text-[#101010] md:text-[18.5px]"
+                        >
+                          {title}
+                        </h3>
                         <time
                           dateTime={video.published_at}
                           className="mt-2 block text-[11px] text-zinc-500"
@@ -394,55 +350,8 @@ export default async function HomePage({
                       </div>
                     </article>
                   );
-                })()
-              ) : (
-                <div
-                  className={
-                    videos.length >= 3
-                      ? "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
-                      : "grid grid-cols-1 gap-4 sm:grid-cols-2"
-                  }
-                >
-                  {videos.map((video) => {
-                    const embedUrl = getYouTubeEmbedUrl(
-                      video.youtube_url || video.youtube_video_id
-                    );
-                    const title = video.title_te || video.title_en;
-                    return (
-                      <article
-                        key={video.id}
-                        className="overflow-hidden rounded border border-zinc-200 bg-white"
-                      >
-                        <div className="aspect-video w-full bg-[#101010]">
-                          {embedUrl ? (
-                            <iframe
-                              src={embedUrl}
-                              title={title}
-                              className="h-full w-full"
-                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                              allowFullScreen
-                            />
-                          ) : null}
-                        </div>
-                        <div className="p-3 sm:p-4">
-                          <h3
-                            lang="te"
-                            className="font-telugu font-telugu-heading line-clamp-2 pb-[0.12em] text-[17.5px] font-normal leading-[1.42] text-[#101010] md:text-[18.5px]"
-                          >
-                            {title}
-                          </h3>
-                          <time
-                            dateTime={video.published_at}
-                            className="mt-2 block text-[11px] text-zinc-500"
-                          >
-                            {formatIstDateTime(video.published_at, "en")}
-                          </time>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              )}
+                })}
+              </div>
             </section>
           )}
         </div>
@@ -510,47 +419,58 @@ export default async function HomePage({
             variant="card"
           />
 
-          {/* 3. Sidebar Ad Slot (hidden cleanly when unscheduled) */}
-          <AdSlot placement="sidebar_top" locale={locale} hideWhenEmpty />
+          {/* 3. Visible Sidebar Ad Slot (300x250) */}
+          <AdSlot placement="sidebar_top" locale={locale} />
 
           {/* 4. TRENDING Widget */}
           <TrendingWidget
             articles={trendingArticles}
             locale={locale}
             title="TRENDING"
-            maxItems={5}
+            maxItems={6}
             showRank
           />
+
+          {/* 5. LATEST UPDATES Sidebar List */}
+          <TrendingWidget
+            articles={sidebarLatestStories}
+            locale={locale}
+            title="LATEST UPDATES"
+            viewAllHref={`/${locale}/news`}
+            maxItems={6}
+            showRank={false}
+          />
+
+          {/* 6. 33 Telangana Districts 2-Column Scrollable Directory Card */}
+          <section
+            aria-label="33 Districts News"
+            className="rounded border border-zinc-200 bg-white p-3.5"
+          >
+            <SectionHeader
+              title="33 DISTRICTS NEWS"
+              href={`/${locale}/districts`}
+              viewAllLabel="VIEW ALL"
+              className="mb-3"
+            />
+
+            <ul className="grid max-h-72 grid-cols-2 gap-1.5 overflow-y-auto pr-1 text-xs">
+              {districts.map((district) => (
+                <li key={district.slug}>
+                  <Link
+                    href={`/${locale}/districts/${district.slug}`}
+                    lang="te"
+                    className="block truncate rounded border border-zinc-200 bg-[#F4F4F5] px-3 py-1.5 text-[14.5px] font-medium text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920] sm:text-[15.5px]"
+                  >
+                    {district.name_te}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         </aside>
       </div>
 
-      {/* Full-Width 33-Districts Compact Pill Band */}
-      <section
-        aria-label="33 Districts News"
-        className="space-y-3.5 border-t border-zinc-200 pt-8"
-      >
-        <SectionHeader
-          title="33 DISTRICTS NEWS"
-          href={`/${locale}/districts`}
-          viewAllLabel="VIEW ALL"
-        />
-
-        <ul className="flex flex-wrap gap-2">
-          {districts.map((district) => (
-            <li key={district.slug}>
-              <Link
-                href={`/${locale}/districts/${district.slug}`}
-                lang="te"
-                className="inline-flex items-center rounded border border-zinc-200 bg-[#F4F4F5] px-3 py-1.5 text-[14.5px] font-medium text-[#101010] transition-colors hover:border-[#D71920] hover:bg-white hover:text-[#D71920] sm:text-[15.5px]"
-              >
-                {district.name_te}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Band 2: Full-Width 4-Column LOCAL NEWS / District News Grid */}
+      {/* Full-Width LOCAL NEWS Grid below Hero+Sidebar */}
       {localNewsStories.length > 0 && (
         <section className="space-y-3.5 border-t border-zinc-200 pt-8">
           <SectionHeader
@@ -564,26 +484,6 @@ export default async function HomePage({
                 key={story.id}
                 article={story}
                 variant="grid"
-              />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Band 3: Full-Width 2-Column Compact MORE NEWS List */}
-      {moreNewsStories.length > 0 && (
-        <section className="space-y-3.5 border-t border-zinc-200 pt-8">
-          <SectionHeader
-            title="MORE NEWS"
-            href={`/${locale}/news`}
-            viewAllLabel="VIEW ALL"
-          />
-          <div className="grid grid-cols-1 gap-x-6 rounded border border-zinc-200 bg-white px-4 py-1.5 md:grid-cols-2">
-            {moreNewsStories.map((story) => (
-              <ArticleCard
-                key={story.id}
-                article={story}
-                variant="compact"
               />
             ))}
           </div>
