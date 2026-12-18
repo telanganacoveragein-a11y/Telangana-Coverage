@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+:root {
+  --tc-red: #D71920;
+  --tc-black: #101010;
+  --surface: #ffffff;
+  --surface-muted: #f4f6f8;
+  --ink: #111827;
+  --ink-muted: #6b7280;
+  --border: #e5e7eb;
+}
+
 @theme {
   --color-tc-red: #D71920;
   --color-tc-red-dark: #B0141A;
@@ -26,8 +36,8 @@ body {
   max-width: 100%;
   overflow-x: clip;
   font-family: var(--font-source-sans-3), var(--font-ibm-plex-sans), system-ui, sans-serif;
-  color: #111827;
-  background: #ffffff;
+  color: var(--ink);
+  background: var(--surface);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -270,7 +280,14 @@ h3.line-clamp-3 {
   -webkit-touch-callout: none;
 }
 
-/* Live WYSIWYG Editorial Surface Styles (mirrors ArticleBodyRenderer typography) */
+/* Live WYSIWYG / Quill Editorial Surface Styles (mirrors ArticleBodyRenderer typography) */
+#quill-editor,
+.ql-container,
+.tc-wysiwyg-editor {
+  font-family: var(--font-mandali), var(--font-mallanna), var(--font-source-sans-3), sans-serif;
+  font-size: 1.125rem;
+}
+
 .tc-wysiwyg-editor > * + * {
   margin-top: 0.75rem;
 }

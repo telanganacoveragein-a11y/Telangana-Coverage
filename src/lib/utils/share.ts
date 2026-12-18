@@ -32,6 +32,37 @@ export function stripArticleFormatting(text: string | null | undefined): string 
     .trim();
 }
 
+/**
+ * Remove a leading duplicate of the article title from a card/hero excerpt
+ * so cards never repeat the headline above or inside clamped summaries.
+ */
+export function stripDuplicateTitleFromExcerpt(
+  excerpt: string | null | undefined,
+  title: string | null | undefined
+): string | null {
+  const cleanExcerpt = stripArticleFormatting(excerpt).replace(/\s+/g, " ").trim();
+  if (!cleanExcerpt) return null;
+
+  const cleanTitle = stripArticleFormatting(title).replace(/\s+/g, " ").trim();
+  if (!cleanTitle) return cleanExcerpt;
+
+  const lowerExcerpt = cleanExcerpt.toLowerCase();
+  const lowerTitle = cleanTitle.toLowerCase();
+  if (lowerExcerpt === lowerTitle) {
+    return null;
+  }
+
+  if (lowerExcerpt.startsWith(lowerTitle)) {
+    const remainder = cleanExcerpt
+      .slice(cleanTitle.length)
+      .replace(/^[\s:—–\-|.,•]+/, "")
+      .trim();
+    return remainder || null;
+  }
+
+  return cleanExcerpt;
+}
+
 function splitIntoConciseBullets(
   subheadline?: string | null,
   summary?: string | null,

@@ -2409,7 +2409,7 @@ export function RichArticleEditor({
             onPaste={handleEditorPaste}
             style={{ minHeight: `${minHeightPx}px` }}
             className={cn(
-              "tc-wysiwyg-editor block w-full resize-y overflow-y-auto px-4 py-3 text-sm leading-relaxed text-[#101010] focus:outline-none sm:text-[15px]",
+              "tc-wysiwyg-editor block w-full resize-y overflow-y-auto px-4 py-3 text-[1.125rem] leading-relaxed text-[#101010] focus:outline-none",
               isTelugu && "leading-[1.85]",
               disabled && "cursor-not-allowed bg-[#F4F4F5] text-zinc-600",
               textareaClassName

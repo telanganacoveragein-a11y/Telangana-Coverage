@@ -7,6 +7,7 @@ import { ShareButtons } from "@/components/shared/ShareButtons";
 import { resolveArticleByline } from "@/lib/utils/author";
 import { cn } from "@/lib/utils/cn";
 import { formatRelativeIstTime } from "@/lib/utils/date";
+import { stripDuplicateTitleFromExcerpt } from "@/lib/utils/share";
 import { formatViewCount, formatViewsLabel } from "@/lib/utils/views";
 import {
   getCloudinaryVideoPosterUrl,
@@ -50,6 +51,10 @@ export function ArticleCard({
   const hasRealPhoto = !isFallback && Boolean(featureThumbUrl);
 
   const timestamp = formatRelativeIstTime(article.publishedAt, "en");
+  const cleanExcerpt = stripDuplicateTitleFromExcerpt(
+    article.summary,
+    article.title
+  );
 
   if (variant === "featured") {
     return (
@@ -121,9 +126,9 @@ export function ArticleCard({
             </Link>
           </h1>
 
-          {article.summary && (
-            <p lang="te" className="font-telugu mt-2 line-clamp-2 text-sm text-tc-ink-muted sm:line-clamp-3">
-              {article.summary}
+          {cleanExcerpt && (
+            <p lang="te" className="font-telugu mt-2 line-clamp-2 text-sm text-tc-ink-muted">
+              {cleanExcerpt}
             </p>
           )}
 
@@ -295,7 +300,7 @@ export function ArticleCard({
               )}
             </div>
 
-            <h3 lang="te" className="font-telugu font-telugu-heading mt-1.5 line-clamp-3 break-words pb-[0.12em] text-sm font-normal leading-[1.45] text-tc-black">
+            <h3 lang="te" className="font-telugu font-telugu-heading mt-1.5 line-clamp-2 break-words pb-[0.12em] text-sm font-normal leading-[1.45] text-tc-black">
               <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
                 {article.title}
               </Link>
@@ -402,9 +407,9 @@ export function ArticleCard({
             </Link>
           </h2>
 
-          {article.summary && (
+          {cleanExcerpt && (
             <p lang="te" className="font-telugu mt-1 hidden line-clamp-2 text-xs text-tc-ink-muted sm:block">
-              {article.summary}
+              {cleanExcerpt}
             </p>
           )}
         </div>

@@ -8,6 +8,7 @@ import type { PublishedArticle } from "@/data/articles";
 import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/utils/cn";
 import { formatRelativeIstTime } from "@/lib/utils/date";
+import { stripDuplicateTitleFromExcerpt } from "@/lib/utils/share";
 import {
   BRAND_FALLBACK_LOGO_SRC,
   getCloudinaryVideoPosterUrl,
@@ -35,6 +36,9 @@ export function MainNewsCarousel({
 
   const safeIndex = slides.length > 0 ? activeIndex % slides.length : 0;
   const activeSlide = slides[safeIndex] ?? null;
+  const activeExcerpt = activeSlide
+    ? stripDuplicateTitleFromExcerpt(activeSlide.summary, activeSlide.title)
+    : null;
 
   if (!activeSlide) {
     return null;
@@ -230,9 +234,9 @@ export function MainNewsCarousel({
                   {activeSlide.title}
                 </h1>
 
-                {activeSlide.summary && (
+                {activeExcerpt && (
                   <p lang="te" className="font-telugu mt-1.5 hidden line-clamp-2 text-xs text-zinc-200 sm:block sm:text-sm">
-                    {activeSlide.summary}
+                    {activeExcerpt}
                   </p>
                 )}
               </div>
