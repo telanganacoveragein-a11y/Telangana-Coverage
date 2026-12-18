@@ -57,7 +57,7 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
   return (
     <>
       {/* Top Utility Bar (#101010 Deep Black) */}
-      <div className="w-full max-w-full border-b border-neutral-800 bg-[#101010] text-white">
+      <div className="w-full max-w-full overflow-x-hidden border-b border-neutral-800 bg-[#101010] text-white">
         <div className="mx-auto flex h-10 max-w-7xl items-center justify-between gap-3 px-3 sm:px-4">
           {/* LEFT: Fixed Date & Edition */}
           <div className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap text-xs text-neutral-200 md:flex">

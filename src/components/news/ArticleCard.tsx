@@ -209,7 +209,7 @@ export function ArticleCard({
               </>
             )}
           </div>
-          <h3 className="mt-0.5 line-clamp-2 break-words text-sm font-bold leading-snug text-tc-black">
+          <h3 lang="te" className="mt-0.5 line-clamp-2 break-words pb-[0.12em] text-sm font-bold leading-[1.45] text-tc-black">
             <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
               {article.title}
             </Link>
@@ -273,7 +273,7 @@ export function ArticleCard({
         </Link>
 
         <div className="flex flex-1 flex-col justify-between p-3.5">
-          <h3 className="line-clamp-2 break-words text-sm font-bold leading-snug text-tc-black">
+          <h3 lang="te" className="line-clamp-2 break-words pb-[0.12em] text-sm font-bold leading-[1.45] text-tc-black">
             <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
               {article.title}
             </Link>
@@ -391,7 +391,7 @@ export function ArticleCard({
             )}
           </div>
 
-          <h2 className="mt-1 line-clamp-2 break-words text-sm font-bold leading-snug text-tc-black sm:text-base">
+          <h2 lang="te" className="mt-1 line-clamp-2 break-words pb-[0.12em] text-sm font-bold leading-[1.45] text-tc-black sm:text-base">
             <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
               {article.title}
             </Link>

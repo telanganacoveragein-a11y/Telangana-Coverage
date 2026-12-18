@@ -36,7 +36,7 @@ export function HeaderCategoryNav({
   return (
     <nav
       aria-label="News categories"
-      className="border-b border-zinc-200 bg-white text-[#121212] md:sticky md:top-0 md:z-40 md:shadow-sm"
+      className="w-full max-w-full overflow-x-hidden border-b border-zinc-200 bg-white text-[#121212] md:sticky md:top-0 md:z-40 md:shadow-sm"
     >
       <div className="mx-auto flex w-full max-w-[1320px] items-center gap-1 overflow-x-auto px-4 sm:px-6 lg:px-8 no-scrollbar">
         <Link

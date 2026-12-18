@@ -216,8 +216,8 @@ export function ShareButtons({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center",
-        isCompact ? "gap-1" : "gap-1.5",
+        "flex max-w-full flex-wrap items-center",
+        isCompact ? "gap-1.5" : "gap-2",
         className
       )}
     >
@@ -311,7 +311,7 @@ export function ShareButtons({
           type="button"
           onClick={handleCopyPostClick}
           className={cn(
-            "ml-1 inline-flex min-h-[34px] items-center gap-1.5 rounded border px-2.5 py-1 text-xs font-semibold transition-colors",
+            "inline-flex min-h-[34px] items-center gap-1.5 rounded border px-2.5 py-1 text-xs font-semibold transition-colors",
             copiedPost
               ? "border-emerald-600/40 bg-emerald-50 text-emerald-700"
               : "border-[#25D366]/40 bg-white text-[#128C7E] hover:border-[#25D366] hover:bg-[#25D366]/10"
@@ -335,7 +335,7 @@ export function ShareButtons({
               e.stopPropagation();
               setPaperClipOpen(true);
             }}
-            className="ml-1 inline-flex min-h-[34px] items-center gap-1.5 rounded border border-[#C8102E]/40 bg-white px-2.5 py-1 text-xs font-semibold text-[#C8102E] transition-colors hover:border-[#C8102E] hover:bg-[#C8102E]/10"
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded border border-[#C8102E]/40 bg-white px-2.5 py-1 text-xs font-semibold text-[#C8102E] transition-colors hover:border-[#C8102E] hover:bg-[#C8102E]/10"
           >
             <Newspaper className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
             <span>Paper Clip</span>

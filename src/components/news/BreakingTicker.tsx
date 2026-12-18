@@ -115,7 +115,7 @@ export function BreakingTicker({
   } as CSSProperties;
 
   return (
-    <div className="w-full border-y border-zinc-200 bg-white text-[#121212]">
+    <div className="w-full max-w-full overflow-x-hidden border-y border-zinc-200 bg-white text-[#121212]">
       <section
         aria-label="Flash News"
         onMouseEnter={() => setIsHoverPaused(true)}

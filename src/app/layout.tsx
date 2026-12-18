@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_Telugu } from "next/font/google";
+import {
+  Hind_Guntur,
+  Inter,
+  Noto_Sans_Telugu,
+  Ramabhadra,
+} from "next/font/google";
 import "@/app/globals.css";
 import {
   buildSocialOpenGraphImage,
@@ -16,6 +21,20 @@ const notoSansTelugu = Noto_Sans_Telugu({
   subsets: ["telugu"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-telugu",
+  display: "swap",
+});
+
+const hindGuntur = Hind_Guntur({
+  subsets: ["telugu", "latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-hind-guntur",
+  display: "swap",
+});
+
+const ramabhadra = Ramabhadra({
+  subsets: ["telugu", "latin"],
+  weight: "400",
+  variable: "--font-ramabhadra",
   display: "swap",
 });
 
@@ -67,7 +86,7 @@ export default function RootLayout({
     <html
       lang="te"
       suppressHydrationWarning
-      className={`${inter.variable} ${notoSansTelugu.variable}`}
+      className={`${inter.variable} ${notoSansTelugu.variable} ${hindGuntur.variable} ${ramabhadra.variable}`}
     >
       <body
         suppressHydrationWarning

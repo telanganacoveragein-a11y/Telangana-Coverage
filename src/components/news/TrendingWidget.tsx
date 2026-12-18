@@ -122,7 +122,7 @@ export function TrendingWidget({
               </Link>
 
               <div className="min-w-0 flex-1">
-                <h3 className="line-clamp-2 text-xs font-bold leading-snug text-tc-black sm:text-sm">
+                <h3 lang="te" className="line-clamp-2 pb-[0.12em] text-xs font-bold leading-[1.45] text-tc-black sm:text-sm">
                   <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
                     {article.title}
                   </Link>

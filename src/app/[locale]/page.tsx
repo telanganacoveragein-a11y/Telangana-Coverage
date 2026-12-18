@@ -153,9 +153,12 @@ export default async function HomePage({
   const telanganaStories = homepageData.categoryStories.telangana;
   const telanganaLead = telanganaStories[0] ?? null;
   const telanganaMore = telanganaStories.slice(1);
+  const localNewsStories = homepageData.categoryStories["local-news"].slice(0, 4);
   const otherCategorySlugs = HOMEPAGE_CATEGORY_SLUGS.filter(
     (slug) =>
-      slug !== "telangana" && homepageData.categoryStories[slug].length > 0
+      slug !== "telangana" &&
+      slug !== "local-news" &&
+      homepageData.categoryStories[slug].length > 0
   );
 
   return (
@@ -204,13 +207,13 @@ export default async function HomePage({
           <AdSlot placement="homepage_in_feed" locale={locale} />
 
           {/* Telangana State News (Horizontal Featured + List Layout) */}
-          <section className="space-y-3">
-            <SectionHeader
-              title="TELANGANA STATE NEWS"
-              href={`/${locale}/categories/telangana`}
-              viewAllLabel="VIEW ALL"
-            />
-            {telanganaLead ? (
+          {telanganaLead && (
+            <section className="space-y-3">
+              <SectionHeader
+                title="TELANGANA STATE NEWS"
+                href={`/${locale}/categories/telangana`}
+                viewAllLabel="VIEW ALL"
+              />
               <div className="space-y-3">
                 <ArticleCard article={telanganaLead} variant="horizontal" />
                 {telanganaMore.length > 0 && (
@@ -225,22 +228,18 @@ export default async function HomePage({
                   </div>
                 )}
               </div>
-            ) : (
-              <div className="rounded border border-dashed border-zinc-300 bg-[#F4F4F5] p-5 text-center text-sm text-zinc-600">
-                Statewide Telangana reports will appear here.
-              </div>
-            )}
-          </section>
+            </section>
+          )}
 
           {/* YouTube Video Bulletins inside Main Content Column */}
-          <section className="space-y-3">
-            <SectionHeader
-              title="LATEST VIDEO NEWS"
-              href={`/${locale}/videos`}
-              viewAllLabel="VIEW ALL"
-            />
+          {videos.length > 0 && (
+            <section className="space-y-3">
+              <SectionHeader
+                title="LATEST VIDEO NEWS"
+                href={`/${locale}/videos`}
+                viewAllLabel="VIEW ALL"
+              />
 
-            {videos.length > 0 ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {videos.map((video) => {
                   const embedUrl = getYouTubeEmbedUrl(
@@ -264,7 +263,7 @@ export default async function HomePage({
                         ) : null}
                       </div>
                       <div className="p-3">
-                        <h3 lang="te" className="line-clamp-2 text-sm font-bold leading-snug text-[#121212]">
+                        <h3 lang="te" className="line-clamp-2 pb-[0.12em] text-sm font-bold leading-[1.45] text-[#121212]">
                           {title}
                         </h3>
                         <time
@@ -278,16 +277,12 @@ export default async function HomePage({
                   );
                 })}
               </div>
-            ) : (
-              <div className="rounded border border-dashed border-zinc-300 bg-[#F4F4F5] p-5 text-center text-sm text-zinc-600">
-                Curated YouTube news videos will appear here once published.
-              </div>
-            )}
-          </section>
+            </section>
+          )}
         </div>
 
-        {/* Right Sidebar (lg:col-span-4): LIVE TV -> WhatsApp Card -> sidebar_top Ad -> TRENDING -> LATEST UPDATES -> 33 Districts */}
-        <aside className="min-w-0 space-y-5 sm:space-y-6 lg:col-span-4">
+        {/* Right Sidebar (lg:col-span-4): Sticky on Desktop */}
+        <aside className="min-w-0 space-y-5 sm:space-y-6 lg:col-span-4 lg:sticky lg:top-20 lg:self-start">
           {/* 1. YouTube Live TV Card */}
           <section
             id="live-tv"
@@ -399,6 +394,26 @@ export default async function HomePage({
           </section>
         </aside>
       </div>
+
+      {/* Full-Width LOCAL NEWS Grid below Hero+Sidebar */}
+      {localNewsStories.length > 0 && (
+        <section className="space-y-3.5 border-t border-zinc-200 pt-6 sm:pt-8">
+          <SectionHeader
+            title="LOCAL NEWS"
+            href={`/${locale}/categories/local-news`}
+            viewAllLabel="VIEW ALL"
+          />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {localNewsStories.map((story) => (
+              <ArticleCard
+                key={story.id}
+                article={story}
+                variant="grid"
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Category-Grouped Sections */}
       {otherCategorySlugs.length > 0 && (

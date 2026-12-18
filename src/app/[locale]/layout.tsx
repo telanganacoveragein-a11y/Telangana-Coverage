@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { TaglineMarquee } from "@/components/layout/TaglineMarquee";
 import { BreakingTicker } from "@/components/news/BreakingTicker";
 import { HtmlLangSync } from "@/components/seo/HtmlLangSync";
 import { PortalStructuredData } from "@/components/seo/PortalStructuredData";
@@ -110,7 +109,6 @@ export default async function LocaleLayout({
       <HtmlLangSync locale={locale} />
       <PortalStructuredData locale={locale} siteSettings={siteSettings} />
       <Header locale={locale} categories={categories} districts={districts} />
-      <TaglineMarquee />
       <BreakingTicker items={breakingItems} locale={locale} />
       <main className="flex-1">{children}</main>
       <Footer locale={locale} categories={categories} />

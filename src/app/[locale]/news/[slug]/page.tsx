@@ -371,6 +371,7 @@ export default async function ArticleDetailPage({
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
         <article className="min-w-0 lg:col-span-8">
+          <div className="max-w-[760px]">
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
             <span lang="te" className="rounded bg-tc-red px-2.5 py-0.5 text-tc-white">
               {categoryName}
@@ -388,12 +389,18 @@ export default async function ArticleDetailPage({
           </div>
 
           <ArticleCopyProtection>
-            <h1 className="mt-3 break-words text-2xl font-extrabold leading-snug tracking-tight text-tc-black sm:text-3xl lg:text-4xl">
+            <h1
+              lang="te"
+              className="mt-3 break-words pb-[0.12em] text-2xl font-bold leading-[1.38] tracking-tight text-tc-black sm:text-3xl lg:text-4xl"
+            >
               {article.title}
             </h1>
 
             {article.subtitle && (
-              <p className="mt-2.5 text-base font-medium leading-relaxed text-tc-ink-muted sm:text-lg">
+              <p
+                lang="te"
+                className="mt-2.5 pb-[0.12em] text-base font-medium leading-[1.75] text-tc-ink-muted sm:text-lg"
+              >
                 {article.subtitle}
               </p>
             )}
@@ -467,7 +474,7 @@ export default async function ArticleDetailPage({
           )}
 
           {/* High-Visibility Top Share, Font Controls & Language Switcher Bar */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-tc-border bg-tc-surface px-3.5 py-2.5">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-md border border-tc-border bg-tc-surface px-3.5 py-2.5">
             <ShareButtons
               title={article.title}
               subheadline={article.subtitle}
@@ -521,7 +528,7 @@ export default async function ArticleDetailPage({
           />
 
           {/* Bottom Share Bar */}
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-md border border-tc-border bg-tc-surface px-3.5 py-2.5">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-md border border-tc-border bg-tc-surface px-3.5 py-2.5">
             <ShareButtons
               title={article.title}
               subheadline={article.subtitle}
@@ -553,6 +560,7 @@ export default async function ArticleDetailPage({
               Join WhatsApp
             </span>
           </a>
+          </div>
 
           {/* Continuous Reading Feed directly below the article */}
           {(districtArticles.length > 0 || moreLatestNews.length > 0) && (

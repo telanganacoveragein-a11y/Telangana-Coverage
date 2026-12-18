@@ -16,7 +16,7 @@ export async function DistrictBar({ locale, districts: initialDistricts }: Distr
   return (
     <div
       aria-label="33 Telangana Districts quick bar"
-      className="w-full border-b border-zinc-200 bg-[#F4F4F5]"
+      className="w-full max-w-full overflow-x-hidden border-b border-zinc-200 bg-[#F4F4F5]"
     >
       <div className="mx-auto flex w-full max-w-[1320px] items-center gap-2 px-4 py-1.5 sm:px-6 lg:px-8">
         <Link

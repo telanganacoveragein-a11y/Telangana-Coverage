@@ -12,8 +12,10 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), var(--font-telugu), system-ui, -apple-system, sans-serif;
-  --font-telugu: var(--font-telugu), system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-telugu), var(--font-hind-guntur), system-ui, -apple-system, sans-serif;
+  --font-telugu: var(--font-telugu), var(--font-hind-guntur), system-ui, sans-serif;
+  --font-telugu-body: var(--font-telugu), var(--font-hind-guntur), system-ui, sans-serif;
+  --font-telugu-display: var(--font-ramabhadra), var(--font-telugu), system-ui, sans-serif;
 }
 
 html,
@@ -34,8 +36,9 @@ body {
   display: none;
 }
 
-/* Prevent Telugu matras, vowel marks, and conjuncts from clipping vertically */
+/* Prevent Telugu matras, vowel marks, and conjuncts (vattulu) from clipping */
 [lang="te"] {
+  font-family: var(--font-telugu-body);
   line-height: 1.75;
 }
 
@@ -46,6 +49,31 @@ body {
 [lang="te"] h5,
 [lang="te"] h6 {
   line-height: 1.45;
+}
+
+article h1,
+[lang="te"] h1 {
+  line-height: 1.38;
+  font-weight: 700;
+}
+
+article h2,
+article h3,
+.tc-card-headline {
+  line-height: 1.45;
+}
+
+/* Give Telugu descenders & vattulu breathing room inside line-clamped / overflow-hidden headlines */
+[lang="te"] .line-clamp-2,
+[lang="te"] .line-clamp-3,
+.line-clamp-2[lang="te"],
+.line-clamp-3[lang="te"],
+h2.line-clamp-2,
+h3.line-clamp-2,
+h2.line-clamp-3,
+h3.line-clamp-3 {
+  line-height: 1.45;
+  padding-bottom: 0.12em;
 }
 
 /* Accessible Breaking News Marquee Ticker */
@@ -109,7 +137,12 @@ body {
   animation-play-state: paused;
 }
 
-/* Article Body Typography Scaling (A- / A / A+) */
+/* Article Body Typography Scaling (A- / A / A+) & Telugu Readability */
+.tc-article-prose {
+  font-family: var(--font-telugu-body);
+  letter-spacing: 0.01em;
+}
+
 .tc-article-prose[data-font-scale="sm"] {
   font-size: 0.9375rem;
 }
@@ -118,16 +151,29 @@ body {
   font-size: 1.0625rem;
 }
 
+@media (min-width: 768px) {
+  .tc-article-prose[data-font-scale="md"] {
+    font-size: 1.125rem;
+  }
+}
+
 .tc-article-prose[data-font-scale="lg"] {
-  font-size: 1.1875rem;
+  font-size: 1.25rem;
 }
 
 .tc-article-prose[data-font-scale="xl"] {
-  font-size: 1.3125rem;
+  font-size: 1.375rem;
+}
+
+.tc-article-prose p,
+article .tc-article-prose p {
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+  padding-bottom: 0.12em;
 }
 
 [lang="te"] .tc-article-prose {
-  line-height: 1.85;
+  line-height: 1.9;
 }
 
 /* Prevent browser synthetic-bold distortion on Telugu glyphs beyond loaded 700 weight */
