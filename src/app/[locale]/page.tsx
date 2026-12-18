@@ -219,8 +219,8 @@ export default async function HomePage({
   const categoryStories =
     homepageData?.categoryStories ?? EMPTY_HOMEPAGE_DATA.categoryStories;
 
-  const latestGridStories = latestStories.slice(0, 9);
-  const sidebarLatestStories = latestStories.slice(0, 6);
+  const latestGridStories = latestStories.slice(0, 6);
+  const sidebarLatestStories = latestStories.slice(0, 3);
   const telanganaStories = categoryStories.telangana ?? [];
   const telanganaLead = telanganaStories[0] ?? null;
   const telanganaMore = telanganaStories.slice(1);
@@ -259,7 +259,7 @@ export default async function HomePage({
               viewAllLabel="VIEW ALL"
             />
             {latestGridStories.length > 0 ? (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 {latestGridStories.map((story) => (
                   <ArticleCard
                     key={story.id}
@@ -312,18 +312,18 @@ export default async function HomePage({
                 viewAllLabel="VIEW ALL"
               />
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {videos.map((video) => {
+              {videos.length === 1 ? (
+                (() => {
+                  const video = videos[0];
                   const embedUrl = getYouTubeEmbedUrl(
                     video.youtube_url || video.youtube_video_id
                   );
                   const title = video.title_te || video.title_en;
+                  const description =
+                    video.description_te || video.description_en;
                   return (
-                    <article
-                      key={video.id}
-                      className="overflow-hidden rounded border border-zinc-200 bg-white"
-                    >
-                      <div className="aspect-video w-full bg-[#101010]">
+                    <article className="flex flex-col overflow-hidden rounded border border-zinc-200 bg-white sm:flex-row">
+                      <div className="aspect-video w-full shrink-0 bg-[#101010] sm:w-3/5">
                         {embedUrl ? (
                           <iframe
                             src={embedUrl}
@@ -334,13 +334,26 @@ export default async function HomePage({
                           />
                         ) : null}
                       </div>
-                      <div className="p-3 sm:p-4">
-                        <h3
-                          lang="te"
-                          className="font-telugu font-telugu-heading line-clamp-2 pb-[0.12em] text-[17.5px] font-normal leading-[1.42] text-[#101010] md:text-[18.5px]"
-                        >
-                          {title}
-                        </h3>
+                      <div className="flex flex-1 flex-col justify-between p-3 sm:p-4">
+                        <div>
+                          <span className="inline-block rounded bg-[#D71920]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#D71920]">
+                            VIDEO BULLETIN
+                          </span>
+                          <h3
+                            lang="te"
+                            className="font-telugu font-telugu-heading mt-2 line-clamp-3 pb-[0.12em] text-[17.5px] font-normal leading-[1.42] text-[#101010] md:text-[18.5px]"
+                          >
+                            {title}
+                          </h3>
+                          {description && (
+                            <p
+                              lang="te"
+                              className="font-telugu mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-tc-ink-muted md:text-[15.5px]"
+                            >
+                              {description}
+                            </p>
+                          )}
+                        </div>
                         <time
                           dateTime={video.published_at}
                           className="mt-2 block text-[11px] text-zinc-500"
@@ -350,8 +363,49 @@ export default async function HomePage({
                       </div>
                     </article>
                   );
-                })}
-              </div>
+                })()
+              ) : (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {videos.map((video) => {
+                    const embedUrl = getYouTubeEmbedUrl(
+                      video.youtube_url || video.youtube_video_id
+                    );
+                    const title = video.title_te || video.title_en;
+                    return (
+                      <article
+                        key={video.id}
+                        className="overflow-hidden rounded border border-zinc-200 bg-white"
+                      >
+                        <div className="aspect-video w-full bg-[#101010]">
+                          {embedUrl ? (
+                            <iframe
+                              src={embedUrl}
+                              title={title}
+                              className="h-full w-full"
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                              allowFullScreen
+                            />
+                          ) : null}
+                        </div>
+                        <div className="p-3 sm:p-4">
+                          <h3
+                            lang="te"
+                            className="font-telugu font-telugu-heading line-clamp-2 pb-[0.12em] text-[17.5px] font-normal leading-[1.42] text-[#101010] md:text-[18.5px]"
+                          >
+                            {title}
+                          </h3>
+                          <time
+                            dateTime={video.published_at}
+                            className="mt-2 block text-[11px] text-zinc-500"
+                          >
+                            {formatIstDateTime(video.published_at, "en")}
+                          </time>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
             </section>
           )}
         </div>
@@ -422,53 +476,52 @@ export default async function HomePage({
           {/* 3. Visible Sidebar Ad Slot (300x250) */}
           <AdSlot placement="sidebar_top" locale={locale} />
 
-          {/* 4. TRENDING Widget */}
+          {/* 4. TRENDING Widget (5 items max) */}
           <TrendingWidget
             articles={trendingArticles}
             locale={locale}
             title="TRENDING"
-            maxItems={6}
+            maxItems={5}
             showRank
           />
 
-          {/* 5. LATEST UPDATES Sidebar List */}
+          {/* 5. LATEST UPDATES Sidebar List (3 items max) */}
           <TrendingWidget
             articles={sidebarLatestStories}
             locale={locale}
             title="LATEST UPDATES"
             viewAllHref={`/${locale}/news`}
-            maxItems={6}
+            maxItems={3}
             showRank={false}
           />
-
-          {/* 6. 33 Telangana Districts 2-Column Scrollable Directory Card */}
-          <section
-            aria-label="33 Districts News"
-            className="rounded border border-zinc-200 bg-white p-3.5"
-          >
-            <SectionHeader
-              title="33 DISTRICTS NEWS"
-              href={`/${locale}/districts`}
-              viewAllLabel="VIEW ALL"
-              className="mb-3"
-            />
-
-            <ul className="grid max-h-72 grid-cols-2 gap-1.5 overflow-y-auto pr-1 text-xs">
-              {districts.map((district) => (
-                <li key={district.slug}>
-                  <Link
-                    href={`/${locale}/districts/${district.slug}`}
-                    lang="te"
-                    className="block truncate rounded border border-zinc-200 bg-[#F4F4F5] px-3 py-1.5 text-[14.5px] font-medium text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920] sm:text-[15.5px]"
-                  >
-                    {district.name_te}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
         </aside>
       </div>
+
+      {/* Full-Width 33-Districts Compact Pill Band right above LOCAL NEWS */}
+      <section
+        aria-label="33 Districts News"
+        className="space-y-3.5 border-t border-zinc-200 pt-8"
+      >
+        <SectionHeader
+          title="33 DISTRICTS NEWS"
+          href={`/${locale}/districts`}
+          viewAllLabel="VIEW ALL"
+        />
+
+        <ul className="flex flex-wrap gap-2">
+          {districts.map((district) => (
+            <li key={district.slug}>
+              <Link
+                href={`/${locale}/districts/${district.slug}`}
+                lang="te"
+                className="inline-flex items-center rounded border border-zinc-200 bg-[#F4F4F5] px-3 py-1.5 text-[14.5px] font-medium text-[#101010] transition-colors hover:border-[#D71920] hover:bg-white hover:text-[#D71920] sm:text-[15.5px]"
+              >
+                {district.name_te}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* Full-Width LOCAL NEWS Grid below Hero+Sidebar */}
       {localNewsStories.length > 0 && (
