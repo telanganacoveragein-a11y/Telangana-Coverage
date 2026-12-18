@@ -214,8 +214,8 @@ function renderPaperClippingCanvas({
   const bodyFontFamily =
     typeof document !== "undefined"
       ? getComputedStyle(document.body).fontFamily ||
-        '"Noto Sans Telugu", "Nirmala UI", "Gautami", system-ui, sans-serif'
-      : '"Noto Sans Telugu", system-ui, sans-serif';
+        '"Ramabhadra", "Nirmala UI", "Gautami", system-ui, sans-serif'
+      : '"Ramabhadra", system-ui, sans-serif';
 
   const measureCanvas = document.createElement("canvas");
   measureCanvas.width = CANVAS_WIDTH;
