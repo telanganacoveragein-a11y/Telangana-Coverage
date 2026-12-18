@@ -190,7 +190,7 @@ export function MainNewsCarousel({
 
                 return (
                   <>
-                    <div className="absolute inset-x-0 top-0 bottom-28 flex items-center justify-center bg-white px-8 py-6 sm:bottom-32 sm:px-16 sm:py-8">
+                    <div className="absolute inset-x-0 top-0 bottom-32 flex items-center justify-center bg-white px-8 py-6 sm:bottom-40 sm:px-16 sm:py-8">
                       <div className="relative h-full w-full">
                         <Image
                           src={fallbackSrc}
@@ -205,7 +205,7 @@ export function MainNewsCarousel({
                     </div>
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-[#101010] sm:h-32"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-[#101010] sm:h-40"
                     />
                   </>
                 );
@@ -230,12 +230,12 @@ export function MainNewsCarousel({
                   </time>
                 </div>
 
-                <h1 lang="te" className="font-telugu font-telugu-heading mt-2 line-clamp-2 break-words text-lg font-normal leading-snug tracking-tight text-white sm:text-2xl lg:text-[26px]">
+                <h1 lang="te" className="font-telugu font-telugu-heading mt-2 line-clamp-2 break-words pb-[0.1em] text-[1.45rem] font-normal leading-[1.4] tracking-tight text-white sm:text-[1.75rem] md:text-[2rem]">
                   {activeSlide.title}
                 </h1>
 
                 {activeExcerpt && (
-                  <p lang="te" className="font-telugu mt-1.5 hidden line-clamp-2 text-xs text-zinc-200 sm:block sm:text-sm">
+                  <p lang="te" className="font-telugu mt-1.5 hidden line-clamp-2 text-[15px] leading-[1.55] text-zinc-200 sm:block md:text-[16px]">
                     {activeExcerpt}
                   </p>
                 )}

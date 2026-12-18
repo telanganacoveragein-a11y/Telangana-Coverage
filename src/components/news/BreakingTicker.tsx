@@ -59,7 +59,15 @@ function TickerItemNode({
           <Flame className="h-3.5 w-3.5" />
         </span>
       )}
-      <span lang="te" className="font-telugu-heading whitespace-nowrap text-sm font-normal text-[#101010] transition-colors group-hover/ticker:text-[#D71920]">
+      <span
+        lang="te"
+        style={{
+          fontFamily:
+            "var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif",
+          lineHeight: 1.35,
+        }}
+        className="font-telugu-heading whitespace-nowrap text-[14.5px] font-normal leading-[1.35] text-[#101010] transition-colors group-hover/ticker:text-[#D71920] md:text-[15.5px]"
+      >
         {item.text}
       </span>
     </>

@@ -372,14 +372,14 @@ export default async function HomePage({
                           </span>
                           <h3
                             lang="te"
-                            className="font-telugu font-telugu-heading mt-2 line-clamp-3 pb-[0.1em] text-base font-normal leading-[1.42] text-[#101010]"
+                            className="font-telugu font-telugu-heading mt-2 line-clamp-3 pb-[0.1em] text-[16px] font-normal leading-[1.42] text-[#101010] md:text-[17px]"
                           >
                             {title}
                           </h3>
                           {description && (
                             <p
                               lang="te"
-                              className="font-telugu mt-1.5 line-clamp-2 text-xs text-tc-ink-muted"
+                              className="font-telugu mt-1.5 line-clamp-2 text-[14px] leading-relaxed text-tc-ink-muted md:text-[14.5px]"
                             >
                               {description}
                             </p>
@@ -427,7 +427,7 @@ export default async function HomePage({
                         <div className="p-3 sm:p-4">
                           <h3
                             lang="te"
-                            className="font-telugu font-telugu-heading line-clamp-2 pb-[0.1em] text-sm font-normal leading-[1.42] text-[#101010]"
+                            className="font-telugu font-telugu-heading line-clamp-2 pb-[0.1em] text-[16px] font-normal leading-[1.42] text-[#101010] md:text-[17px]"
                           >
                             {title}
                           </h3>
@@ -541,7 +541,7 @@ export default async function HomePage({
               <Link
                 href={`/${locale}/districts/${district.slug}`}
                 lang="te"
-                className="inline-flex items-center rounded border border-zinc-200 bg-[#F4F4F5] px-3 py-1.5 text-xs font-medium text-[#101010] transition-colors hover:border-[#D71920] hover:bg-white hover:text-[#D71920]"
+                className="inline-flex items-center rounded border border-zinc-200 bg-[#F4F4F5] px-2.5 py-1.5 text-[13.5px] font-medium text-[#101010] transition-colors hover:border-[#D71920] hover:bg-white hover:text-[#D71920] sm:text-[14px]"
               >
                 {district.name_te}
               </Link>
