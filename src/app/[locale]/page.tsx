@@ -327,7 +327,7 @@ export default async function HomePage({
                       <div className="p-3 sm:p-4">
                         <h3
                           lang="te"
-                          className="font-telugu font-telugu-heading line-clamp-2 pb-[0.12em] text-[18px] font-normal leading-[1.42] text-[#101010] md:text-[19px]"
+                          className="font-telugu font-telugu-heading line-clamp-2 pb-[0.1em] text-[20px] font-normal leading-[1.4] text-[#101010] md:text-[22px]"
                         >
                           {title}
                         </h3>

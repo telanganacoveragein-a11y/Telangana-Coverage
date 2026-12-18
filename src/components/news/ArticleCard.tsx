@@ -124,7 +124,7 @@ export function ArticleCard({
             )}
           </div>
 
-          <h1 lang="te" className="font-telugu font-telugu-heading mt-2 break-words pb-[0.1em] text-xl font-normal leading-[1.42] tracking-tight text-tc-black sm:text-2xl lg:text-[28px]">
+          <h1 lang="te" className="font-telugu font-telugu-heading mt-2 break-words pb-[0.1em] text-[20px] font-normal leading-[1.4] tracking-tight text-tc-black md:text-[22px]">
             <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
               {article.title}
             </Link>
@@ -284,7 +284,7 @@ export function ArticleCard({
         </Link>
 
         <div className="flex flex-1 flex-col justify-between p-3 sm:p-4">
-          <h3 lang="te" className="font-telugu font-telugu-heading line-clamp-2 break-words pb-[0.12em] text-[18px] font-normal leading-[1.42] text-tc-black md:text-[19px]">
+          <h3 lang="te" className="font-telugu font-telugu-heading line-clamp-2 break-words pb-[0.1em] text-[20px] font-normal leading-[1.4] text-tc-black md:text-[22px]">
             <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
               {article.title}
             </Link>
@@ -406,7 +406,7 @@ export function ArticleCard({
             )}
           </div>
 
-          <h2 lang="te" className="font-telugu font-telugu-heading mt-1 line-clamp-2 break-words pb-[0.12em] text-[18px] font-normal leading-[1.42] text-tc-black md:text-[19px]">
+          <h2 lang="te" className="font-telugu font-telugu-heading mt-1 line-clamp-2 break-words pb-[0.1em] text-[20px] font-normal leading-[1.4] text-tc-black md:text-[22px]">
             <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
               {article.title}
             </Link>

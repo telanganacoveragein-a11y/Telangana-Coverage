@@ -100,7 +100,7 @@ export default async function VideosPage({
 
                   <div className="flex flex-1 flex-col justify-between p-4">
                     <div>
-                      <h2 lang="te" className="font-telugu font-telugu-heading line-clamp-2 text-base font-normal text-tc-black">
+                      <h2 lang="te" className="font-telugu font-telugu-heading line-clamp-2 pb-[0.1em] text-[20px] font-normal leading-[1.4] text-tc-black md:text-[22px]">
                         {title}
                       </h2>
                       {description && (

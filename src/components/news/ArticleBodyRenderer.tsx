@@ -635,7 +635,7 @@ export function ArticleBodyRenderer({
         } else if (block.type === "heading") {
           node =
             block.level === 2 ? (
-              <h2 className="font-telugu font-telugu-heading mt-[1.75rem] mb-[0.65rem] text-xl font-normal leading-[1.42] text-[#b45309] sm:text-2xl">
+              <h2 className="font-telugu font-telugu-heading mt-[1.75rem] mb-[0.65rem] pb-[0.1em] text-[20px] font-normal leading-[1.4] text-[#b45309] md:text-[22px]">
                 {renderInlineTokens(block.text, key)}
               </h2>
             ) : (

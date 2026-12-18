@@ -79,7 +79,7 @@ h4[lang="te"],
   font-weight: 400;
   -webkit-text-stroke: 0;
   letter-spacing: 0.005em;
-  line-height: 1.42;
+  line-height: 1.4;
   padding-bottom: 0.1em;
 }
 
@@ -92,7 +92,7 @@ h2.line-clamp-2,
 h3.line-clamp-2,
 h2.line-clamp-3,
 h3.line-clamp-3 {
-  line-height: 1.42;
+  line-height: 1.4;
   padding-bottom: 0.1em;
 }
 
@@ -163,39 +163,19 @@ h3.line-clamp-3 {
 .article-body,
 .tc-article-prose {
   font-family: var(--font-mandali), var(--font-mallanna), var(--font-source-sans-3), sans-serif;
-  font-size: 1.2rem;
-  line-height: 1.8;
+  font-size: 20px;
+  line-height: 1.75;
   color: #111827;
-}
-
-@media (min-width: 768px) {
-  #article-body,
-  .article-body,
-  .tc-article-prose {
-    font-size: 1.375rem;
-  }
 }
 
 .tc-article-prose[data-font-scale="sm"],
 #article-body[data-font-scale="sm"] {
-  font-size: 1.05rem;
+  font-size: 1.125rem;
 }
 
 .tc-article-prose[data-font-scale="md"],
 #article-body[data-font-scale="md"] {
-  font-size: 1.2rem;
-}
-
-@media (min-width: 768px) {
-  .tc-article-prose[data-font-scale="sm"],
-  #article-body[data-font-scale="sm"] {
-    font-size: 1.15rem;
-  }
-
-  .tc-article-prose[data-font-scale="md"],
-  #article-body[data-font-scale="md"] {
-    font-size: 1.375rem;
-  }
+  font-size: 20px;
 }
 
 .tc-article-prose[data-font-scale="lg"],
@@ -206,18 +186,6 @@ h3.line-clamp-3 {
 .tc-article-prose[data-font-scale="xl"],
 #article-body[data-font-scale="xl"] {
   font-size: 1.55rem;
-}
-
-@media (min-width: 768px) {
-  .tc-article-prose[data-font-scale="lg"],
-  #article-body[data-font-scale="lg"] {
-    font-size: 1.525rem;
-  }
-
-  .tc-article-prose[data-font-scale="xl"],
-  #article-body[data-font-scale="xl"] {
-    font-size: 1.7rem;
-  }
 }
 
 #article-body p,
