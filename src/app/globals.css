@@ -140,6 +140,7 @@ h3.line-clamp-3 {
 /* Article Body Typography Scaling (A- / A / A+) & Telugu Readability */
 .tc-article-prose {
   font-family: var(--font-telugu-body);
+  color: #1a1a1a;
   letter-spacing: 0.01em;
 }
 
@@ -167,13 +168,25 @@ h3.line-clamp-3 {
 
 .tc-article-prose p,
 article .tc-article-prose p {
-  line-height: 1.9;
+  color: #1a1a1a;
+  line-height: 1.95;
   letter-spacing: 0.01em;
+  margin-bottom: 1.15rem;
   padding-bottom: 0.12em;
 }
 
+.tc-article-prose p:last-child,
+article .tc-article-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.tc-article-prose strong,
+.tc-article-prose b {
+  font-weight: 700;
+}
+
 [lang="te"] .tc-article-prose {
-  line-height: 1.9;
+  line-height: 1.95;
 }
 
 /* Prevent browser synthetic-bold distortion on Telugu glyphs beyond loaded 700 weight */

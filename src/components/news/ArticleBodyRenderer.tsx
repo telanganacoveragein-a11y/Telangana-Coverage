@@ -561,7 +561,7 @@ export function ArticleBodyRenderer({
 }: ArticleBodyRendererProps) {
   const rawBlocks = parseRichArticleBlocks(content);
   const isTelugu = locale === "te";
-  const bodyLineHeight = isTelugu ? "leading-[1.85]" : "leading-[1.75]";
+  const bodyLineHeight = isTelugu ? "leading-[1.95]" : "leading-[1.75]";
 
   const embeddedUrls = extractEmbeddedMediaUrls(content);
   const seenAdditional = new Set<string>();
@@ -589,9 +589,10 @@ export function ArticleBodyRenderer({
   return (
     <div
       id={bodyId}
+      lang={locale}
       data-font-scale="md"
       className={cn(
-        "tc-article-prose mt-5 space-y-4 break-words text-tc-ink-muted",
+        "tc-article-prose mt-5 break-words text-[#1a1a1a]",
         bodyLineHeight,
         className
       )}
@@ -607,17 +608,17 @@ export function ArticleBodyRenderer({
         } else if (block.type === "heading") {
           node =
             block.level === 2 ? (
-              <h2 className="pt-2 text-xl font-extrabold leading-snug text-tc-black sm:text-2xl">
+              <h2 className="mb-3 pt-2 text-xl font-bold leading-snug text-tc-black sm:text-2xl">
                 {renderInlineTokens(block.text, key)}
               </h2>
             ) : (
-              <h3 className="pt-1 text-lg font-bold leading-snug text-tc-black sm:text-xl">
+              <h3 className="mb-3 pt-1 text-lg font-bold leading-snug text-tc-black sm:text-xl">
                 {renderInlineTokens(block.text, key)}
               </h3>
             );
         } else if (block.type === "blockquote") {
           node = (
-            <blockquote className="rounded-r-md border-l-4 border-tc-red bg-tc-surface px-4 py-3 text-tc-black italic">
+            <blockquote className="mb-4 rounded-r-md border-l-4 border-tc-red bg-tc-surface px-4 py-3 text-tc-black italic">
               {block.lines.map((line, lineIdx) => (
                 <p key={`${key}-q-${lineIdx}`}>
                   {renderInlineTokens(line, `${key}-q-${lineIdx}`)}
@@ -627,7 +628,7 @@ export function ArticleBodyRenderer({
           );
         } else if (block.type === "ul") {
           node = (
-            <ul className="list-disc space-y-1.5 pl-6 marker:text-tc-red">
+            <ul className="mb-4 list-disc space-y-1.5 pl-6 marker:text-tc-red">
               {block.items.map((item, itemIdx) => (
                 <li key={`${key}-ul-${itemIdx}`}>
                   {renderInlineTokens(item, `${key}-ul-${itemIdx}`)}
@@ -637,7 +638,7 @@ export function ArticleBodyRenderer({
           );
         } else if (block.type === "ol") {
           node = (
-            <ol className="list-decimal space-y-1.5 pl-6 marker:font-bold marker:text-tc-red">
+            <ol className="mb-4 list-decimal space-y-1.5 pl-6 marker:font-bold marker:text-tc-red">
               {block.items.map((item, itemIdx) => (
                 <li key={`${key}-ol-${itemIdx}`}>
                   {renderInlineTokens(item, `${key}-ol-${itemIdx}`)}
@@ -646,8 +647,19 @@ export function ArticleBodyRenderer({
             </ol>
           );
         } else {
-          node = (
-            <p className="whitespace-pre-line">
+          const datelineMatch =
+            idx === 0
+              ? /^(తెలంగాణ కవరేజ్[^:\n]{0,60}:)\s*([\s\S]*)$/.exec(block.text)
+              : null;
+          node = datelineMatch ? (
+            <p className="mb-[1.15rem] whitespace-pre-line last:mb-0">
+              <strong className="font-bold text-[#101010]">
+                {datelineMatch[1]}
+              </strong>{" "}
+              {renderInlineTokens(datelineMatch[2], key)}
+            </p>
+          ) : (
+            <p className="mb-[1.15rem] whitespace-pre-line last:mb-0">
               {renderInlineTokens(block.text, key)}
             </p>
           );

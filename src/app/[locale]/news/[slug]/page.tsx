@@ -512,6 +512,7 @@ export default async function ArticleDetailPage({
               content={article.content}
               locale={locale}
               bodyId="article-body-content"
+              className="leading-[1.95] text-[#1a1a1a]"
               inArticleAd={<AdSlot placement="in_article" locale={locale} />}
               autoEmbedMedia={autoEmbedMedia}
             />
