@@ -4,6 +4,7 @@ import { DistrictBar } from "@/components/layout/DistrictBar";
 import { HeaderCategoryNav } from "@/components/layout/HeaderCategoryNav";
 import { HeaderSearchBar } from "@/components/layout/HeaderSearchBar";
 import { MobileNavDrawer } from "@/components/layout/MobileNavDrawer";
+import { PublicIssuesBanner } from "@/components/layout/PublicIssuesBanner";
 import { WhatsAppLineIcon } from "@/components/shared/social-icons";
 import { SocialIconBar } from "@/components/shared/SocialIconBar";
 import { getPublicSiteSettings } from "@/data/site-settings";
@@ -87,6 +88,9 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
           </div>
         </div>
       </div>
+
+      {/* News Red Reader-Issues CTA Banner */}
+      <PublicIssuesBanner locale={locale} />
 
       {/* Left-Aligned Broadsheet Masthead Row (sticky mobile header bar; scrolls away on desktop) */}
       <header className="sticky top-0 z-40 w-full max-w-full border-b border-zinc-200 bg-white shadow-sm md:static md:shadow-none">
