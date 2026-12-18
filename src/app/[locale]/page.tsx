@@ -224,10 +224,12 @@ export default async function HomePage({
   const telanganaStories = categoryStories.telangana ?? [];
   const telanganaLead = telanganaStories[0] ?? null;
   const telanganaMore = telanganaStories.slice(1);
+  const localNewsStories = categoryStories["local-news"] ?? [];
 
   const otherCategorySlugs = HOMEPAGE_CATEGORY_SLUGS.filter(
     (slug) =>
       slug !== "telangana" &&
+      slug !== "local-news" &&
       (categoryStories[slug]?.length ?? 0) > 0
   );
 
@@ -276,14 +278,14 @@ export default async function HomePage({
           {/* 2. Visible Mid-Feed Ad Banner between LATEST and Telangana State News */}
           <AdSlot placement="homepage_in_feed" locale={locale} />
 
-          {/* Telangana State News (Horizontal Featured + List Layout) */}
-          <section className="space-y-3">
-            <SectionHeader
-              title="TELANGANA STATE NEWS"
-              href={`/${locale}/categories/telangana`}
-              viewAllLabel="VIEW ALL"
-            />
-            {telanganaLead ? (
+          {/* Telangana State News (Horizontal Featured + List Layout; hidden cleanly when empty) */}
+          {telanganaLead && (
+            <section className="space-y-3">
+              <SectionHeader
+                title="TELANGANA STATE NEWS"
+                href={`/${locale}/categories/telangana`}
+                viewAllLabel="VIEW ALL"
+              />
               <div className="space-y-3">
                 <ArticleCard article={telanganaLead} variant="horizontal" />
                 {telanganaMore.length > 0 && (
@@ -298,12 +300,8 @@ export default async function HomePage({
                   </div>
                 )}
               </div>
-            ) : (
-              <div className="rounded border border-dashed border-zinc-300 bg-[#F4F4F5] p-5 text-center text-sm text-zinc-600">
-                Statewide Telangana reports will appear here.
-              </div>
-            )}
-          </section>
+            </section>
+          )}
 
           {/* YouTube Video Bulletins inside Main Content Column */}
           <section className="space-y-3">
@@ -476,7 +474,27 @@ export default async function HomePage({
         </aside>
       </div>
 
-      {/* Category-Grouped Sections */}
+      {/* Full-Width 4-Column LOCAL NEWS Section */}
+      {localNewsStories.length > 0 && (
+        <section className="space-y-4 border-t border-zinc-200 pt-8">
+          <SectionHeader
+            title="LOCAL NEWS"
+            href={`/${locale}/categories/local-news`}
+            viewAllLabel="VIEW ALL"
+          />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {localNewsStories.map((story) => (
+              <ArticleCard
+                key={story.id}
+                article={story}
+                variant="grid"
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Remaining Category-Grouped Sections */}
       {otherCategorySlugs.length > 0 && (
         <section className="border-t border-zinc-200 pt-8">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
