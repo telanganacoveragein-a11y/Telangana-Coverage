@@ -40,10 +40,6 @@ export function MainNewsCarousel({
     ? stripDuplicateTitleFromExcerpt(activeSlide.summary, activeSlide.title)
     : null;
 
-  if (!activeSlide) {
-    return null;
-  }
-
   function goPrev() {
     if (slides.length <= 1) return;
     setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
@@ -109,7 +105,8 @@ export function MainNewsCarousel({
       </div>
 
       {/* Main Feature Frame */}
-      <article className="group relative overflow-hidden rounded border border-zinc-200 bg-[#101010]">
+      {activeSlide ? (
+        <article className="group relative overflow-hidden rounded border border-zinc-200 bg-[#101010]">
           <Link
             href={`/${activeSlide.locale}/news/${activeSlide.slug}`}
             prefetch={true}
@@ -243,6 +240,21 @@ export function MainNewsCarousel({
             </div>
           </Link>
         </article>
+      ) : (
+        <div className="relative flex aspect-video w-full items-end overflow-hidden rounded border border-zinc-200 bg-gradient-to-br from-zinc-800 via-[#101010] to-black p-5 text-white">
+          <div>
+            <span className="inline-block rounded bg-[#D71920] px-2.5 py-0.5 text-xs font-bold uppercase">
+              MAIN NEWS
+            </span>
+            <h1 className="mt-2 text-xl font-extrabold leading-snug sm:text-2xl">
+              Comprehensive District-Level Journalism Across Telangana
+            </h1>
+            <p className="mt-1 text-xs text-zinc-200 sm:text-sm">
+              Lead stories and breaking dispatches will appear here once published.
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Slide Indicator Dots */}
       {slides.length > 1 && (

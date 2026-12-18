@@ -284,8 +284,14 @@ export function ArticleCard({
         </Link>
 
         <div className="flex flex-1 flex-col justify-between p-3 sm:p-4">
-          <div>
-            <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-[11px] font-bold">
+          <h3 lang="te" className="font-telugu font-telugu-heading line-clamp-2 break-words pb-[0.12em] text-[17.5px] font-normal leading-[1.42] text-tc-black md:text-[18.5px]">
+            <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
+              {article.title}
+            </Link>
+          </h3>
+
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1.5 border-t border-tc-border/60 pt-2 text-[11px]">
+            <div className="flex min-w-0 flex-wrap items-center gap-1.5 font-bold">
               <Link
                 href={`/${article.locale}/categories/${categorySlug}`}
                 lang="te"
@@ -303,15 +309,15 @@ export function ArticleCard({
                 </Link>
               )}
             </div>
-
-            <h3 lang="te" className="font-telugu font-telugu-heading mt-1.5 line-clamp-2 break-words pb-[0.12em] text-[17.5px] font-normal leading-[1.42] text-tc-black md:text-[18.5px]">
-              <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
-                {article.title}
-              </Link>
-            </h3>
+            <time
+              dateTime={article.publishedAt}
+              className="shrink-0 text-zinc-500"
+            >
+              {timestamp}
+            </time>
           </div>
 
-          <div className="mt-2 flex items-center justify-between gap-2 border-t border-tc-border/60 pt-2 text-[11px] text-zinc-500">
+          <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-zinc-500">
             <div className="flex min-w-0 items-center gap-1.5">
               <AuthorAvatar
                 name={reporterName}
@@ -324,18 +330,13 @@ export function ArticleCard({
                 {reporterName}
               </span>
             </div>
-            <div className="flex shrink-0 items-center gap-2">
-              <time dateTime={article.publishedAt} className="shrink-0">
-                {timestamp}
-              </time>
-              <span
-                className="inline-flex shrink-0 items-center gap-1 tabular-nums"
-                title={formatViewsLabel(article.viewCount)}
-              >
-                <Eye className="h-3 w-3" aria-hidden="true" />
-                <span>{formatViewCount(article.viewCount)}</span>
-              </span>
-            </div>
+            <span
+              className="inline-flex shrink-0 items-center gap-1 tabular-nums text-zinc-500"
+              title={formatViewsLabel(article.viewCount)}
+            >
+              <Eye className="h-3 w-3" aria-hidden="true" />
+              <span>{formatViewCount(article.viewCount)}</span>
+            </span>
           </div>
         </div>
       </article>
