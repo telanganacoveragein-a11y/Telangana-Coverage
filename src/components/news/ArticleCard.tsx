@@ -131,7 +131,7 @@ export function ArticleCard({
           </h1>
 
           {cleanExcerpt && (
-            <p lang="te" className="font-telugu mt-1.5 line-clamp-2 text-[14px] leading-relaxed text-tc-ink-muted md:text-[14.5px]">
+            <p lang="te" className="font-telugu mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-tc-ink-muted md:text-[15.5px]">
               {cleanExcerpt}
             </p>
           )}
@@ -220,7 +220,7 @@ export function ArticleCard({
               </>
             )}
           </div>
-          <h3 lang="te" className="font-telugu font-telugu-heading mt-0.5 line-clamp-2 break-words pb-[0.1em] text-[14.5px] font-normal leading-[1.4] text-tc-black md:text-[15px]">
+          <h3 lang="te" className="font-telugu font-telugu-heading mt-0.5 line-clamp-2 break-words pb-[0.12em] text-[15.5px] font-normal leading-[1.4] text-tc-black md:text-[16.5px]">
             <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
               {article.title}
             </Link>
@@ -304,7 +304,7 @@ export function ArticleCard({
               )}
             </div>
 
-            <h3 lang="te" className="font-telugu font-telugu-heading mt-1.5 line-clamp-2 break-words pb-[0.1em] text-[16px] font-normal leading-[1.42] text-tc-black md:text-[17px]">
+            <h3 lang="te" className="font-telugu font-telugu-heading mt-1.5 line-clamp-2 break-words pb-[0.12em] text-[17.5px] font-normal leading-[1.42] text-tc-black md:text-[18.5px]">
               <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
                 {article.title}
               </Link>
@@ -405,14 +405,14 @@ export function ArticleCard({
             )}
           </div>
 
-          <h2 lang="te" className="font-telugu font-telugu-heading mt-1 line-clamp-2 break-words pb-[0.1em] text-[16px] font-normal leading-[1.42] text-tc-black md:text-[17px]">
+          <h2 lang="te" className="font-telugu font-telugu-heading mt-1 line-clamp-2 break-words pb-[0.12em] text-[17.5px] font-normal leading-[1.42] text-tc-black md:text-[18.5px]">
             <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
               {article.title}
             </Link>
           </h2>
 
           {cleanExcerpt && (
-            <p lang="te" className="font-telugu mt-1.5 hidden line-clamp-2 text-[14px] leading-relaxed text-tc-ink-muted sm:block md:text-[14.5px]">
+            <p lang="te" className="font-telugu mt-1.5 hidden line-clamp-2 text-[15px] leading-relaxed text-tc-ink-muted sm:block md:text-[15.5px]">
               {cleanExcerpt}
             </p>
           )}

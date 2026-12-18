@@ -86,7 +86,7 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
               <div className="animate-tc-marquee items-center">
                 <span
                   lang="te"
-                  className="whitespace-nowrap px-4 text-[13px] font-medium leading-none text-white"
+                  className="whitespace-nowrap px-4 text-[14px] font-medium leading-none text-white"
                 >
                   📢 మీ ప్రాంతంలో సమస్యలు ఉన్నాయా? తెలంగాణ కవరేజ్ దృష్టికి
                   తీసుకురండి! •
@@ -94,7 +94,7 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
                 <span
                   lang="te"
                   aria-hidden="true"
-                  className="whitespace-nowrap px-4 text-[13px] font-medium leading-none text-white"
+                  className="whitespace-nowrap px-4 text-[14px] font-medium leading-none text-white"
                 >
                   📢 మీ ప్రాంతంలో సమస్యలు ఉన్నాయా? తెలంగాణ కవరేజ్ దృష్టికి
                   తీసుకురండి! •
@@ -102,7 +102,7 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
                 <span
                   lang="te"
                   aria-hidden="true"
-                  className="whitespace-nowrap px-4 text-[13px] font-medium leading-none text-white"
+                  className="whitespace-nowrap px-4 text-[14px] font-medium leading-none text-white"
                 >
                   📢 మీ ప్రాంతంలో సమస్యలు ఉన్నాయా? తెలంగాణ కవరేజ్ దృష్టికి
                   తీసుకురండి! •
@@ -110,7 +110,7 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
                 <span
                   lang="te"
                   aria-hidden="true"
-                  className="whitespace-nowrap px-4 text-[13px] font-medium leading-none text-white"
+                  className="whitespace-nowrap px-4 text-[14px] font-medium leading-none text-white"
                 >
                   📢 మీ ప్రాంతంలో సమస్యలు ఉన్నాయా? తెలంగాణ కవరేజ్ దృష్టికి
                   తీసుకురండి! •
@@ -121,7 +121,7 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
             <Link
               href={`/${locale}/issues`}
               lang="te"
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded bg-[#D71920] px-2.5 py-1.5 text-[12px] font-semibold leading-none text-white transition-colors hover:bg-[#b8141a]"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded bg-[#D71920] px-2.5 py-1.5 text-[13.5px] font-bold leading-none text-white transition-colors hover:bg-[#b8141a]"
             >
               <SquarePen className="h-[13px] w-[13px] shrink-0" aria-hidden="true" />
               <span>సమస్య నమోదు</span>

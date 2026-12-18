@@ -588,7 +588,7 @@ export function ArticleBodyRenderer({
 
   const dedupedBlocks = startIdx > 0 ? rawBlocks.slice(startIdx) : rawBlocks;
   const isTelugu = locale === "te";
-  const bodyLineHeight = isTelugu ? "leading-[1.95]" : "leading-[1.75]";
+  const bodyLineHeight = isTelugu ? "leading-[1.8]" : "leading-[1.75]";
 
   const embeddedUrls = extractEmbeddedMediaUrls(content);
   const seenAdditional = new Set<string>();
