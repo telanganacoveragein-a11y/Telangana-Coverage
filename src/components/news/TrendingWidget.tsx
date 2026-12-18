@@ -122,13 +122,13 @@ export function TrendingWidget({
               </Link>
 
               <div className="min-w-0 flex-1">
-                <h3 lang="te" className="font-telugu font-telugu-heading line-clamp-2 pb-[0.12em] text-xs font-normal leading-[1.45] text-tc-black sm:text-sm">
+                <h3 lang="te" className="font-telugu font-telugu-heading line-clamp-2 pb-[0.1em] text-xs font-normal leading-[1.42] text-tc-black sm:text-sm">
                   <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
                     {article.title}
                   </Link>
                 </h3>
 
-                <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
+                <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
                   <span lang="te" className="font-bold text-tc-red">{categoryName}</span>
                   <span className="text-zinc-400">•</span>
                   <time dateTime={article.publishedAt} className="text-zinc-500">

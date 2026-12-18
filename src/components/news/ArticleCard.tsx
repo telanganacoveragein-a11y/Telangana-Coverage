@@ -100,7 +100,7 @@ export function ArticleCard({
           </div>
         </Link>
 
-        <div className="p-3.5 sm:p-4">
+        <div className="p-3 sm:p-4">
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
             <Link
               href={`/${article.locale}/categories/${article.category.slug}`}
@@ -120,19 +120,19 @@ export function ArticleCard({
             )}
           </div>
 
-          <h1 lang="te" className="font-telugu font-telugu-heading mt-2 break-words pb-[0.12em] text-xl font-normal leading-[1.38] tracking-tight text-tc-black sm:text-2xl lg:text-[28px]">
+          <h1 lang="te" className="font-telugu font-telugu-heading mt-2 break-words pb-[0.1em] text-xl font-normal leading-[1.42] tracking-tight text-tc-black sm:text-2xl lg:text-[28px]">
             <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
               {article.title}
             </Link>
           </h1>
 
           {cleanExcerpt && (
-            <p lang="te" className="font-telugu mt-2 line-clamp-2 text-sm text-tc-ink-muted">
+            <p lang="te" className="font-telugu mt-1.5 line-clamp-2 text-sm text-tc-ink-muted">
               {cleanExcerpt}
             </p>
           )}
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-tc-border/70 pt-2.5 text-xs text-zinc-600">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-tc-border/70 pt-2 text-xs text-zinc-600">
             <div className="flex min-w-0 flex-wrap items-center gap-2">
               <span className="inline-flex min-w-0 items-center gap-1.5 font-semibold text-tc-ink-muted">
                 <AuthorAvatar
@@ -216,12 +216,12 @@ export function ArticleCard({
               </>
             )}
           </div>
-          <h3 lang="te" className="font-telugu font-telugu-heading mt-0.5 line-clamp-2 break-words pb-[0.12em] text-sm font-normal leading-[1.45] text-tc-black">
+          <h3 lang="te" className="font-telugu font-telugu-heading mt-0.5 line-clamp-2 break-words pb-[0.1em] text-sm font-normal leading-[1.42] text-tc-black">
             <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
               {article.title}
             </Link>
           </h3>
-          <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-500">
+          <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-500">
             <time dateTime={article.publishedAt} className="shrink-0">
               {timestamp}
             </time>
@@ -279,7 +279,7 @@ export function ArticleCard({
           )}
         </Link>
 
-        <div className="flex flex-1 flex-col justify-between p-3.5">
+        <div className="flex flex-1 flex-col justify-between p-3 sm:p-4">
           <div>
             <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-[11px] font-bold">
               <Link
@@ -300,14 +300,14 @@ export function ArticleCard({
               )}
             </div>
 
-            <h3 lang="te" className="font-telugu font-telugu-heading mt-1.5 line-clamp-2 break-words pb-[0.12em] text-sm font-normal leading-[1.45] text-tc-black">
+            <h3 lang="te" className="font-telugu font-telugu-heading mt-1.5 line-clamp-2 break-words pb-[0.1em] text-sm font-normal leading-[1.42] text-tc-black">
               <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
                 {article.title}
               </Link>
             </h3>
           </div>
 
-          <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-tc-border/60 pt-2 text-[11px] text-zinc-500">
+          <div className="mt-2 flex items-center justify-between gap-2 border-t border-tc-border/60 pt-2 text-[11px] text-zinc-500">
             <div className="flex min-w-0 items-center gap-1.5">
               <AuthorAvatar
                 name={reporterName}
@@ -377,7 +377,7 @@ export function ArticleCard({
         )}
       </Link>
 
-      <div className="flex min-w-0 flex-1 flex-col justify-between py-2 pr-2.5 sm:p-3">
+      <div className="flex min-w-0 flex-1 flex-col justify-between p-3 sm:p-4">
         <div>
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
             <Link
@@ -401,20 +401,20 @@ export function ArticleCard({
             )}
           </div>
 
-          <h2 lang="te" className="font-telugu font-telugu-heading mt-1 line-clamp-2 break-words pb-[0.12em] text-sm font-normal leading-[1.45] text-tc-black sm:text-base">
+          <h2 lang="te" className="font-telugu font-telugu-heading mt-1 line-clamp-2 break-words pb-[0.1em] text-sm font-normal leading-[1.42] text-tc-black sm:text-base">
             <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
               {article.title}
             </Link>
           </h2>
 
           {cleanExcerpt && (
-            <p lang="te" className="font-telugu mt-1 hidden line-clamp-2 text-xs text-tc-ink-muted sm:block">
+            <p lang="te" className="font-telugu mt-1.5 hidden line-clamp-2 text-xs text-tc-ink-muted sm:block">
               {cleanExcerpt}
             </p>
           )}
         </div>
 
-        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-500">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-500">
           <div className="flex min-w-0 flex-wrap items-center gap-1.5">
             <span className="inline-flex min-w-0 items-center gap-1.5 font-medium text-tc-ink-muted">
               <AuthorAvatar

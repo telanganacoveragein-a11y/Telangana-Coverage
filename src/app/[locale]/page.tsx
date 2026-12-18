@@ -199,7 +199,7 @@ export default async function HomePage({
   );
 
   return (
-    <div className="mx-auto w-full max-w-[72rem] space-y-6 px-3 py-5 sm:space-y-8 sm:px-4 sm:py-7">
+    <div className="mx-auto w-full max-w-[72rem] space-y-8 px-3 py-5 sm:px-4 sm:py-7 md:space-y-10">
       <h1 className="sr-only">
         Telangana Coverage — Latest Telangana Telugu News Across 33 Districts
       </h1>
@@ -209,7 +209,7 @@ export default async function HomePage({
       {/* Band 1: Split-Hero & Editorial 2-Column Grid (lg:col-span-8 + sticky lg:col-span-4) */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
         {/* Left Main Editorial Column (lg:col-span-8) */}
-        <div className="min-w-0 space-y-6 sm:space-y-8 lg:col-span-8">
+        <div className="min-w-0 space-y-8 md:space-y-10 lg:col-span-8">
           {/* MAIN NEWS Interactive Hero Carousel */}
           <MainNewsCarousel
             articles={homepageData.heroSlides}
@@ -295,13 +295,13 @@ export default async function HomePage({
                           />
                         ) : null}
                       </div>
-                      <div className="p-3">
-                        <h3 lang="te" className="font-telugu font-telugu-heading line-clamp-2 pb-[0.12em] text-sm font-normal leading-[1.45] text-[#101010]">
+                      <div className="p-3 sm:p-4">
+                        <h3 lang="te" className="font-telugu font-telugu-heading line-clamp-2 pb-[0.1em] text-sm font-normal leading-[1.42] text-[#101010]">
                           {title}
                         </h3>
                         <time
                           dateTime={video.published_at}
-                          className="mt-1 block text-[11px] text-zinc-500"
+                          className="mt-2 block text-[11px] text-zinc-500"
                         >
                           {formatIstDateTime(video.published_at, "en")}
                         </time>
@@ -430,7 +430,7 @@ export default async function HomePage({
 
       {/* Band 2: Full-Width 4-Column LOCAL NEWS / District News Grid */}
       {localNewsStories.length > 0 && (
-        <section className="space-y-3.5 border-t border-zinc-200 pt-6 sm:pt-8">
+        <section className="space-y-3.5 border-t border-zinc-200 pt-8">
           <SectionHeader
             title="LOCAL NEWS"
             href={`/${locale}/categories/local-news`}
@@ -450,7 +450,7 @@ export default async function HomePage({
 
       {/* Band 3: Full-Width 2-Column Compact MORE NEWS List */}
       {moreNewsStories.length > 0 && (
-        <section className="space-y-3.5 border-t border-zinc-200 pt-6 sm:pt-8">
+        <section className="space-y-3.5 border-t border-zinc-200 pt-8">
           <SectionHeader
             title="MORE NEWS"
             href={`/${locale}/news`}
@@ -470,7 +470,7 @@ export default async function HomePage({
 
       {/* Category-Grouped Sections */}
       {otherCategorySlugs.length > 0 && (
-        <section className="border-t border-zinc-200 pt-6 sm:pt-8">
+        <section className="border-t border-zinc-200 pt-8">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {otherCategorySlugs.map((catSlug) => {
               const items = homepageData.categoryStories[catSlug];

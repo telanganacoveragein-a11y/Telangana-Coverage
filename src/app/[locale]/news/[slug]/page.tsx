@@ -391,7 +391,7 @@ export default async function ArticleDetailPage({
           <ArticleCopyProtection>
             <h1
               lang="te"
-              className="font-telugu font-telugu-heading mt-3 break-words pb-[0.12em] text-2xl font-normal leading-[1.38] tracking-tight text-tc-black sm:text-3xl lg:text-4xl"
+              className="font-telugu font-telugu-heading mt-3 break-words pb-[0.1em] text-2xl font-normal leading-[1.42] tracking-tight text-tc-black sm:text-3xl lg:text-4xl"
             >
               {article.title}
             </h1>
@@ -567,7 +567,7 @@ export default async function ArticleDetailPage({
 
           {/* Continuous Reading Feed directly below the article */}
           {(districtArticles.length > 0 || moreLatestNews.length > 0) && (
-            <section className="mt-8 space-y-6 border-t border-tc-border pt-6">
+            <section className="mt-8 space-y-8 border-t border-tc-border pt-8 md:space-y-10">
               {districtArticles.length > 0 && districtName && article.district && (
                 <div className="space-y-3">
                   <SectionHeader

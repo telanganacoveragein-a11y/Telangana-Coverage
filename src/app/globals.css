@@ -296,6 +296,18 @@ h3.line-clamp-3 {
   min-height: 18rem;
 }
 
+.quill-editor .ql-editor {
+  padding: 12px 15px;
+}
+
+@media (max-width: 767px) {
+  .quill-editor .ql-editor {
+    padding: 12px 10px 72px;
+    min-height: 42vh;
+    line-height: 1.65;
+  }
+}
+
 .tc-wysiwyg-editor > * + * {
   margin-top: 0.75rem;
 }
