@@ -86,7 +86,7 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
               <div className="animate-tc-marquee items-center">
                 <span
                   lang="te"
-                  className="whitespace-nowrap px-4 text-[14px] font-medium leading-none text-white"
+                  className="whitespace-nowrap px-4 text-[15px] font-medium leading-none text-white"
                 >
                   📢 మీ ప్రాంతంలో సమస్యలు ఉన్నాయా? తెలంగాణ కవరేజ్ దృష్టికి
                   తీసుకురండి! •
@@ -94,7 +94,7 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
                 <span
                   lang="te"
                   aria-hidden="true"
-                  className="whitespace-nowrap px-4 text-[14px] font-medium leading-none text-white"
+                  className="whitespace-nowrap px-4 text-[15px] font-medium leading-none text-white"
                 >
                   📢 మీ ప్రాంతంలో సమస్యలు ఉన్నాయా? తెలంగాణ కవరేజ్ దృష్టికి
                   తీసుకురండి! •
@@ -102,7 +102,7 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
                 <span
                   lang="te"
                   aria-hidden="true"
-                  className="whitespace-nowrap px-4 text-[14px] font-medium leading-none text-white"
+                  className="whitespace-nowrap px-4 text-[15px] font-medium leading-none text-white"
                 >
                   📢 మీ ప్రాంతంలో సమస్యలు ఉన్నాయా? తెలంగాణ కవరేజ్ దృష్టికి
                   తీసుకురండి! •
@@ -110,7 +110,7 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
                 <span
                   lang="te"
                   aria-hidden="true"
-                  className="whitespace-nowrap px-4 text-[14px] font-medium leading-none text-white"
+                  className="whitespace-nowrap px-4 text-[15px] font-medium leading-none text-white"
                 >
                   📢 మీ ప్రాంతంలో సమస్యలు ఉన్నాయా? తెలంగాణ కవరేజ్ దృష్టికి
                   తీసుకురండి! •
@@ -150,8 +150,10 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
         </div>
       </div>
 
-      {/* Left-Aligned Broadsheet Masthead Row (sticky mobile header bar; scrolls away on desktop) */}
-      <header className="sticky top-0 z-40 w-full max-w-full border-b border-zinc-200 bg-white shadow-sm md:static md:shadow-none">
+      {/* Sticky Main Masthead & Category Navigation Wrapper */}
+      <div className="sticky top-0 z-50 w-full max-w-full bg-white shadow-sm">
+        {/* Left-Aligned Broadsheet Masthead Row */}
+        <header className="w-full max-w-full border-b border-zinc-200 bg-white">
         <div className="mx-auto flex w-full max-w-[72rem] flex-wrap items-center justify-between gap-3 px-3 py-3 sm:px-4 md:grid md:grid-cols-[auto_1fr_auto] md:gap-6">
           {/* Left: Brand Logo */}
           <Link
@@ -218,8 +220,9 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
         </div>
       </header>
 
-      {/* Crisp White Sticky Category Bar with Crimson Underline Active Tab */}
-      <HeaderCategoryNav locale={locale} categories={drawerCategories} />
+        {/* Crisp White Category Bar with Crimson Underline Active Tab */}
+        <HeaderCategoryNav locale={locale} categories={drawerCategories} />
+      </div>
 
       {/* Compact 33-District Selector Strip */}
       <DistrictBar locale={locale} districts={resolvedDistricts} />

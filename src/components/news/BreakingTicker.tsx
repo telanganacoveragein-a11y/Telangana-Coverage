@@ -66,7 +66,7 @@ function TickerItemNode({
             "var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif",
           lineHeight: 1.35,
         }}
-        className="font-telugu-heading whitespace-nowrap pb-[0.05em] text-[18px] font-normal leading-[1.35] text-[#101010] transition-colors group-hover/ticker:text-[#D71920]"
+        className="font-telugu-heading whitespace-nowrap pb-[0.05em] text-[19px] font-normal leading-[1.35] text-[#101010] transition-colors group-hover/ticker:text-[#D71920]"
       >
         {item.text}
       </span>

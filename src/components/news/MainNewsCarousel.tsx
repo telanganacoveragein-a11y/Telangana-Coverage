@@ -227,7 +227,7 @@ export function MainNewsCarousel({
                   </time>
                 </div>
 
-                <h1 lang="te" className="font-telugu font-telugu-heading mt-2 line-clamp-2 break-words pb-[0.12em] text-[1.6rem] font-normal leading-[1.38] tracking-tight text-white sm:text-[1.95rem] md:text-[2.25rem]">
+                <h1 lang="te" className="font-telugu font-telugu-heading mt-2 line-clamp-2 break-words pb-[0.12em] text-[1.75rem] font-normal leading-[1.38] tracking-tight text-white sm:text-[2.1rem] md:text-[2.4rem]">
                   {activeSlide.title}
                 </h1>
 

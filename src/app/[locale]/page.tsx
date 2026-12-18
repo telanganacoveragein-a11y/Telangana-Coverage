@@ -24,9 +24,7 @@ import {
   getPublicSiteSettings,
   type PublicSiteSettings,
 } from "@/data/site-settings";
-import { getActiveDistricts } from "@/data/taxonomy";
 import { isValidLocale } from "@/i18n/config";
-import { TELANGANA_DISTRICTS } from "@/lib/constants/telangana";
 import { formatIstDateTime } from "@/lib/utils/date";
 import { PUBLIC_INDEX_ROBOTS } from "@/lib/seo/metadata";
 import {
@@ -34,7 +32,7 @@ import {
   resolvePublicSiteUrl,
 } from "@/lib/utils/og-image";
 import { getYouTubeEmbedUrl } from "@/lib/utils/youtube";
-import type { District, LiveStream, Video } from "@/types/database";
+import type { LiveStream, Video } from "@/types/database";
 
 export const dynamic = "force-dynamic";
 
@@ -167,7 +165,6 @@ export default async function HomePage({
   let trendingArticles: PublishedArticle[] = [];
   let liveStream: LiveStream | null = null;
   let videos: Video[] = [];
-  let dbDistricts: District[] = [];
   let siteSettings: PublicSiteSettings = DEFAULT_PUBLIC_SETTINGS;
 
   try {
@@ -176,7 +173,6 @@ export default async function HomePage({
       trendingArticles,
       liveStream,
       videos,
-      dbDistricts,
       siteSettings,
     ] = await Promise.all([
       getHomepageData(locale).catch((err) => {
@@ -195,10 +191,6 @@ export default async function HomePage({
         console.error("[HomePage] getPublishedVideos failed:", err);
         return [];
       }),
-      getActiveDistricts().catch((err) => {
-        console.error("[HomePage] getActiveDistricts failed:", err);
-        return [];
-      }),
       getPublicSiteSettings().catch((err) => {
         console.error("[HomePage] getPublicSiteSettings failed:", err);
         return DEFAULT_PUBLIC_SETTINGS;
@@ -208,8 +200,6 @@ export default async function HomePage({
     console.error("[HomePage] Unexpected fetch failure:", error);
   }
 
-  const districts =
-    dbDistricts.length > 0 ? dbDistricts : TELANGANA_DISTRICTS;
   const liveEmbedUrl = liveStream
     ? getYouTubeEmbedUrl(liveStream.youtube_url || liveStream.youtube_video_id)
     : null;
@@ -219,7 +209,7 @@ export default async function HomePage({
   const categoryStories =
     homepageData?.categoryStories ?? EMPTY_HOMEPAGE_DATA.categoryStories;
 
-  const latestGridStories = latestStories.slice(0, 9);
+  const latestGridStories = latestStories.slice(0, 6);
   const sidebarLatestStories = latestStories.slice(0, 6);
   const telanganaStories = categoryStories.telangana ?? [];
   const telanganaLead = telanganaStories[0] ?? null;
@@ -337,7 +327,7 @@ export default async function HomePage({
                       <div className="p-3 sm:p-4">
                         <h3
                           lang="te"
-                          className="font-telugu font-telugu-heading line-clamp-2 pb-[0.12em] text-[17.5px] font-normal leading-[1.42] text-[#101010] md:text-[18.5px]"
+                          className="font-telugu font-telugu-heading line-clamp-2 pb-[0.12em] text-[18px] font-normal leading-[1.42] text-[#101010] md:text-[19px]"
                         >
                           {title}
                         </h3>
@@ -444,33 +434,6 @@ export default async function HomePage({
             maxItems={6}
             showRank={false}
           />
-
-          {/* 6. 33 Telangana Districts 2-Column Scrollable Grid */}
-          <section
-            aria-label="33 Districts News"
-            className="rounded border border-zinc-200 bg-white p-3.5"
-          >
-            <SectionHeader
-              title="33 DISTRICTS NEWS"
-              href={`/${locale}/districts`}
-              viewAllLabel="VIEW ALL"
-              className="mb-3"
-            />
-
-            <ul className="grid max-h-72 grid-cols-2 gap-1.5 overflow-y-auto pr-1 text-xs">
-              {districts.map((district) => (
-                <li key={district.slug}>
-                  <Link
-                    href={`/${locale}/districts/${district.slug}`}
-                    lang="te"
-                    className="block truncate rounded border border-zinc-200 bg-[#F4F4F5] px-2.5 py-1.5 text-[14.5px] font-medium text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920] sm:text-[15.5px]"
-                  >
-                    {district.name_te}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
         </aside>
       </div>
 
