@@ -27,7 +27,7 @@ export async function DistrictBar({ locale, districts: initialDistricts }: Distr
           33 Districts
         </Link>
 
-        <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto py-0.5 no-scrollbar">
+        <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto py-0.5 no-scrollbar scrollbar-hide">
           {districts.map((district) => (
             <Link
               key={district.slug}

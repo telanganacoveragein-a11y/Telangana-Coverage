@@ -42,12 +42,14 @@ body {
 }
 
 /* Hide scrollbars cleanly for horizontal category & district strips */
-.no-scrollbar {
+.no-scrollbar,
+.scrollbar-hide {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
-.no-scrollbar::-webkit-scrollbar {
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
 
@@ -151,7 +153,8 @@ h3.line-clamp-3 {
   will-change: transform;
 }
 
-.animate-tc-marquee:hover {
+.animate-tc-marquee:hover,
+.animate-tc-marquee:focus-within {
   animation-play-state: paused;
 }
 
@@ -283,9 +286,14 @@ h3.line-clamp-3 {
 /* Live WYSIWYG / Quill Editorial Surface Styles (mirrors ArticleBodyRenderer typography) */
 #quill-editor,
 .ql-container,
+.quill-editor .ql-container,
 .tc-wysiwyg-editor {
   font-family: var(--font-mandali), var(--font-mallanna), var(--font-source-sans-3), sans-serif;
   font-size: 1.125rem;
+}
+
+.quill-editor .ql-container {
+  min-height: 18rem;
 }
 
 .tc-wysiwyg-editor > * + * {
