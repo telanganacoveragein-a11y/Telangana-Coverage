@@ -32,21 +32,21 @@ function TickerItemNode({
   const inner = (
     <>
       {thumbSrc && !isFallbackThumb ? (
-        <span className="relative h-7 w-10 shrink-0 overflow-hidden rounded-sm border border-zinc-200 bg-white">
+        <span className="relative h-8 w-12 shrink-0 overflow-hidden rounded-sm border border-zinc-200 bg-white">
           <ResponsiveNewsImage
             src={thumbSrc}
             alt=""
-            sizes="40px"
+            sizes="48px"
             paddedClassName="bg-white p-0.5"
             imageClassName="object-cover object-top"
           />
         </span>
       ) : thumbSrc ? (
-        <span className="relative h-7 w-10 shrink-0 overflow-hidden rounded-sm border border-zinc-200 bg-white">
+        <span className="relative h-8 w-12 shrink-0 overflow-hidden rounded-sm border border-zinc-200 bg-white">
           <ResponsiveNewsImage
             src={thumbSrc}
             alt=""
-            sizes="40px"
+            sizes="48px"
             isFallback
             paddedClassName="bg-white p-0.5"
           />
@@ -54,9 +54,9 @@ function TickerItemNode({
       ) : (
         <span
           aria-hidden="true"
-          className="inline-flex h-7 w-10 shrink-0 items-center justify-center rounded-sm border border-red-200 bg-red-50 text-[#D71920]"
+          className="inline-flex h-8 w-12 shrink-0 items-center justify-center rounded-sm border border-red-200 bg-red-50 text-[#D71920]"
         >
-          <Flame className="h-3.5 w-3.5" />
+          <Flame className="h-4 w-4" />
         </span>
       )}
       <span
@@ -66,7 +66,7 @@ function TickerItemNode({
             "var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif",
           lineHeight: 1.35,
         }}
-        className="font-telugu-heading whitespace-nowrap text-[15.5px] font-normal leading-[1.35] text-[#101010] transition-colors group-hover/ticker:text-[#D71920]"
+        className="font-telugu-heading whitespace-nowrap text-[17px] font-normal leading-[1.35] text-[#101010] transition-colors group-hover/ticker:text-[#D71920]"
       >
         {item.text}
       </span>
@@ -74,7 +74,7 @@ function TickerItemNode({
   );
 
   const linkClass =
-    "group/ticker inline-flex shrink-0 items-center gap-2.5 rounded py-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]";
+    "group/ticker inline-flex shrink-0 items-center gap-3 rounded py-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]";
 
   if (!item.href) {
     return <span className={linkClass}>{inner}</span>;
@@ -134,13 +134,13 @@ export function BreakingTicker({
             setIsFocusPaused(false);
           }
         }}
-        className="mx-auto flex h-11 w-full max-w-[72rem] items-center overflow-hidden px-3 sm:px-4"
+        className="mx-auto flex h-12 w-full max-w-[72rem] items-center overflow-hidden px-3 sm:px-4"
       >
         {/* Broadcast News Red Flash News Badge */}
-        <div className="flex h-full shrink-0 items-center gap-1.5 whitespace-nowrap bg-[#D71920] px-4 text-[12px] font-bold uppercase tracking-wide text-white">
+        <div className="flex h-full shrink-0 items-center gap-1.5 whitespace-nowrap bg-[#D71920] px-5 text-[13px] font-bold uppercase tracking-wide text-white">
           <Flame
             aria-hidden="true"
-            className="h-3.5 w-3.5 shrink-0 text-white"
+            className="h-4 w-4 shrink-0 text-white"
           />
           <span>FLASH NEWS</span>
         </div>
@@ -153,7 +153,7 @@ export function BreakingTicker({
               data-paused={isPaused ? "true" : "false"}
               style={trackStyle}
             >
-              <div className="flex shrink-0 items-center gap-8 pr-8">
+              <div className="flex shrink-0 items-center gap-9 pr-9">
                 {items.map((item) => (
                   <div key={item.id} className="flex shrink-0 items-center">
                     <TickerItemNode item={item} />
@@ -163,7 +163,7 @@ export function BreakingTicker({
 
               <div
                 aria-hidden="true"
-                className="tc-ticker-duplicate flex shrink-0 items-center gap-8 pr-8"
+                className="tc-ticker-duplicate flex shrink-0 items-center gap-9 pr-9"
               >
                 {items.map((item) => (
                   <div key={`dup-${item.id}`} className="flex shrink-0 items-center">
