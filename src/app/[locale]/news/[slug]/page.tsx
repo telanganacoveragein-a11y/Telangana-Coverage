@@ -511,6 +511,8 @@ export default async function ArticleDetailPage({
             <ArticleBodyRenderer
               content={article.content}
               locale={locale}
+              title={article.title}
+              subtitle={article.subtitle}
               bodyId="article-body-content"
               className="leading-[1.95] text-[#1a1a1a]"
               inArticleAd={<AdSlot placement="in_article" locale={locale} />}

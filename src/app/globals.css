@@ -138,7 +138,8 @@ h3.line-clamp-3 {
 }
 
 /* Article Body Typography Scaling (A- / A / A+) & Telugu Readability */
-.tc-article-prose {
+.tc-article-prose,
+.article-body {
   font-family: var(--font-telugu-body);
   color: #1a1a1a;
   letter-spacing: 0.01em;
@@ -167,21 +168,45 @@ h3.line-clamp-3 {
 }
 
 .tc-article-prose p,
+.article-body p,
 article .tc-article-prose p {
   color: #1a1a1a;
   line-height: 1.95;
   letter-spacing: 0.01em;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.25rem;
   padding-bottom: 0.12em;
 }
 
 .tc-article-prose p:last-child,
+.article-body p:last-child,
 article .tc-article-prose p:last-child {
   margin-bottom: 0;
 }
 
+.tc-article-prose h2,
+.tc-article-prose h3,
+.article-body h2,
+.article-body h3,
+article .tc-article-prose h2,
+article .tc-article-prose h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.65rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #b45309;
+}
+
+.dark .tc-article-prose,
+.dark .article-body,
+.dark .tc-article-prose p,
+.dark .article-body p {
+  color: #e5e7eb;
+}
+
 .tc-article-prose strong,
-.tc-article-prose b {
+.tc-article-prose b,
+.article-body strong,
+.article-body b {
   font-weight: 700;
 }
 

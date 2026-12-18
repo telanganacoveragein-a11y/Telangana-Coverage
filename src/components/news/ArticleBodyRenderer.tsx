@@ -18,6 +18,7 @@ import {
   isVideoMediaUrl,
   optimizeCloudinaryImageUrl,
 } from "@/lib/utils/media";
+import { stripArticleFormatting } from "@/lib/utils/share";
 import { getYouTubeEmbedUrl } from "@/lib/utils/youtube";
 
 export interface InArticleMediaItem {
@@ -32,6 +33,8 @@ type RichBlock = RichArticleBlock;
 interface ArticleBodyRendererProps {
   content: string;
   locale: Locale;
+  title?: string;
+  subtitle?: string | null;
   bodyId?: string;
   inArticleAd?: ReactNode;
   autoEmbedMedia?: InArticleMediaItem[];
@@ -553,6 +556,8 @@ function distributeAdditionalMedia(
 export function ArticleBodyRenderer({
   content,
   locale,
+  title,
+  subtitle,
   bodyId = "article-body-content",
   inArticleAd,
   autoEmbedMedia = [],
@@ -560,6 +565,28 @@ export function ArticleBodyRenderer({
   className,
 }: ArticleBodyRendererProps) {
   const rawBlocks = parseRichArticleBlocks(content);
+  const normalizedTitle = stripArticleFormatting(title).toLowerCase();
+  const normalizedSubtitle = stripArticleFormatting(subtitle).toLowerCase();
+
+  let startIdx = 0;
+  for (let checkIdx = 0; checkIdx < 2 && checkIdx < rawBlocks.length; checkIdx++) {
+    const candidate = rawBlocks[checkIdx];
+    if (candidate.type !== "heading" && candidate.type !== "paragraph") {
+      break;
+    }
+    const candidateText = stripArticleFormatting(candidate.text).toLowerCase();
+    if (
+      candidateText &&
+      ((normalizedTitle && candidateText === normalizedTitle) ||
+        (normalizedSubtitle && candidateText === normalizedSubtitle))
+    ) {
+      startIdx = checkIdx + 1;
+    } else {
+      break;
+    }
+  }
+
+  const dedupedBlocks = startIdx > 0 ? rawBlocks.slice(startIdx) : rawBlocks;
   const isTelugu = locale === "te";
   const bodyLineHeight = isTelugu ? "leading-[1.95]" : "leading-[1.75]";
 
@@ -576,7 +603,7 @@ export function ArticleBodyRenderer({
   });
 
   const blocks = expandSingleLongParagraphForMedia(
-    rawBlocks,
+    dedupedBlocks,
     filteredAdditionalMedia.length
   );
   const adAfterIndex = blocks.length > 1 ? 1 : 0;
@@ -592,7 +619,7 @@ export function ArticleBodyRenderer({
       lang={locale}
       data-font-scale="md"
       className={cn(
-        "tc-article-prose mt-5 break-words text-[#1a1a1a]",
+        "tc-article-prose article-body mt-5 break-words text-[#1a1a1a]",
         bodyLineHeight,
         className
       )}
@@ -608,11 +635,11 @@ export function ArticleBodyRenderer({
         } else if (block.type === "heading") {
           node =
             block.level === 2 ? (
-              <h2 className="mb-3 pt-2 text-xl font-bold leading-snug text-tc-black sm:text-2xl">
+              <h2 className="mt-[1.75rem] mb-[0.65rem] text-xl font-bold leading-[1.45] text-[#b45309] sm:text-2xl">
                 {renderInlineTokens(block.text, key)}
               </h2>
             ) : (
-              <h3 className="mb-3 pt-1 text-lg font-bold leading-snug text-tc-black sm:text-xl">
+              <h3 className="mt-[1.75rem] mb-[0.65rem] text-lg font-bold leading-[1.45] text-[#b45309] sm:text-xl">
                 {renderInlineTokens(block.text, key)}
               </h3>
             );
@@ -649,17 +676,20 @@ export function ArticleBodyRenderer({
         } else {
           const datelineMatch =
             idx === 0
-              ? /^(తెలంగాణ కవరేజ్[^:\n]{0,60}:)\s*([\s\S]*)$/.exec(block.text)
+              ? /^(?:(తెలంగాణ కవరేజ్[^:\n]{0,60}:)|([\u0C00-\u0C7F\w\s,./-]{2,45}(?:ప్రతినిధి|బ్యూరో|డెస్క్|\d{1,2})\s*:))\s*([\s\S]*)$/.exec(
+                  block.text
+                )
               : null;
-          node = datelineMatch ? (
-            <p className="mb-[1.15rem] whitespace-pre-line last:mb-0">
+          const datelinePrefix = datelineMatch?.[1] || datelineMatch?.[2];
+          node = datelinePrefix ? (
+            <p className="mb-[1.25rem] whitespace-pre-line last:mb-0">
               <strong className="font-bold text-[#101010]">
-                {datelineMatch[1]}
+                {datelinePrefix}
               </strong>{" "}
-              {renderInlineTokens(datelineMatch[2], key)}
+              {renderInlineTokens(datelineMatch?.[3] ?? "", key)}
             </p>
           ) : (
-            <p className="mb-[1.15rem] whitespace-pre-line last:mb-0">
+            <p className="mb-[1.25rem] whitespace-pre-line last:mb-0">
               {renderInlineTokens(block.text, key)}
             </p>
           );
