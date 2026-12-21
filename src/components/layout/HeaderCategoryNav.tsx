@@ -28,10 +28,10 @@ export function HeaderCategoryNav({
   const isLiveActive = pathname.startsWith(`/${locale}/live`);
 
   const baseItemClass =
-    "inline-flex min-h-[42px] shrink-0 items-center px-3.5 py-2 text-xs whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FFD43B] sm:text-sm";
+    "inline-flex min-h-[42px] shrink-0 items-center px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#FFD43B] sm:text-sm";
   const activeItemClass = "bg-[#D71920] text-white font-bold";
   const inactiveItemClass =
-    "font-semibold text-white hover:bg-[#D71920] hover:text-white";
+    "font-bold text-white hover:bg-[#D71920] hover:text-white";
 
   return (
     <nav

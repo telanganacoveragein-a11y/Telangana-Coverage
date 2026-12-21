@@ -1,6 +1,6 @@
 "use client";
 
-import { Flame, Pause, Play } from "lucide-react";
+import { Flame } from "lucide-react";
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import type { BreakingTickerItem } from "@/data/breaking-news";
@@ -65,8 +65,9 @@ function TickerItemNode({
           fontFamily:
             "var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif",
           lineHeight: 1.35,
+          fontWeight: 700,
         }}
-        className="font-telugu-heading whitespace-nowrap pb-[0.05em] text-[19px] font-normal leading-[1.35] text-white transition-colors group-hover/ticker:underline"
+        className="font-telugu-heading whitespace-nowrap pb-[0.05em] text-[19px] font-bold leading-[1.35] text-white transition-colors group-hover/ticker:underline"
       >
         {item.text}
       </span>
@@ -74,7 +75,7 @@ function TickerItemNode({
   );
 
   const linkClass =
-    "group/ticker inline-flex shrink-0 items-center gap-3 rounded py-0.5 text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+    "group/ticker inline-flex shrink-0 items-center gap-3 rounded py-0.5 font-bold text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
   if (!item.href) {
     return <span className={linkClass}>{inner}</span>;
@@ -106,16 +107,13 @@ export function BreakingTicker({
   locale: _locale,
 }: BreakingTickerProps) {
   void _locale;
-  const [isUserPaused, setIsUserPaused] = useState(false);
   const [isHoverPaused, setIsHoverPaused] = useState(false);
-  const [isFocusPaused, setIsFocusPaused] = useState(false);
 
   if (!items || items.length === 0) {
     return null;
   }
 
   const hasMultiple = items.length > 1;
-  const isPaused = isUserPaused || isHoverPaused || isFocusPaused;
   const durationSeconds = Math.max(22, items.length * 7);
 
   const trackStyle = {
@@ -125,32 +123,26 @@ export function BreakingTicker({
   return (
     <div className="w-full max-w-full overflow-x-hidden border-y border-[#B01218] bg-[#D71920] text-white">
       <section
-        aria-label="Flash News"
+        aria-label="Breaking News"
         onMouseEnter={() => setIsHoverPaused(true)}
         onMouseLeave={() => setIsHoverPaused(false)}
-        onFocus={() => setIsFocusPaused(true)}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-            setIsFocusPaused(false);
-          }
-        }}
-        className="mx-auto flex h-[52px] w-full max-w-[72rem] items-center overflow-hidden px-3 sm:px-4"
+        className="tc-ticker-container mx-auto flex h-[52px] w-full max-w-[72rem] items-center overflow-hidden px-3 sm:px-4"
       >
-        {/* Dark Red Flash News Badge */}
+        {/* Dark Red Breaking News Badge */}
         <div className="flex h-full shrink-0 items-center gap-1.5 whitespace-nowrap bg-[#B01218] px-5 text-[13px] font-bold uppercase tracking-wide text-white">
           <Flame
             aria-hidden="true"
             className="h-4 w-4 shrink-0 text-white"
           />
-          <span>FLASH NEWS</span>
+          <span>BREAKING NEWS</span>
         </div>
 
         {/* High-Contrast Red Scrolling Marquee Track */}
         {hasMultiple ? (
-          <div className="tc-ticker-viewport relative flex h-full min-w-0 flex-1 items-center overflow-hidden bg-[#D71920] px-4 no-scrollbar">
+          <div className="tc-ticker-viewport relative flex h-full min-w-0 flex-1 items-center overflow-hidden bg-[#D71920] pl-4 no-scrollbar">
             <div
               className="tc-ticker-track animate-marquee flex w-max items-center hover:[animation-play-state:paused]"
-              data-paused={isPaused ? "true" : "false"}
+              data-paused={isHoverPaused ? "true" : "false"}
               style={trackStyle}
             >
               <div className="flex shrink-0 items-center gap-9 pr-9">
@@ -174,31 +166,9 @@ export function BreakingTicker({
             </div>
           </div>
         ) : (
-          <div className="flex h-full min-w-0 flex-1 items-center overflow-x-auto bg-[#D71920] px-4 no-scrollbar">
+          <div className="flex h-full min-w-0 flex-1 items-center overflow-x-auto bg-[#D71920] pl-4 no-scrollbar">
             <TickerItemNode item={items[0]} />
           </div>
-        )}
-
-        {/* Compact Accessible Pause / Play Toggle */}
-        {hasMultiple && (
-          <button
-            type="button"
-            onClick={() => setIsUserPaused((prev) => !prev)}
-            aria-pressed={isUserPaused}
-            aria-label={
-              isUserPaused
-                ? "Play flash news ticker"
-                : "Pause flash news ticker"
-            }
-            title={isUserPaused ? "Play" : "Pause"}
-            className="flex h-full min-w-[40px] shrink-0 items-center justify-center border border-white/30 bg-[#B01218] px-3 text-white transition-colors hover:bg-[#8F0E13] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
-          >
-            {isUserPaused ? (
-              <Play className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : (
-              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-            )}
-          </button>
         )}
       </section>
     </div>

@@ -34,7 +34,7 @@ export async function DistrictBar({ locale, districts: initialDistricts }: Distr
               href={`/${locale}/districts/${district.slug}`}
               prefetch={true}
               lang="te"
-              className="inline-flex min-h-[36px] shrink-0 items-center rounded border border-[#CBD5E1] bg-white px-3 py-1.5 text-[15px] font-medium text-[#0B2D64] whitespace-nowrap transition-colors hover:border-[#0B2D64] hover:bg-[#0B2D64] hover:text-white sm:min-h-0 sm:text-[16px]"
+              className="inline-flex min-h-[36px] shrink-0 items-center rounded border border-[#CBD5E1] bg-white px-3 py-1.5 text-[15px] font-bold text-[#0B2D64] whitespace-nowrap transition-colors hover:border-[#0B2D64] hover:bg-[#0B2D64] hover:text-white sm:min-h-0 sm:text-[16px]"
             >
               {district.name_te}
             </Link>

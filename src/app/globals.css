@@ -105,10 +105,19 @@ h2[lang="te"],
 h3[lang="te"],
 h4[lang="te"],
 :is(h1, h2, h3, h4) [lang="te"],
-.tc-card-headline,
-.tc-ticker-track {
+.tc-card-headline {
   font-family: var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif;
   font-weight: 400;
+  -webkit-text-stroke: 0;
+  letter-spacing: 0.005em;
+  line-height: 1.4;
+  padding-bottom: 0.1em;
+}
+
+.tc-ticker-track {
+  font-family: var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif;
+  font-weight: 700;
+  font-synthesis: weight style;
   -webkit-text-stroke: 0;
   letter-spacing: 0.005em;
   line-height: 1.4;
@@ -141,12 +150,13 @@ h3.line-clamp-3 {
 .tc-ticker-track,
 .animate-marquee {
   animation: tc-ticker-scroll var(--tc-ticker-duration, 28s) linear infinite;
+  animation-play-state: running;
   will-change: transform;
 }
 
-.tc-ticker-track[data-paused="true"],
+.tc-ticker-container:hover .tc-ticker-track,
 .tc-ticker-viewport:hover .tc-ticker-track,
-.tc-ticker-viewport:focus-within .tc-ticker-track {
+.tc-ticker-track[data-paused="true"] {
   animation-play-state: paused;
 }
 
