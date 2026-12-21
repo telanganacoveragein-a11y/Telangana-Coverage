@@ -259,7 +259,7 @@ export default async function HomePage({
                 ))}
               </div>
             ) : (
-              <div className="rounded border border-dashed border-zinc-300 bg-[#F4F4F5] p-5 text-center text-sm text-zinc-600">
+              <div className="rounded border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-5 text-center text-sm text-[#475569]">
                 Latest published news updates will appear here.
               </div>
             )}
@@ -279,7 +279,7 @@ export default async function HomePage({
               <div className="space-y-3">
                 <ArticleCard article={telanganaLead} variant="horizontal" />
                 {telanganaMore.length > 0 && (
-                  <div className="grid grid-cols-1 gap-x-5 rounded border border-zinc-200 bg-white px-3.5 py-1 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-x-5 rounded border border-[#E2E8F0] bg-white px-3.5 py-1 sm:grid-cols-2">
                     {telanganaMore.map((story) => (
                       <ArticleCard
                         key={story.id}
@@ -311,9 +311,9 @@ export default async function HomePage({
                   return (
                     <article
                       key={video.id}
-                      className="overflow-hidden rounded border border-zinc-200 bg-white"
+                      className="overflow-hidden rounded border border-[#E2E8F0] bg-white"
                     >
-                      <div className="aspect-video w-full bg-[#101010]">
+                      <div className="aspect-video w-full bg-[#07214A]">
                         {embedUrl ? (
                           <iframe
                             src={embedUrl}
@@ -327,13 +327,13 @@ export default async function HomePage({
                       <div className="p-3 sm:p-4">
                         <h3
                           lang="te"
-                          className="font-telugu font-telugu-heading line-clamp-2 pb-[0.1em] text-[20px] font-normal leading-[1.4] text-[#101010] md:text-[22px]"
+                          className="tc-card-headline font-telugu font-telugu-heading line-clamp-2 pb-[0.1em] text-[20px] font-normal leading-[1.4] text-[#0B2D64] transition-colors hover:text-[#D71920] md:text-[22px]"
                         >
                           {title}
                         </h3>
                         <time
                           dateTime={video.published_at}
-                          className="mt-2 block text-[11px] text-zinc-500"
+                          className="mt-2 block text-[11px] text-[#475569]"
                         >
                           {formatIstDateTime(video.published_at, "en")}
                         </time>
@@ -343,7 +343,7 @@ export default async function HomePage({
                 })}
               </div>
             ) : (
-              <div className="rounded border border-dashed border-zinc-300 bg-[#F4F4F5] p-5 text-center text-sm text-zinc-600">
+              <div className="rounded border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-5 text-center text-sm text-[#475569]">
                 Curated YouTube news videos will appear here once published.
               </div>
             )}
@@ -355,18 +355,18 @@ export default async function HomePage({
           {/* 1. YouTube Live TV Card */}
           <section
             id="live-tv"
-            className="overflow-hidden rounded border border-zinc-800 bg-[#101010] text-white"
+            className="overflow-hidden rounded border border-[#07214A] bg-[#07214A] text-white"
           >
-            <div className="flex items-center justify-between border-b border-zinc-800 px-3.5 py-2.5">
+            <div className="flex items-center justify-between bg-[#D71920] px-3 py-2 text-white">
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#D71920] animate-pulse" />
-                <h2 className="text-xs font-extrabold uppercase tracking-wider sm:text-sm">
+                <span className="h-2.5 w-2.5 rounded-full bg-white animate-pulse" />
+                <h2 className="text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
                   LIVE TV
                 </h2>
               </div>
               <Link
                 href={`/${locale}/live`}
-                className="rounded bg-zinc-800 px-2 py-0.5 text-[11px] font-semibold text-emerald-400 hover:bg-zinc-700"
+                className="rounded border border-white/30 bg-[#B01218] px-2 py-0.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#8F0E13]"
               >
                 {liveEmbedUrl ? "LIVE" : "WATCH"}
               </Link>
@@ -374,7 +374,7 @@ export default async function HomePage({
 
             {liveEmbedUrl && liveStream ? (
               <div>
-                <div className="aspect-video w-full bg-black">
+                <div className="aspect-video w-full bg-[#07214A]">
                   <iframe
                     src={liveEmbedUrl}
                     title={liveStream.title_te || liveStream.title_en}
@@ -383,22 +383,22 @@ export default async function HomePage({
                     allowFullScreen
                   />
                 </div>
-                <p lang="te" className="px-3.5 py-2 text-xs font-medium text-zinc-200">
+                <p lang="te" className="px-3.5 py-2 text-xs font-medium text-white">
                   {liveStream.title_te || liveStream.title_en}
                 </p>
               </div>
             ) : (
-              <div className="flex aspect-video w-full flex-col items-center justify-center bg-zinc-900 px-4 text-center">
-                <p className="text-sm font-semibold text-zinc-100">
+              <div className="flex aspect-video w-full flex-col items-center justify-center bg-[#07214A] px-4 text-center">
+                <p className="text-sm font-semibold text-white">
                   YouTube Live Stream
                 </p>
-                <p className="mt-1 text-xs text-zinc-400">
+                <p className="mt-1 text-xs text-white/85">
                   No active live broadcast right now. Watch latest bulletins in
                   Video Gallery.
                 </p>
                 <Link
                   href={`/${locale}/videos`}
-                  className="mt-3 rounded bg-[#D71920] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#B0141A]"
+                  className="mt-3 rounded bg-[#D71920] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#B01218]"
                 >
                   Watch Videos
                 </Link>
@@ -423,6 +423,7 @@ export default async function HomePage({
             title="TRENDING"
             maxItems={6}
             showRank
+            headerVariant="red"
           />
 
           {/* 5. LATEST UPDATES List */}
@@ -433,17 +434,19 @@ export default async function HomePage({
             viewAllHref={`/${locale}/news`}
             maxItems={6}
             showRank={false}
+            headerVariant="navy"
           />
         </aside>
       </div>
 
       {/* Full-Width 4-Column LOCAL NEWS Section */}
       {localNewsStories.length > 0 && (
-        <section className="space-y-4 border-t border-zinc-200 pt-8">
+        <section className="space-y-4 border-t border-[#E2E8F0] pt-8">
           <SectionHeader
             title="LOCAL NEWS"
             href={`/${locale}/categories/local-news`}
             viewAllLabel="VIEW ALL"
+            variant="navy"
           />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {localNewsStories.map((story) => (
@@ -459,7 +462,7 @@ export default async function HomePage({
 
       {/* Remaining Category-Grouped Sections */}
       {otherCategorySlugs.length > 0 && (
-        <section className="border-t border-zinc-200 pt-8">
+        <section className="border-t border-[#E2E8F0] pt-8">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {otherCategorySlugs.map((catSlug) => {
               const items = categoryStories[catSlug] ?? [];
@@ -467,15 +470,16 @@ export default async function HomePage({
               return (
                 <div
                   key={catSlug}
-                  className="rounded border border-zinc-200 bg-white p-3.5"
+                  className="overflow-hidden rounded border border-[#E2E8F0] bg-white"
                 >
                   <SectionHeader
                     title={label.en.toUpperCase()}
                     href={`/${locale}/categories/${catSlug}`}
                     viewAllLabel="VIEW ALL"
-                    className="mb-2"
+                    variant="navy"
+                    className="rounded-none"
                   />
-                  <div>
+                  <div className="px-3.5 py-1">
                     {items.map((item) => (
                       <ArticleCard
                         key={item.id}

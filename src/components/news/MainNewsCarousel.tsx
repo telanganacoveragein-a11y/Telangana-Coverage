@@ -71,16 +71,10 @@ export function MainNewsCarousel({
       )}
     >
       {/* Carousel Header Bar */}
-      <div className="flex items-center justify-between border-b-2 border-[#D71920] pb-1.5">
-        <div className="flex items-center gap-2">
-          <span
-            aria-hidden="true"
-            className="inline-block h-5 w-1.5 rounded-xs bg-[#D71920]"
-          />
-          <h2 className="text-base font-extrabold uppercase tracking-tight text-[#101010] sm:text-lg">
-            MAIN NEWS
-          </h2>
-        </div>
+      <div className="flex items-center justify-between rounded bg-[#D71920] px-3 py-2 text-white">
+        <h2 className="text-sm font-extrabold uppercase tracking-wider text-white sm:text-base">
+          MAIN NEWS
+        </h2>
 
         {slides.length > 1 && (
           <div className="flex items-center gap-1.5">
@@ -88,7 +82,7 @@ export function MainNewsCarousel({
               type="button"
               onClick={goPrev}
               aria-label="Previous slide"
-              className="inline-flex h-9 w-9 items-center justify-center rounded border border-zinc-200 bg-white text-[#101010] transition-colors hover:border-[#D71920] hover:bg-[#D71920] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#D71920] sm:h-8 sm:w-8"
+              className="inline-flex h-8 w-8 items-center justify-center rounded border border-white/30 bg-[#B01218] text-white transition-colors hover:bg-[#8F0E13] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white sm:h-7 sm:w-7"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -96,7 +90,7 @@ export function MainNewsCarousel({
               type="button"
               onClick={goNext}
               aria-label="Next slide"
-              className="inline-flex h-9 w-9 items-center justify-center rounded border border-zinc-200 bg-white text-[#101010] transition-colors hover:border-[#D71920] hover:bg-[#D71920] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#D71920] sm:h-8 sm:w-8"
+              className="inline-flex h-8 w-8 items-center justify-center rounded border border-white/30 bg-[#B01218] text-white transition-colors hover:bg-[#8F0E13] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white sm:h-7 sm:w-7"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -106,13 +100,13 @@ export function MainNewsCarousel({
 
       {/* Main Feature Frame */}
       {activeSlide ? (
-        <article className="group relative overflow-hidden rounded border border-zinc-200 bg-[#101010]">
+        <article className="group relative overflow-hidden rounded border border-[#E2E8F0] bg-[#07214A]">
           <Link
             href={`/${activeSlide.locale}/news/${activeSlide.slug}`}
             prefetch={true}
             className="block focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
           >
-            <div className="relative aspect-video w-full overflow-hidden bg-[#101010]">
+            <div className="relative aspect-video w-full overflow-hidden bg-[#07214A]">
               {(() => {
                 const rawUrl = activeSlide.featuredImageUrl;
                 const isVideo = isVideoMediaUrl(rawUrl);
@@ -137,7 +131,7 @@ export function MainNewsCarousel({
                       />
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/10"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent"
                       />
                     </>
                   );
@@ -172,7 +166,7 @@ export function MainNewsCarousel({
                       />
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/10"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent"
                       />
                     </>
                   );
@@ -202,7 +196,7 @@ export function MainNewsCarousel({
                     </div>
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-[#101010] sm:h-40"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-[#07214A] sm:h-40"
                     />
                   </>
                 );
@@ -215,13 +209,13 @@ export function MainNewsCarousel({
                     {activeSlide.category?.name_te || activeSlide.category?.name_en || "వార్తలు"}
                   </span>
                   {activeSlide.district && (
-                    <span lang="te" className="rounded bg-white/95 px-2 py-0.5 text-[#101010]">
+                    <span lang="te" className="rounded bg-[#0B2D64] px-2 py-0.5 text-white">
                       {activeSlide.district.name_te}
                     </span>
                   )}
                   <time
                     dateTime={activeSlide.publishedAt}
-                    className="ml-auto text-zinc-200"
+                    className="ml-auto text-white"
                   >
                     {formatRelativeIstTime(activeSlide.publishedAt, "en")}
                   </time>
@@ -232,7 +226,7 @@ export function MainNewsCarousel({
                 </h1>
 
                 {activeExcerpt && (
-                  <p lang="te" className="font-telugu mt-1.5 hidden line-clamp-2 text-[16px] leading-[1.55] text-zinc-200 sm:block md:text-[17px]">
+                  <p lang="te" className="font-telugu mt-1.5 hidden line-clamp-2 text-[16px] leading-[1.55] text-white sm:block md:text-[17px]">
                     {activeExcerpt}
                   </p>
                 )}
@@ -241,15 +235,15 @@ export function MainNewsCarousel({
           </Link>
         </article>
       ) : (
-        <div className="relative flex aspect-video w-full items-end overflow-hidden rounded border border-zinc-200 bg-gradient-to-br from-zinc-800 via-[#101010] to-black p-5 text-white">
+        <div className="relative flex aspect-video w-full items-end overflow-hidden rounded border border-[#E2E8F0] bg-gradient-to-br from-[#0B2D64] via-[#07214A] to-[#051836] p-5 text-white">
           <div>
-            <span className="inline-block rounded bg-[#D71920] px-2.5 py-0.5 text-xs font-bold uppercase">
+            <span className="inline-block rounded bg-[#D71920] px-2.5 py-0.5 text-xs font-bold uppercase text-white">
               MAIN NEWS
             </span>
-            <h1 className="mt-2 text-xl font-extrabold leading-snug sm:text-2xl">
+            <h1 className="mt-2 text-xl font-extrabold leading-snug text-white sm:text-2xl">
               Comprehensive District-Level Journalism Across Telangana
             </h1>
-            <p className="mt-1 text-xs text-zinc-200 sm:text-sm">
+            <p className="mt-1 text-xs text-white/90 sm:text-sm">
               Lead stories and breaking dispatches will appear here once published.
             </p>
           </div>

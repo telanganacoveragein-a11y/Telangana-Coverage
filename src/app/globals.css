@@ -1,23 +1,41 @@
 @import "tailwindcss";
 
 :root {
+  --brand-navy: #0B2D64;
+  --brand-navy-dark: #07214A;
+  --brand-red: #D71920;
+  --brand-red-dark: #B01218;
+  --brand-gold: #FFD43B;
+  --ink-navy: #0B2D64;
+  --ink-body: #1E293B;
+  --ink-muted: #475569;
+  --border-cool: #E2E8F0;
   --tc-red: #D71920;
   --tc-black: #101010;
   --surface: #ffffff;
   --surface-muted: #f4f6f8;
-  --ink: #111827;
-  --ink-muted: #6b7280;
-  --border: #e5e7eb;
+  --ink: #1E293B;
+  --ink-muted-legacy: #475569;
+  --border: #E2E8F0;
 }
 
 @theme {
+  --color-brand-navy: #0B2D64;
+  --color-brand-navy-dark: #07214A;
+  --color-brand-red: #D71920;
+  --color-brand-red-dark: #B01218;
+  --color-brand-gold: #FFD43B;
+  --color-ink-navy: #0B2D64;
+  --color-ink-body: #1E293B;
+  --color-ink-muted: #475569;
+  --color-border-cool: #E2E8F0;
   --color-tc-red: #D71920;
-  --color-tc-red-dark: #B0141A;
+  --color-tc-red-dark: #B01218;
   --color-tc-black: #101010;
   --color-tc-white: #FFFFFF;
   --color-tc-surface: #F4F4F5;
-  --color-tc-ink-muted: #3F3F46;
-  --color-tc-border: #E4E4E7;
+  --color-tc-ink-muted: #475569;
+  --color-tc-border: #E2E8F0;
   --color-tc-success: #16A34A;
 }
 
@@ -36,9 +54,23 @@ body {
   max-width: 100%;
   overflow-x: clip;
   font-family: var(--font-source-sans-3), var(--font-ibm-plex-sans), system-ui, sans-serif;
-  color: var(--ink);
+  color: var(--ink-body);
   background: var(--surface);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Default broadsheet heading/link colors inside base layer so utility overrides (e.g. text-white on hero/footer) always win */
+@layer base {
+  .tc-card-headline,
+  .tc-card-headline a,
+  .tc-section-link {
+    color: var(--ink-navy);
+  }
+
+  .tc-card-headline a:hover,
+  .tc-section-link:hover {
+    color: var(--brand-red);
+  }
 }
 
 /* Hide scrollbars cleanly for horizontal category & district strips */
@@ -165,7 +197,7 @@ h3.line-clamp-3 {
   font-family: var(--font-mandali), var(--font-mallanna), var(--font-source-sans-3), sans-serif;
   font-size: 20px;
   line-height: 1.75;
-  color: #111827;
+  color: var(--ink-body);
 }
 
 .tc-article-prose[data-font-scale="sm"],
@@ -218,6 +250,7 @@ h3.line-clamp-3 {
 .tc-article-prose strong,
 .tc-article-prose b {
   font-weight: 700;
+  color: var(--ink-navy);
 }
 
 #article-body h2,
@@ -229,8 +262,21 @@ h3.line-clamp-3 {
   font-family: var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif;
   font-weight: 400;
   line-height: 1.35;
+  color: var(--ink-navy);
   margin-top: 1.75rem;
   margin-bottom: 0.65rem;
+}
+
+#article-body a,
+.article-body a,
+.tc-article-prose a {
+  color: var(--ink-navy);
+}
+
+#article-body a:hover,
+.article-body a:hover,
+.tc-article-prose a:hover {
+  color: var(--brand-red);
 }
 
 .dark #article-body,

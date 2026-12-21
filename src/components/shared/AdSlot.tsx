@@ -127,7 +127,7 @@ export async function AdSlot({
       <aside
         aria-label="Advertisement"
         className={cn(
-          "overflow-hidden rounded border border-zinc-200 bg-[#FAFAFA]",
+          "overflow-hidden rounded border border-[#E2E8F0] bg-[#F8FAFC]",
           spec.container,
           className
         )}
@@ -152,14 +152,14 @@ export async function AdSlot({
                 !isHorizontal && "justify-center"
               )}
             >
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-400">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#475569]">
                 ADVERTISEMENT
               </span>
-              <span className="text-[11px] text-zinc-400">
+              <span className="text-[11px] text-[#475569]">
                 ({spec.labelEn})
               </span>
             </div>
-            <p className="text-sm font-medium leading-snug text-[#101010]">
+            <p className="text-sm font-medium leading-snug text-[#0B2D64]">
               Advertise on Telangana Coverage • Reach Readers Across All 33
               Districts
             </p>
@@ -167,7 +167,7 @@ export async function AdSlot({
 
           <Link
             href={`/${locale}/contact`}
-            className="inline-flex shrink-0 items-center justify-center rounded border border-[#D71920]/40 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#D71920] transition-colors hover:border-[#D71920] hover:bg-[#D71920] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]"
+            className="inline-flex shrink-0 items-center justify-center rounded border border-[#D71920] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#D71920] transition-colors hover:border-[#D71920] hover:bg-[#D71920] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]"
           >
             Contact Ad Desk
           </Link>

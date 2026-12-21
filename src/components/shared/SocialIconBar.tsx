@@ -68,7 +68,7 @@ export function SocialIconBar({
 }: SocialIconBarProps) {
   const tileClass = cn(
     variant === "dark"
-      ? "inline-flex items-center justify-center rounded border border-zinc-700 bg-zinc-800 text-zinc-100 transition-colors hover:border-[#D71920] hover:bg-[#D71920] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+      ? "inline-flex items-center justify-center rounded border border-white/25 bg-[#0B2D64] text-white transition-colors hover:border-[#D71920] hover:bg-[#D71920] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
       : SOCIAL_TILE_BASE_CLASSES,
     size === "compact"
       ? SOCIAL_TILE_SIZE_CLASSES.compact

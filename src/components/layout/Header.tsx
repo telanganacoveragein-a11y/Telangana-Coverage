@@ -68,13 +68,13 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
 
   return (
     <>
-      {/* Top Utility Bar (#101010 Deep Black) */}
-      <div className="w-full max-w-full overflow-x-hidden border-b border-neutral-800 bg-[#101010] text-white">
+      {/* Top Utility Bar (#0B2D64 Brand Navy) */}
+      <div className="w-full max-w-full overflow-x-hidden border-b border-[#07214A] bg-[#0B2D64] text-white">
         <div className="mx-auto flex h-10 w-full max-w-[72rem] items-center justify-between gap-3 px-3 sm:px-4">
           {/* LEFT: Fixed Date & Edition */}
-          <div className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap text-xs text-neutral-200 md:flex">
+          <div className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap text-xs text-white md:flex">
             <span className="font-medium">{istDate}</span>
-            <span className="text-neutral-500">•</span>
+            <span className="text-white/60">•</span>
             <span className="font-medium">
               33 Districts • Telangana State Edition
             </span>
@@ -121,7 +121,7 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
             <Link
               href={`/${locale}/issues`}
               lang="te"
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded bg-[#D71920] px-2.5 py-1.5 text-[13.5px] font-bold leading-none text-white transition-colors hover:bg-[#b8141a]"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded bg-[#D71920] px-2.5 py-1.5 text-[13.5px] font-bold leading-none text-white transition-colors hover:bg-[#B01218]"
             >
               <SquarePen className="h-[13px] w-[13px] shrink-0" aria-hidden="true" />
               <span>సమస్య నమోదు</span>
@@ -153,7 +153,7 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
       {/* Sticky Main Masthead & Category Navigation Wrapper */}
       <div className="sticky top-0 z-50 w-full max-w-full bg-white shadow-sm">
         {/* Left-Aligned Broadsheet Masthead Row */}
-        <header className="w-full max-w-full border-b border-zinc-200 bg-white">
+        <header className="w-full max-w-full border-b border-[#E2E8F0] bg-white text-[#0B2D64]">
         <div className="mx-auto flex w-full max-w-[72rem] flex-wrap items-center justify-between gap-3 px-3 py-3 sm:px-4 md:grid md:grid-cols-[auto_1fr_auto] md:gap-6">
           {/* Left: Brand Logo */}
           <Link
@@ -181,20 +181,20 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
             <div className="hidden items-center gap-2 md:flex">
               <Link
                 href={`/${locale}/live`}
-                className="inline-flex items-center gap-1.5 rounded bg-[#D71920] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#B0141A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]"
+                className="inline-flex items-center gap-1.5 rounded bg-[#D71920] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#B01218] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]"
               >
                 <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
                 <span>Live TV</span>
               </Link>
               <Link
                 href={`/${locale}/districts`}
-                className="rounded border border-zinc-200 bg-[#F4F4F5] px-3 py-1.5 text-xs font-semibold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
+                className="rounded border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#0B2D64] transition-colors hover:border-[#0B2D64] hover:bg-[#0B2D64] hover:text-white"
               >
                 33 Districts
               </Link>
               <Link
                 href={`/${locale}/videos`}
-                className="hidden lg:inline-flex rounded border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-[#D71920] hover:text-[#D71920]"
+                className="hidden lg:inline-flex rounded border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#0B2D64] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
               >
                 Videos
               </Link>
@@ -220,7 +220,7 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
         </div>
       </header>
 
-        {/* Crisp White Category Bar with Crimson Underline Active Tab */}
+        {/* Brand Navy Category Navigation Bar */}
         <HeaderCategoryNav locale={locale} categories={drawerCategories} />
       </div>
 

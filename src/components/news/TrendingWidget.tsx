@@ -19,6 +19,7 @@ interface TrendingWidgetProps {
   viewAllHref?: string;
   maxItems?: number;
   showRank?: boolean;
+  headerVariant?: "red" | "navy";
   className?: string;
 }
 
@@ -29,6 +30,7 @@ export function TrendingWidget({
   viewAllHref,
   maxItems = 6,
   showRank = true,
+  headerVariant = "red",
   className,
 }: TrendingWidgetProps) {
   if (!articles || articles.length === 0) {
@@ -42,26 +44,31 @@ export function TrendingWidget({
     <section
       aria-label={resolvedTitle}
       className={cn(
-        "overflow-hidden rounded border border-zinc-200 bg-white",
+        "overflow-hidden rounded border border-[#E2E8F0] bg-white",
         className
       )}
     >
-      {/* Solid Deep Black + News Red Accent Header Bar */}
-      <div className="flex items-center justify-between border-b-2 border-[#D71920] bg-[#101010] px-3.5 py-2 text-white">
-        <h2 className="text-xs font-extrabold uppercase tracking-wider sm:text-sm">
+      {/* Solid Red / Brand Navy Header Bar */}
+      <div
+        className={cn(
+          "flex items-center justify-between px-3 py-2 text-white",
+          headerVariant === "navy" ? "bg-[#0B2D64]" : "bg-[#D71920]"
+        )}
+      >
+        <h2 className="text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
           {resolvedTitle}
         </h2>
         <Link
           href={resolvedHref}
           prefetch={true}
-          className="shrink-0 text-[11px] font-bold uppercase tracking-wide text-zinc-200 transition-colors hover:text-white hover:underline"
+          className="shrink-0 text-[11px] font-bold uppercase tracking-wide text-white transition-colors hover:text-[#FFD43B] hover:underline"
         >
           VIEW ALL
         </Link>
       </div>
 
       {/* Compact Horizontal Rows: 96x64px Thumbnail Left + 2-Line Headline Right */}
-      <ol className="divide-y divide-gray-200">
+      <ol className="divide-y divide-[#E2E8F0]">
         {articles.slice(0, maxItems).map((article, index) => {
           const rank = index + 1;
           const href = `/${article.locale}/news/${article.slug}`;
@@ -112,10 +119,7 @@ export function TrendingWidget({
                 {showRank && (
                   <span
                     aria-hidden="true"
-                    className={cn(
-                      "absolute left-1 top-1 flex h-4 w-4 items-center justify-center rounded-xs text-[10px] font-extrabold tabular-nums text-white",
-                      rank <= 3 ? "bg-[#D71920]" : "bg-[#101010]/85"
-                    )}
+                    className="absolute left-1 top-1 flex h-4 w-4 items-center justify-center rounded-xs bg-[#D71920] text-[10px] font-extrabold tabular-nums text-white"
                   >
                     {rank}
                   </span>
@@ -123,20 +127,20 @@ export function TrendingWidget({
               </Link>
 
               <div className="min-w-0 flex-1">
-                <h3 lang="te" className="font-telugu font-telugu-heading line-clamp-2 pb-[0.1em] text-[16.5px] font-normal leading-[1.4] text-tc-black">
-                  <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
+                <h3 lang="te" className="tc-card-headline font-telugu font-telugu-heading line-clamp-2 pb-[0.1em] text-[16.5px] font-normal leading-[1.4] text-[#0B2D64]">
+                  <Link href={href} prefetch={true} className="transition-colors hover:text-[#D71920]">
                     {article.title}
                   </Link>
                 </h3>
 
                 <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
-                  <span lang="te" className="font-bold text-tc-red">{categoryName}</span>
-                  <span className="text-zinc-400">•</span>
-                  <time dateTime={article.publishedAt} className="text-zinc-500">
+                  <span lang="te" className="font-bold text-[#D71920]">{categoryName}</span>
+                  <span className="text-[#94A3B8]">•</span>
+                  <time dateTime={article.publishedAt} className="text-[#475569]">
                     {timestamp}
                   </time>
-                  <span className="text-zinc-400">•</span>
-                  <span className="inline-flex items-center gap-1 tabular-nums text-zinc-500">
+                  <span className="text-[#94A3B8]">•</span>
+                  <span className="inline-flex items-center gap-1 tabular-nums text-[#475569]">
                     <Eye className="h-3 w-3" aria-hidden="true" />
                     <span>{formatViewsLabel(article.viewCount)}</span>
                   </span>

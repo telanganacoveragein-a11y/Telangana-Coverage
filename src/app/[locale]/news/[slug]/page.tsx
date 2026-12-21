@@ -373,16 +373,16 @@ export default async function ArticleDetailPage({
         <article className="min-w-0 lg:col-span-8">
           <div className="max-w-[760px]">
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-            <span lang="te" className="rounded bg-tc-red px-2.5 py-0.5 text-tc-white">
+            <span lang="te" className="rounded bg-[#D71920] px-2.5 py-0.5 text-white">
               {categoryName}
             </span>
             {districtName && (
-              <span lang="te" className="rounded bg-tc-surface px-2.5 py-0.5 text-tc-ink-muted">
+              <span lang="te" className="rounded bg-[#F1F5F9] px-2.5 py-0.5 text-[#0B2D64]">
                 {districtName}
               </span>
             )}
             {article.isBreaking && (
-              <span className="rounded bg-tc-black px-2.5 py-0.5 text-tc-white">
+              <span className="rounded bg-[#0B2D64] px-2.5 py-0.5 text-white">
                 BREAKING
               </span>
             )}
@@ -391,7 +391,7 @@ export default async function ArticleDetailPage({
           <ArticleCopyProtection>
             <h1
               lang="te"
-              className="font-telugu font-telugu-heading mt-3 break-words pb-[0.1em] text-[20px] font-normal leading-[1.4] tracking-tight text-tc-black md:text-[22px]"
+              className="tc-card-headline font-telugu font-telugu-heading mt-3 break-words pb-[0.1em] text-[20px] font-normal leading-[1.4] tracking-tight text-[#0B2D64] md:text-[22px]"
             >
               {article.title}
             </h1>
@@ -399,15 +399,15 @@ export default async function ArticleDetailPage({
             {article.subtitle && (
               <p
                 lang="te"
-                className="font-telugu mt-2.5 pb-[0.12em] text-base font-normal leading-[1.75] text-tc-ink-muted sm:text-lg"
+                className="font-telugu mt-2.5 pb-[0.12em] text-base font-normal leading-[1.75] text-[#475569] sm:text-lg"
               >
                 {article.subtitle}
               </p>
             )}
           </ArticleCopyProtection>
 
-          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-zinc-600">
-            <span className="inline-flex items-center gap-2 font-semibold text-tc-black">
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#475569]">
+            <span className="inline-flex items-center gap-2 font-semibold text-[#0B2D64]">
               <AuthorAvatar
                 name={reporterName}
                 avatarUrl={byline.avatarUrl}

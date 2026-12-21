@@ -16,13 +16,13 @@ export async function DistrictBar({ locale, districts: initialDistricts }: Distr
   return (
     <div
       aria-label="33 Telangana Districts quick bar"
-      className="w-full max-w-full overflow-x-hidden border-b border-zinc-200 bg-[#F4F4F5]"
+      className="w-full max-w-full overflow-x-hidden border-b border-[#E2E8F0] bg-white"
     >
       <div className="mx-auto flex w-full max-w-[72rem] items-center gap-2 px-3 py-1.5 sm:px-4">
         <Link
           href={`/${locale}/districts`}
           prefetch={true}
-          className="inline-flex min-h-[36px] shrink-0 items-center rounded bg-[#101010] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#D71920] sm:min-h-0 sm:py-0.5"
+          className="inline-flex min-h-[36px] shrink-0 items-center rounded bg-[#0B2D64] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#07214A] sm:min-h-0 sm:py-0.5"
         >
           33 Districts
         </Link>
@@ -34,7 +34,7 @@ export async function DistrictBar({ locale, districts: initialDistricts }: Distr
               href={`/${locale}/districts/${district.slug}`}
               prefetch={true}
               lang="te"
-              className="inline-flex min-h-[36px] shrink-0 items-center rounded border border-zinc-200 bg-white px-3 py-1.5 text-[15px] font-medium text-[#101010] whitespace-nowrap transition-colors hover:border-[#D71920] hover:text-[#D71920] sm:min-h-0 sm:text-[16px]"
+              className="inline-flex min-h-[36px] shrink-0 items-center rounded border border-[#CBD5E1] bg-white px-3 py-1.5 text-[15px] font-medium text-[#0B2D64] whitespace-nowrap transition-colors hover:border-[#0B2D64] hover:bg-[#0B2D64] hover:text-white sm:min-h-0 sm:text-[16px]"
             >
               {district.name_te}
             </Link>

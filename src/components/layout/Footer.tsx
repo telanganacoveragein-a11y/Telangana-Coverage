@@ -91,21 +91,21 @@ export async function Footer({ locale, categories }: FooterProps) {
         "Trusted Telugu news portal covering all 33 districts of Telangana with breaking updates and live television.";
 
   return (
-    <footer className="mt-12 border-t border-zinc-200 bg-[#101010] text-white">
+    <footer className="mt-12 border-t-4 border-[#D71920] bg-[#07214A] text-white">
       {/* Visible Footer Leaderboard Ad Slot */}
-      <div className="border-b border-zinc-800 bg-[#18181B]">
+      <div className="border-b border-white/15 bg-[#0B2D64]">
         <div className="mx-auto w-full max-w-[72rem] px-3 py-5 sm:px-4">
           <AdSlot placement="footer_banner" locale={locale} />
         </div>
       </div>
 
-      {/* 4-Column Deep Black Broadsheet Footer Grid */}
+      {/* 4-Column Brand Navy Broadsheet Footer Grid */}
       <div className="mx-auto grid w-full max-w-[72rem] grid-cols-1 gap-8 px-3 py-10 sm:px-4 md:grid-cols-2 lg:grid-cols-4">
         {/* Column 1: Brand Identity, Mission, Contact & Advertise With Us CTA */}
         <div className="space-y-4">
           <Link
             href={`/${locale}`}
-            className="inline-flex items-center rounded-sm bg-white px-3 py-1.5 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]"
+            className="inline-flex items-center rounded-sm bg-white px-3 py-1.5 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD43B]"
           >
             <Image
               src={resolvedLogoSrc}
@@ -117,20 +117,20 @@ export async function Footer({ locale, categories }: FooterProps) {
             />
           </Link>
 
-          <p className="text-sm leading-relaxed text-zinc-300">
+          <p className="text-sm leading-relaxed text-white/90">
             {footerAbout}
           </p>
 
-          <div className="space-y-1.5 text-xs text-zinc-300">
+          <div className="space-y-1.5 text-xs text-white/90">
             {siteSettings.contactEmail && (
               <p className="flex items-center gap-2">
                 <Mail
-                  className="h-3.5 w-3.5 shrink-0 text-[#D71920]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#FFD43B]"
                   aria-hidden="true"
                 />
                 <a
                   href={`mailto:${siteSettings.contactEmail}`}
-                  className="hover:text-white hover:underline"
+                  className="text-white transition-colors hover:text-[#FFD43B] hover:underline"
                 >
                   {siteSettings.contactEmail}
                 </a>
@@ -139,12 +139,12 @@ export async function Footer({ locale, categories }: FooterProps) {
             {siteSettings.contactPhone && (
               <p className="flex items-center gap-2">
                 <Phone
-                  className="h-3.5 w-3.5 shrink-0 text-[#D71920]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#FFD43B]"
                   aria-hidden="true"
                 />
                 <a
                   href={formatTelHref(siteSettings.contactPhone)}
-                  className="hover:text-white hover:underline"
+                  className="text-white transition-colors hover:text-[#FFD43B] hover:underline"
                 >
                   {siteSettings.contactPhone}
                 </a>
@@ -153,7 +153,7 @@ export async function Footer({ locale, categories }: FooterProps) {
             {siteSettings.officeAddress && (
               <p className="flex items-center gap-2">
                 <MapPin
-                  className="h-3.5 w-3.5 shrink-0 text-[#D71920]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#FFD43B]"
                   aria-hidden="true"
                 />
                 <span>{siteSettings.officeAddress}</span>
@@ -164,7 +164,7 @@ export async function Footer({ locale, categories }: FooterProps) {
           <div>
             <Link
               href={`/${locale}/contact`}
-              className="inline-flex items-center rounded bg-[#D71920] px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-[#B0141A]"
+              className="inline-flex items-center rounded bg-[#D71920] px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-[#B01218]"
             >
               Advertise With Us
             </Link>
@@ -173,11 +173,11 @@ export async function Footer({ locale, categories }: FooterProps) {
 
         {/* Column 2: Categories */}
         <div>
-          <h3 className="border-b border-zinc-800 pb-2 text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
+          <h3 className="border-b border-white/20 pb-2 text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
             CATEGORIES
           </h3>
 
-          <ul className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:text-sm text-zinc-300">
+          <ul className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-white sm:text-sm">
             {footerCategories.map((item) => (
               <li key={item.slug}>
                 <Link
@@ -186,7 +186,7 @@ export async function Footer({ locale, categories }: FooterProps) {
                       ? `/${locale}/districts`
                       : `/${locale}/categories/${item.slug}`
                   }
-                  className="transition-colors hover:text-[#D71920] hover:underline"
+                  className="text-white transition-colors hover:text-[#FFD43B] hover:underline"
                 >
                   {item.name_en}
                 </Link>
@@ -194,14 +194,14 @@ export async function Footer({ locale, categories }: FooterProps) {
             ))}
           </ul>
 
-          <div className="mt-4 flex flex-wrap gap-3 border-t border-zinc-800 pt-3 text-xs text-zinc-400">
-            <Link href={`/${locale}/news`} className="hover:text-white">
+          <div className="mt-4 flex flex-wrap gap-3 border-t border-white/20 pt-3 text-xs text-white/90">
+            <Link href={`/${locale}/news`} className="text-white transition-colors hover:text-[#FFD43B]">
               Latest News
             </Link>
-            <Link href={`/${locale}/videos`} className="hover:text-white">
+            <Link href={`/${locale}/videos`} className="text-white transition-colors hover:text-[#FFD43B]">
               Videos
             </Link>
-            <Link href={`/${locale}/live`} className="hover:text-white">
+            <Link href={`/${locale}/live`} className="text-white transition-colors hover:text-[#FFD43B]">
               Live TV
             </Link>
           </div>
@@ -209,17 +209,17 @@ export async function Footer({ locale, categories }: FooterProps) {
 
         {/* Column 3: Key Telangana Districts (Telugu district labels) */}
         <div>
-          <h3 className="border-b border-zinc-800 pb-2 text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
+          <h3 className="border-b border-white/20 pb-2 text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
             KEY DISTRICTS
           </h3>
 
-          <ul className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:text-sm text-zinc-300">
+          <ul className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-white sm:text-sm">
             {KEY_TELANGANA_DISTRICTS.map((district) => (
               <li key={district.slug}>
                 <Link
                   href={`/${locale}/districts/${district.slug}`}
                   lang="te"
-                  className="transition-colors hover:text-[#D71920] hover:underline"
+                  className="text-white transition-colors hover:text-[#FFD43B] hover:underline"
                 >
                   {district.name_te}
                 </Link>
@@ -230,7 +230,7 @@ export async function Footer({ locale, categories }: FooterProps) {
           <div className="mt-4">
             <Link
               href={`/${locale}/districts`}
-              className="inline-flex items-center rounded border border-zinc-700 bg-[#18181B] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:border-[#D71920] hover:bg-[#D71920]"
+              className="inline-flex items-center rounded border border-white/25 bg-[#0B2D64] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:border-[#D71920] hover:bg-[#D71920]"
             >
               View All 33 Districts
             </Link>
@@ -239,12 +239,12 @@ export async function Footer({ locale, categories }: FooterProps) {
 
         {/* Column 4: Recent Posts (Telugu article headlines) + Compact WhatsApp Banner */}
         <div>
-          <h3 className="border-b border-zinc-800 pb-2 text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
+          <h3 className="border-b border-white/20 pb-2 text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
             RECENT POSTS
           </h3>
 
           {recentPosts.length > 0 ? (
-            <ul className="mt-3 divide-y divide-zinc-800">
+            <ul className="mt-3 divide-y divide-white/15">
               {recentPosts.map((post) => {
                 const rawUrl = post.featuredImageUrl;
                 const isVideo = isVideoMediaUrl(rawUrl);
@@ -261,7 +261,7 @@ export async function Footer({ locale, categories }: FooterProps) {
                       href={`/${post.locale}/news/${post.slug}`}
                       className="group flex items-start gap-2.5"
                     >
-                      <span className="relative h-11 w-14 shrink-0 overflow-hidden rounded border border-zinc-700 bg-white">
+                      <span className="relative h-11 w-14 shrink-0 overflow-hidden rounded border border-white/25 bg-white">
                         <ResponsiveNewsImage
                           src={thumbSrc}
                           alt={post.title}
@@ -274,13 +274,13 @@ export async function Footer({ locale, categories }: FooterProps) {
                       <div className="min-w-0 flex-1">
                         <p
                           lang="te"
-                          className="line-clamp-2 text-xs font-normal leading-snug text-zinc-100 transition-colors group-hover:text-[#D71920]"
+                          className="line-clamp-2 text-xs font-normal leading-snug text-white transition-colors group-hover:text-[#FFD43B]"
                         >
                           {post.title}
                         </p>
                         <time
                           dateTime={post.publishedAt}
-                          className="mt-0.5 block text-[10px] text-zinc-400"
+                          className="mt-0.5 block text-[10px] text-white/75"
                         >
                           {formatRelativeIstTime(post.publishedAt, "en")}
                         </time>
@@ -291,7 +291,7 @@ export async function Footer({ locale, categories }: FooterProps) {
               })}
             </ul>
           ) : (
-            <p className="mt-3 text-xs text-zinc-400">
+            <p className="mt-3 text-xs text-white/80">
               Recent Telugu headlines will populate here once published.
             </p>
           )}
@@ -306,58 +306,58 @@ export async function Footer({ locale, categories }: FooterProps) {
       </div>
 
       {/* Bottom Legal, Staff, Social & Scroll-to-Top Bar */}
-      <div className="border-t border-zinc-800 bg-zinc-950">
-        <div className="mx-auto flex w-full max-w-[72rem] flex-col items-center justify-between gap-3 px-3 py-4 text-xs text-zinc-400 sm:px-4 lg:flex-row">
-          <p className="text-center lg:text-left">
+      <div className="border-t border-[#A00D24] bg-[#C8102E] text-white">
+        <div className="mx-auto flex w-full max-w-[72rem] flex-col items-center justify-between gap-3 px-3 py-4 text-xs text-white sm:px-4 lg:flex-row">
+          <p className="text-center text-white lg:text-left">
             © {currentYear} Telangana Coverage. All rights reserved.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <Link
               href={`/${locale}/about`}
-              className="transition-colors hover:text-white hover:underline"
+              className="text-white transition-colors hover:text-[#FFD43B] hover:underline"
             >
               About Us
             </Link>
             <Link
               href={`/${locale}/privacy`}
-              className="transition-colors hover:text-white hover:underline"
+              className="text-white transition-colors hover:text-[#FFD43B] hover:underline"
             >
               Privacy Policy
             </Link>
             <Link
               href={`/${locale}/terms`}
-              className="transition-colors hover:text-white hover:underline"
+              className="text-white transition-colors hover:text-[#FFD43B] hover:underline"
             >
               Terms &amp; Conditions
             </Link>
             <Link
               href={`/${locale}/editorial-policy`}
-              className="transition-colors hover:text-white hover:underline"
+              className="text-white transition-colors hover:text-[#FFD43B] hover:underline"
             >
               Editorial Policy
             </Link>
             <Link
               href={`/${locale}/grievance`}
-              className="transition-colors hover:text-white hover:underline"
+              className="text-white transition-colors hover:text-[#FFD43B] hover:underline"
             >
               Grievance Redressal
             </Link>
             <Link
               href={`/${locale}/contact`}
-              className="transition-colors hover:text-white hover:underline"
+              className="text-white transition-colors hover:text-[#FFD43B] hover:underline"
             >
               Contact Us
             </Link>
             <Link
               href="/reporter/login"
-              className="transition-colors hover:text-white hover:underline"
+              className="text-white transition-colors hover:text-[#FFD43B] hover:underline"
             >
               Reporter
             </Link>
             <Link
               href="/admin/login"
-              className="transition-colors hover:text-white hover:underline"
+              className="text-white transition-colors hover:text-[#FFD43B] hover:underline"
             >
               Admin
             </Link>

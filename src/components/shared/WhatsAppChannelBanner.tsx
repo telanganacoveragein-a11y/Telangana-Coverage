@@ -48,7 +48,7 @@ export function WhatsAppChannelBanner({
               <p className="truncate text-xs font-extrabold text-white">
                 WhatsApp News Alerts
               </p>
-              <p className="truncate text-[11px] text-zinc-300">
+              <p className="truncate text-[11px] text-white/80">
                 Instant 33-district updates
               </p>
             </div>
@@ -71,12 +71,12 @@ export function WhatsAppChannelBanner({
               <span className="inline-block rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">
                 WHATSAPP COMMUNITY
               </span>
-              <h2 className="mt-1 text-sm font-extrabold leading-snug text-[#101010]">
+              <h2 className="mt-1 text-sm font-extrabold leading-snug text-[#0B2D64]">
                 Get Instant Telangana News on WhatsApp
               </h2>
             </div>
           </div>
-          <p className="text-xs leading-relaxed text-zinc-600">
+          <p className="text-xs leading-relaxed text-[#475569]">
             Follow verified breaking alerts and district dispatches straight to
             your phone.
           </p>
@@ -113,9 +113,9 @@ export function WhatsAppChannelBanner({
 
   const wrapperClass = cn(
     variant === "compact"
-      ? "group block w-full rounded border border-zinc-700 bg-[#18181B] p-3 transition-colors hover:border-[#16A34A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A]"
+      ? "group block w-full rounded border border-white/20 bg-[#0B2D64] p-3 transition-colors hover:border-[#25D366] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A]"
       : variant === "card"
-        ? "group block w-full rounded border border-zinc-200 bg-white p-4 transition-colors hover:border-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D]"
+        ? "group block w-full rounded border border-[#E2E8F0] bg-white p-4 transition-colors hover:border-[#25D366] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D]"
         : "group flex w-full items-center justify-between gap-3 rounded bg-gradient-to-r from-[#15803D] to-[#16A34A] px-3.5 py-2.5 text-white transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D] sm:px-5 sm:py-3",
     className
   );

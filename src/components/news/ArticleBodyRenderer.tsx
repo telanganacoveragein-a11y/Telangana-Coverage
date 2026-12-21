@@ -168,7 +168,7 @@ function renderInlineTokens(
       nodes.push(
         <strong
           key={tokenKey}
-          className={inColorContext ? "font-bold text-inherit" : "font-bold text-tc-black"}
+          className={inColorContext ? "font-bold text-inherit" : "font-bold text-[#0B2D64]"}
         >
           {renderInlineTokens(inner, tokenKey, depth + 1, inColorContext)}
         </strong>
@@ -185,7 +185,7 @@ function renderInlineTokens(
       nodes.push(
         <strong
           key={tokenKey}
-          className={inColorContext ? "font-bold text-inherit" : "font-bold text-tc-black"}
+          className={inColorContext ? "font-bold text-inherit" : "font-bold text-[#0B2D64]"}
         >
           <em className="italic">
             {renderInlineTokens(inner, tokenKey, depth + 1, inColorContext)}
@@ -197,7 +197,7 @@ function renderInlineTokens(
       nodes.push(
         <strong
           key={tokenKey}
-          className={inColorContext ? "font-bold text-inherit" : "font-bold text-tc-black"}
+          className={inColorContext ? "font-bold text-inherit" : "font-bold text-[#0B2D64]"}
         >
           {renderInlineTokens(inner, tokenKey, depth + 1, inColorContext)}
         </strong>
@@ -619,7 +619,7 @@ export function ArticleBodyRenderer({
       lang={locale}
       data-font-scale="md"
       className={cn(
-        "tc-article-prose article-body font-telugu mt-5 break-words text-[#111827]",
+        "tc-article-prose article-body font-telugu mt-5 break-words text-[#1E293B]",
         bodyLineHeight,
         className
       )}
@@ -629,23 +629,23 @@ export function ArticleBodyRenderer({
         let node: ReactNode = null;
 
         if (block.type === "hr") {
-          node = <hr className="my-5 border-t-2 border-tc-border" />;
+          node = <hr className="my-5 border-t-2 border-[#E2E8F0]" />;
         } else if (block.type === "media") {
           node = renderMediaFigure(block.media);
         } else if (block.type === "heading") {
           node =
             block.level === 2 ? (
-              <h2 className="font-telugu font-telugu-heading mt-[1.75rem] mb-[0.65rem] pb-[0.1em] text-[20px] font-normal leading-[1.4] text-[#b45309] md:text-[22px]">
+              <h2 className="font-telugu font-telugu-heading mt-[1.75rem] mb-[0.65rem] pb-[0.1em] text-[20px] font-normal leading-[1.4] text-[#0B2D64] md:text-[22px]">
                 {renderInlineTokens(block.text, key)}
               </h2>
             ) : (
-              <h3 className="font-telugu font-telugu-heading mt-[1.75rem] mb-[0.65rem] text-lg font-normal leading-[1.42] text-[#b45309] sm:text-xl">
+              <h3 className="font-telugu font-telugu-heading mt-[1.75rem] mb-[0.65rem] text-lg font-normal leading-[1.42] text-[#0B2D64] sm:text-xl">
                 {renderInlineTokens(block.text, key)}
               </h3>
             );
         } else if (block.type === "blockquote") {
           node = (
-            <blockquote className="mb-4 rounded-r-md border-l-4 border-tc-red bg-tc-surface px-4 py-3 text-tc-black italic">
+            <blockquote className="mb-4 rounded-r-md border-l-4 border-[#D71920] bg-[#F8FAFC] px-4 py-3 text-[#0B2D64] italic">
               {block.lines.map((line, lineIdx) => (
                 <p key={`${key}-q-${lineIdx}`}>
                   {renderInlineTokens(line, `${key}-q-${lineIdx}`)}
@@ -683,7 +683,7 @@ export function ArticleBodyRenderer({
           const datelinePrefix = datelineMatch?.[1] || datelineMatch?.[2];
           node = datelinePrefix ? (
             <p className="mb-[1.25rem] whitespace-pre-line last:mb-0">
-              <strong className="font-bold text-[#101010]">
+              <strong className="font-bold text-[#0B2D64]">
                 {datelinePrefix}
               </strong>{" "}
               {renderInlineTokens(datelineMatch?.[3] ?? "", key)}

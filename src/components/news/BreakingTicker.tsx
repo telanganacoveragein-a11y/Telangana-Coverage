@@ -54,7 +54,7 @@ function TickerItemNode({
       ) : (
         <span
           aria-hidden="true"
-          className="inline-flex h-8 w-12 shrink-0 items-center justify-center rounded-sm border border-red-200 bg-red-50 text-[#D71920]"
+          className="inline-flex h-8 w-12 shrink-0 items-center justify-center rounded-sm border border-white/30 bg-[#B01218] text-white"
         >
           <Flame className="h-4 w-4" />
         </span>
@@ -66,7 +66,7 @@ function TickerItemNode({
             "var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif",
           lineHeight: 1.35,
         }}
-        className="font-telugu-heading whitespace-nowrap pb-[0.05em] text-[19px] font-normal leading-[1.35] text-[#101010] transition-colors group-hover/ticker:text-[#D71920]"
+        className="font-telugu-heading whitespace-nowrap pb-[0.05em] text-[19px] font-normal leading-[1.35] text-white transition-colors group-hover/ticker:underline"
       >
         {item.text}
       </span>
@@ -74,7 +74,7 @@ function TickerItemNode({
   );
 
   const linkClass =
-    "group/ticker inline-flex shrink-0 items-center gap-3 rounded py-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]";
+    "group/ticker inline-flex shrink-0 items-center gap-3 rounded py-0.5 text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
   if (!item.href) {
     return <span className={linkClass}>{inner}</span>;
@@ -123,7 +123,7 @@ export function BreakingTicker({
   } as CSSProperties;
 
   return (
-    <div className="w-full max-w-full overflow-x-hidden border-y border-zinc-200 bg-white text-[#101010]">
+    <div className="w-full max-w-full overflow-x-hidden border-y border-[#B01218] bg-[#D71920] text-white">
       <section
         aria-label="Flash News"
         onMouseEnter={() => setIsHoverPaused(true)}
@@ -136,8 +136,8 @@ export function BreakingTicker({
         }}
         className="mx-auto flex h-[52px] w-full max-w-[72rem] items-center overflow-hidden px-3 sm:px-4"
       >
-        {/* Broadcast News Red Flash News Badge */}
-        <div className="flex h-full shrink-0 items-center gap-1.5 whitespace-nowrap bg-[#D71920] px-5 text-[13px] font-bold uppercase tracking-wide text-white">
+        {/* Dark Red Flash News Badge */}
+        <div className="flex h-full shrink-0 items-center gap-1.5 whitespace-nowrap bg-[#B01218] px-5 text-[13px] font-bold uppercase tracking-wide text-white">
           <Flame
             aria-hidden="true"
             className="h-4 w-4 shrink-0 text-white"
@@ -145,9 +145,9 @@ export function BreakingTicker({
           <span>FLASH NEWS</span>
         </div>
 
-        {/* Crisp White Scrolling Marquee Track */}
+        {/* High-Contrast Red Scrolling Marquee Track */}
         {hasMultiple ? (
-          <div className="tc-ticker-viewport relative flex h-full min-w-0 flex-1 items-center overflow-hidden bg-white px-4 no-scrollbar">
+          <div className="tc-ticker-viewport relative flex h-full min-w-0 flex-1 items-center overflow-hidden bg-[#D71920] px-4 no-scrollbar">
             <div
               className="tc-ticker-track animate-marquee flex w-max items-center hover:[animation-play-state:paused]"
               data-paused={isPaused ? "true" : "false"}
@@ -174,7 +174,7 @@ export function BreakingTicker({
             </div>
           </div>
         ) : (
-          <div className="flex h-full min-w-0 flex-1 items-center overflow-x-auto bg-white px-4 no-scrollbar">
+          <div className="flex h-full min-w-0 flex-1 items-center overflow-x-auto bg-[#D71920] px-4 no-scrollbar">
             <TickerItemNode item={items[0]} />
           </div>
         )}
@@ -191,7 +191,7 @@ export function BreakingTicker({
                 : "Pause flash news ticker"
             }
             title={isUserPaused ? "Play" : "Pause"}
-            className="flex h-full min-w-[40px] shrink-0 items-center justify-center border-l border-zinc-200 bg-zinc-50 px-3 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-[#101010] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#D71920]"
+            className="flex h-full min-w-[40px] shrink-0 items-center justify-center border border-white/30 bg-[#B01218] px-3 text-white transition-colors hover:bg-[#8F0E13] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
           >
             {isUserPaused ? (
               <Play className="h-3.5 w-3.5" aria-hidden="true" />

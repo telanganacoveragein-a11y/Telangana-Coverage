@@ -5,6 +5,7 @@ interface SectionHeaderProps {
   title: string;
   href?: string;
   viewAllLabel?: string;
+  variant?: "red" | "navy";
   className?: string;
 }
 
@@ -12,29 +13,25 @@ export function SectionHeader({
   title,
   href,
   viewAllLabel,
+  variant = "red",
   className,
 }: SectionHeaderProps) {
   return (
     <div
       className={cn(
-        "flex items-center justify-between border-b-2 border-tc-red pb-1.5",
+        "flex items-center justify-between rounded px-3 py-2 text-white",
+        variant === "navy" ? "bg-[#0B2D64]" : "bg-[#D71920]",
         className
       )}
     >
-      <div className="flex items-center gap-2">
-        <span
-          aria-hidden="true"
-          className="inline-block h-5 w-1 rounded-xs bg-tc-red"
-        />
-        <h2 className="text-base font-extrabold tracking-tight text-tc-black sm:text-lg">
-          {title}
-        </h2>
-      </div>
+      <h2 className="text-sm font-extrabold uppercase tracking-wider text-white sm:text-base">
+        {title}
+      </h2>
 
       {href && viewAllLabel && (
         <Link
           href={href}
-          className="shrink-0 text-xs font-bold text-tc-red transition-colors hover:text-tc-red-dark hover:underline"
+          className="shrink-0 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:text-[#FFD43B] hover:underline"
         >
           {viewAllLabel}
         </Link>

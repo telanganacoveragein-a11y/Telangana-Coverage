@@ -128,7 +128,7 @@ export default async function LocaleLayout({
   return (
     <div
       lang={locale}
-      className="min-h-screen flex flex-col bg-white text-[#101010] font-sans antialiased"
+      className="min-h-screen flex flex-col bg-white text-[#1E293B] font-sans antialiased"
     >
       <HtmlLangSync locale={locale} />
       <PortalStructuredData locale={locale} siteSettings={siteSettings} />

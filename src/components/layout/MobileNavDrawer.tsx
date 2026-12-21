@@ -100,8 +100,8 @@ export function MobileNavDrawer({
         aria-label="Open navigation menu"
         className={
           variant === "light"
-            ? "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded border border-zinc-300 bg-white text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#D71920] md:hidden"
-            : "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded border border-white/25 bg-tc-red-dark/70 text-tc-white transition-colors hover:bg-tc-red-dark focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white md:hidden"
+            ? "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded border border-[#CBD5E1] bg-white text-[#0B2D64] transition-colors hover:border-[#D71920] hover:text-[#D71920] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#D71920] md:hidden"
+            : "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded border border-white/25 bg-[#B01218] text-white transition-colors hover:bg-[#8F0E13] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white md:hidden"
         }
       >
         <Menu className="h-4 w-4" aria-hidden="true" />
@@ -124,9 +124,9 @@ export function MobileNavDrawer({
           />
 
           {/* Slide-out Panel */}
-          <div className="relative z-10 flex h-full w-[86vw] max-w-sm flex-col overflow-x-hidden overflow-y-auto bg-tc-white text-tc-black shadow-xl">
+          <div className="relative z-10 flex h-full w-[86vw] max-w-sm flex-col overflow-x-hidden overflow-y-auto bg-white text-[#0B2D64] shadow-xl">
             {/* Drawer Header */}
-            <div className="flex items-center justify-between border-b border-tc-border bg-tc-black px-4 py-3 text-tc-white">
+            <div className="flex items-center justify-between border-b border-[#07214A] bg-[#0B2D64] px-4 py-3 text-white">
               <div className="flex min-w-0 items-center gap-2.5">
                 <div className="shrink-0 rounded-sm bg-white px-2 py-1">
                   <Image
@@ -144,7 +144,7 @@ export function MobileNavDrawer({
                 type="button"
                 onClick={closeDrawer}
                 aria-label="Close menu"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded border border-zinc-700 text-zinc-200 transition-colors hover:bg-zinc-800 hover:text-tc-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded border border-white/25 text-white transition-colors hover:bg-[#07214A] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -166,12 +166,12 @@ export function MobileNavDrawer({
                   type="search"
                   name="q"
                   placeholder="Search news in Telugu..."
-                  className="min-w-0 flex-1 rounded-md border border-tc-border bg-tc-surface px-3 py-2 text-sm text-tc-black placeholder:text-zinc-500 focus:border-tc-red focus:bg-tc-white focus:outline-none"
+                  className="min-w-0 flex-1 rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0B2D64] placeholder:text-[#64748B] focus:border-[#0B2D64] focus:bg-white focus:outline-none"
                 />
                 <button
                   type="submit"
                   aria-label="Search"
-                  className="inline-flex h-9 shrink-0 items-center justify-center rounded-md bg-tc-red px-3 text-xs font-semibold text-tc-white transition-colors hover:bg-tc-red-dark"
+                  className="inline-flex h-9 shrink-0 items-center justify-center rounded-md bg-[#D71920] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#B01218]"
                 >
                   <Search className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -186,14 +186,14 @@ export function MobileNavDrawer({
                   <Link
                     href={`/${locale}`}
                     onClick={closeDrawer}
-                    className="rounded-md border border-tc-border bg-tc-white px-3 py-2 text-tc-black transition-colors hover:border-tc-red hover:text-tc-red"
+                    className="rounded-md border border-tc-border bg-tc-white px-3 py-2 text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
                   >
                     Home
                   </Link>
                   <Link
                     href={`/${locale}/news`}
                     onClick={closeDrawer}
-                    className="rounded-md border border-tc-border bg-tc-white px-3 py-2 text-tc-black transition-colors hover:border-tc-red hover:text-tc-red"
+                    className="rounded-md border border-tc-border bg-tc-white px-3 py-2 text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
                   >
                     Latest News
                   </Link>
@@ -208,14 +208,14 @@ export function MobileNavDrawer({
                   <Link
                     href={`/${locale}/videos`}
                     onClick={closeDrawer}
-                    className="rounded-md border border-tc-border bg-tc-white px-3 py-2 text-tc-black transition-colors hover:border-tc-red hover:text-tc-red"
+                    className="rounded-md border border-tc-border bg-tc-white px-3 py-2 text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
                   >
                     Videos
                   </Link>
                   <Link
                     href={`/${locale}/districts`}
                     onClick={closeDrawer}
-                    className="col-span-2 rounded-md border border-tc-border bg-tc-surface px-3 py-2 text-center text-tc-black transition-colors hover:border-tc-red hover:text-tc-red"
+                    className="col-span-2 rounded-md border border-tc-border bg-tc-surface px-3 py-2 text-center text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
                   >
                     All 33 Telangana Districts
                   </Link>
@@ -238,7 +238,7 @@ export function MobileNavDrawer({
                         key={cat.slug}
                         href={href}
                         onClick={closeDrawer}
-                        className="truncate rounded border border-tc-border bg-tc-white px-2.5 py-2 text-tc-black transition-colors hover:border-tc-red hover:text-tc-red"
+                        className="truncate rounded border border-tc-border bg-tc-white px-2.5 py-2 text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
                       >
                         {cat.name_en}
                       </Link>
@@ -294,14 +294,14 @@ export function MobileNavDrawer({
                 <div className="space-y-1.5 rounded-md border border-tc-border bg-tc-surface px-3 py-2.5 text-xs text-tc-ink-muted">
                   <a
                     href={`mailto:${resolvedEmail}`}
-                    className="flex items-center gap-2 font-medium text-tc-black hover:text-tc-red hover:underline"
+                    className="flex items-center gap-2 font-medium text-[#0B2D64] hover:text-tc-red hover:underline"
                   >
                     <Mail className="h-3.5 w-3.5 shrink-0 text-tc-red" aria-hidden="true" />
                     <span className="truncate">{resolvedEmail}</span>
                   </a>
                   <a
                     href={formatTelHref(resolvedPhone)}
-                    className="flex items-center gap-2 font-medium text-tc-black hover:text-tc-red hover:underline"
+                    className="flex items-center gap-2 font-medium text-[#0B2D64] hover:text-tc-red hover:underline"
                   >
                     <Phone className="h-3.5 w-3.5 shrink-0 text-tc-red" aria-hidden="true" />
                     <span>{resolvedPhone}</span>

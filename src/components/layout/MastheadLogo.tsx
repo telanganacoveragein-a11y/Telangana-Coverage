@@ -93,7 +93,7 @@ export function MastheadLogo({
         <span
           className={cn(
             "break-words text-base font-extrabold tracking-tight sm:text-2xl lg:text-[26px]",
-            isDarkTheme ? "text-white" : "text-[#101010]"
+            isDarkTheme ? "text-white" : "text-[#0B2D64]"
           )}
         >
           <span className="text-[#D71920]">TELANGANA</span> COVERAGE
@@ -102,7 +102,7 @@ export function MastheadLogo({
         <span
           className={cn(
             "break-words text-base font-extrabold tracking-tight sm:text-2xl lg:text-[26px]",
-            isDarkTheme ? "text-white" : "text-[#101010]"
+            isDarkTheme ? "text-white" : "text-[#0B2D64]"
           )}
         >
           {normalizedEn}
@@ -112,7 +112,7 @@ export function MastheadLogo({
       <span
         className={cn(
           "mt-0.5 truncate max-w-full text-[11px] font-semibold sm:text-xs",
-          isDarkTheme ? "text-zinc-300" : "text-zinc-600"
+          isDarkTheme ? "text-white/90" : "text-[#475569]"
         )}
       >
         Independent Digital News

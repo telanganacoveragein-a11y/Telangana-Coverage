@@ -64,14 +64,14 @@ export function ArticleCard({
     return (
       <article
         className={cn(
-          "group overflow-hidden rounded border border-zinc-200 bg-white transition-colors hover:border-zinc-300",
+          "group overflow-hidden rounded border border-[#E2E8F0] bg-white transition-colors hover:border-[#CBD5E1]",
           className
         )}
       >
         <Link href={href} prefetch={true} className="block">
           <div
             className={cn(
-              "relative aspect-video w-full overflow-hidden border-b border-tc-border",
+              "relative aspect-video w-full overflow-hidden border-b border-[#E2E8F0]",
               hasRealPhoto || (isVideoFeature && rawMediaUrl)
                 ? "bg-tc-surface"
                 : "bg-white"
@@ -97,7 +97,7 @@ export function ArticleCard({
               />
             )}
             {article.isBreaking && (
-              <span className="absolute left-3 top-3 rounded bg-tc-red px-2.5 py-0.5 text-xs font-bold uppercase text-tc-white">
+              <span className="absolute left-3 top-3 rounded bg-[#D71920] px-2.5 py-0.5 text-xs font-bold uppercase text-white">
                 BREAKING
               </span>
             )}
@@ -109,7 +109,7 @@ export function ArticleCard({
             <Link
               href={`/${article.locale}/categories/${categorySlug}`}
               lang="te"
-              className="rounded bg-tc-red/10 px-2 py-0.5 text-tc-red hover:bg-tc-red/20"
+              className="rounded bg-[#D71920] px-2 py-0.5 text-white transition-colors hover:bg-[#B01218]"
             >
               {categoryName}
             </Link>
@@ -117,28 +117,28 @@ export function ArticleCard({
               <Link
                 href={`/${article.locale}/districts/${article.district.slug}`}
                 lang="te"
-                className="rounded bg-tc-surface px-2 py-0.5 text-tc-ink-muted hover:text-tc-red"
+                className="rounded bg-[#F1F5F9] px-2 py-0.5 text-[#0B2D64] hover:text-[#D71920]"
               >
                 {districtName}
               </Link>
             )}
           </div>
 
-          <h1 lang="te" className="font-telugu font-telugu-heading mt-2 break-words pb-[0.1em] text-[20px] font-normal leading-[1.4] tracking-tight text-tc-black md:text-[22px]">
-            <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
+          <h1 lang="te" className="tc-card-headline font-telugu font-telugu-heading mt-2 break-words pb-[0.1em] text-[20px] font-normal leading-[1.4] tracking-tight text-[#0B2D64] md:text-[22px]">
+            <Link href={href} prefetch={true} className="transition-colors hover:text-[#D71920]">
               {article.title}
             </Link>
           </h1>
 
           {cleanExcerpt && (
-            <p lang="te" className="font-telugu mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-tc-ink-muted md:text-[15.5px]">
+            <p lang="te" className="font-telugu mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-[#1E293B] md:text-[15.5px]">
               {cleanExcerpt}
             </p>
           )}
 
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-tc-border/70 pt-2 text-xs text-zinc-600">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-2 text-xs text-[#475569]">
             <div className="flex min-w-0 flex-wrap items-center gap-2">
-              <span className="inline-flex min-w-0 items-center gap-1.5 font-semibold text-tc-ink-muted">
+              <span className="inline-flex min-w-0 items-center gap-1.5 font-semibold text-[#475569]">
                 <AuthorAvatar
                   name={reporterName}
                   avatarUrl={byline.avatarUrl}
@@ -152,7 +152,7 @@ export function ArticleCard({
                 {timestamp}
               </time>
               <span>•</span>
-              <span className="inline-flex shrink-0 items-center gap-1 tabular-nums text-zinc-500">
+              <span className="inline-flex shrink-0 items-center gap-1 tabular-nums text-[#475569]">
                 <Eye className="h-3 w-3" aria-hidden="true" />
                 <span>{formatViewsLabel(article.viewCount)}</span>
               </span>
@@ -175,7 +175,7 @@ export function ArticleCard({
     return (
       <article
         className={cn(
-          "group flex items-start gap-2.5 border-b border-tc-border py-2.5 last:border-b-0",
+          "group flex items-start gap-2.5 border-b border-[#E2E8F0] py-2.5 last:border-b-0",
           className
         )}
       >
@@ -184,7 +184,7 @@ export function ArticleCard({
             href={href}
             prefetch={true}
             className={cn(
-              "relative h-14 w-20 shrink-0 overflow-hidden rounded border border-tc-border",
+              "relative h-14 w-20 shrink-0 overflow-hidden rounded border border-[#E2E8F0]",
               hasRealPhoto || (isVideoFeature && rawMediaUrl)
                 ? "bg-tc-surface"
                 : "bg-white"
@@ -212,20 +212,20 @@ export function ArticleCard({
         )}
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-            <span lang="te" className="text-tc-red">{categoryName}</span>
+            <span lang="te" className="text-[#D71920]">{categoryName}</span>
             {districtName && (
               <>
-                <span className="text-zinc-400">•</span>
-                <span lang="te" className="text-tc-ink-muted">{districtName}</span>
+                <span className="text-[#94A3B8]">•</span>
+                <span lang="te" className="text-[#0B2D64]">{districtName}</span>
               </>
             )}
           </div>
-          <h3 lang="te" className="font-telugu font-telugu-heading mt-0.5 line-clamp-2 break-words pb-[0.12em] text-[16.5px] font-normal leading-[1.4] text-tc-black">
-            <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
+          <h3 lang="te" className="tc-card-headline font-telugu font-telugu-heading mt-0.5 line-clamp-2 break-words pb-[0.12em] text-[16.5px] font-normal leading-[1.4] text-[#0B2D64]">
+            <Link href={href} prefetch={true} className="transition-colors hover:text-[#D71920]">
               {article.title}
             </Link>
           </h3>
-          <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-500">
+          <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-[#475569]">
             <time dateTime={article.publishedAt} className="shrink-0">
               {timestamp}
             </time>
@@ -244,7 +244,7 @@ export function ArticleCard({
     return (
       <article
         className={cn(
-          "group flex flex-col overflow-hidden rounded border border-zinc-200 bg-white transition-colors hover:border-zinc-300",
+          "group flex flex-col overflow-hidden rounded border border-[#E2E8F0] bg-white transition-colors hover:border-[#CBD5E1]",
           className
         )}
       >
@@ -252,7 +252,7 @@ export function ArticleCard({
           href={href}
           prefetch={true}
           className={cn(
-            "relative aspect-video w-full overflow-hidden border-b border-zinc-200",
+            "relative aspect-video w-full overflow-hidden border-b border-[#E2E8F0]",
             hasRealPhoto || (isVideoFeature && rawMediaUrl)
               ? "bg-[#F4F4F5]"
               : "bg-white"
@@ -284,18 +284,18 @@ export function ArticleCard({
         </Link>
 
         <div className="flex flex-1 flex-col justify-between p-3 sm:p-4">
-          <h3 lang="te" className="font-telugu font-telugu-heading line-clamp-2 break-words pb-[0.1em] text-[20px] font-normal leading-[1.4] text-tc-black md:text-[22px]">
-            <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
+          <h3 lang="te" className="tc-card-headline font-telugu font-telugu-heading line-clamp-2 break-words pb-[0.1em] text-[20px] font-normal leading-[1.4] text-[#0B2D64] md:text-[22px]">
+            <Link href={href} prefetch={true} className="transition-colors hover:text-[#D71920]">
               {article.title}
             </Link>
           </h3>
 
-          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1.5 border-t border-tc-border/60 pt-2 text-[11px]">
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1.5 border-t border-[#E2E8F0] pt-2 text-[11px]">
             <div className="flex min-w-0 flex-wrap items-center gap-1.5 font-bold">
               <Link
                 href={`/${article.locale}/categories/${categorySlug}`}
                 lang="te"
-                className="rounded bg-tc-red/10 px-1.5 py-0.5 text-tc-red hover:bg-tc-red/20"
+                className="rounded bg-[#D71920] px-1.5 py-0.5 text-white transition-colors hover:bg-[#B01218]"
               >
                 {categoryName}
               </Link>
@@ -303,7 +303,7 @@ export function ArticleCard({
                 <Link
                   href={`/${article.locale}/districts/${article.district.slug}`}
                   lang="te"
-                  className="truncate rounded bg-tc-surface px-1.5 py-0.5 text-tc-ink-muted hover:text-tc-red"
+                  className="truncate rounded bg-[#F1F5F9] px-1.5 py-0.5 text-[#0B2D64] hover:text-[#D71920]"
                 >
                   {districtName}
                 </Link>
@@ -311,13 +311,13 @@ export function ArticleCard({
             </div>
             <time
               dateTime={article.publishedAt}
-              className="shrink-0 text-zinc-500"
+              className="shrink-0 text-[#475569]"
             >
               {timestamp}
             </time>
           </div>
 
-          <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-zinc-500">
+          <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-[#475569]">
             <div className="flex min-w-0 items-center gap-1.5">
               <AuthorAvatar
                 name={reporterName}
@@ -326,12 +326,12 @@ export function ArticleCard({
                 size="xs"
                 className="h-4 w-4 text-[8px]"
               />
-              <span className="truncate font-medium text-tc-ink-muted">
+              <span className="truncate font-medium text-[#475569]">
                 {reporterName}
               </span>
             </div>
             <span
-              className="inline-flex shrink-0 items-center gap-1 tabular-nums text-zinc-500"
+              className="inline-flex shrink-0 items-center gap-1 tabular-nums text-[#475569]"
               title={formatViewsLabel(article.viewCount)}
             >
               <Eye className="h-3 w-3" aria-hidden="true" />
@@ -347,7 +347,7 @@ export function ArticleCard({
   return (
     <article
       className={cn(
-        "group flex flex-row items-stretch overflow-hidden rounded border border-zinc-200 bg-white transition-colors hover:border-zinc-300",
+        "group flex flex-row items-stretch overflow-hidden rounded border border-[#E2E8F0] bg-white transition-colors hover:border-[#CBD5E1]",
         className
       )}
     >
@@ -355,7 +355,7 @@ export function ArticleCard({
         href={href}
         prefetch={true}
         className={cn(
-          "relative m-2 h-20 w-28 shrink-0 overflow-hidden rounded border border-tc-border sm:m-0 sm:h-auto sm:min-h-[112px] sm:w-44 sm:rounded-none sm:border-0 sm:border-r",
+          "relative m-2 h-20 w-28 shrink-0 overflow-hidden rounded border border-[#E2E8F0] sm:m-0 sm:h-auto sm:min-h-[112px] sm:w-44 sm:rounded-none sm:border-0 sm:border-r",
           hasRealPhoto || (isVideoFeature && rawMediaUrl)
             ? "bg-tc-surface"
             : "bg-white"
@@ -388,17 +388,17 @@ export function ArticleCard({
             <Link
               href={`/${article.locale}/categories/${categorySlug}`}
               lang="te"
-              className="text-tc-red hover:underline"
+              className="text-[#D71920] hover:underline"
             >
               {categoryName}
             </Link>
             {districtName && article.district && (
               <>
-                <span className="text-zinc-400">•</span>
+                <span className="text-[#94A3B8]">•</span>
                 <Link
                   href={`/${article.locale}/districts/${article.district.slug}`}
                   lang="te"
-                  className="text-tc-ink-muted hover:text-tc-red"
+                  className="text-[#0B2D64] hover:text-[#D71920]"
                 >
                   {districtName}
                 </Link>
@@ -406,22 +406,22 @@ export function ArticleCard({
             )}
           </div>
 
-          <h2 lang="te" className="font-telugu font-telugu-heading mt-1 line-clamp-2 break-words pb-[0.1em] text-[20px] font-normal leading-[1.4] text-tc-black md:text-[22px]">
-            <Link href={href} prefetch={true} className="transition-colors hover:text-tc-red">
+          <h2 lang="te" className="tc-card-headline font-telugu font-telugu-heading mt-1 line-clamp-2 break-words pb-[0.1em] text-[20px] font-normal leading-[1.4] text-[#0B2D64] md:text-[22px]">
+            <Link href={href} prefetch={true} className="transition-colors hover:text-[#D71920]">
               {article.title}
             </Link>
           </h2>
 
           {cleanExcerpt && (
-            <p lang="te" className="font-telugu mt-1.5 hidden line-clamp-2 text-[15px] leading-relaxed text-tc-ink-muted sm:block md:text-[15.5px]">
+            <p lang="te" className="font-telugu mt-1.5 hidden line-clamp-2 text-[15px] leading-relaxed text-[#1E293B] sm:block md:text-[15.5px]">
               {cleanExcerpt}
             </p>
           )}
         </div>
 
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-500">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#475569]">
           <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-            <span className="inline-flex min-w-0 items-center gap-1.5 font-medium text-tc-ink-muted">
+            <span className="inline-flex min-w-0 items-center gap-1.5 font-medium text-[#475569]">
               <AuthorAvatar
                 name={reporterName}
                 avatarUrl={byline.avatarUrl}
