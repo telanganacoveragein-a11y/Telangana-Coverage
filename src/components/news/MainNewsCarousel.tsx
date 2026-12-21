@@ -166,7 +166,7 @@ export function MainNewsCarousel({
                     tabIndex={isActiveSlide ? undefined : -1}
                     className="block focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
                   >
-                    <div className="relative aspect-video w-full overflow-hidden bg-[#07214A]">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#07214A] sm:aspect-[16/9]">
                       {(() => {
                         if (isVideo && rawUrl && !isFallback) {
                           return (
@@ -176,11 +176,11 @@ export function MainNewsCarousel({
                                 playsInline
                                 preload="metadata"
                                 src={rawUrl}
-                                className="h-full w-full object-cover"
+                                className="h-full w-full object-cover object-top"
                               />
                               <div
                                 aria-hidden="true"
-                                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent"
+                                className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-black/90 via-black/45 to-transparent"
                               />
                             </>
                           );
@@ -215,7 +215,7 @@ export function MainNewsCarousel({
                               />
                               <div
                                 aria-hidden="true"
-                                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent"
+                                className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-black/90 via-black/45 to-transparent"
                               />
                             </>
                           );
@@ -251,36 +251,39 @@ export function MainNewsCarousel({
                         );
                       })()}
 
-                      {/* Overlaid Meta + Headline + 2-Line Summary */}
-                      <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
-                        <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+                      {/* Top-Left Category & District Badges */}
+                      <div className="absolute left-3 top-3 z-10 flex items-center gap-1.5 text-[11px] font-bold">
+                        <span
+                          lang="te"
+                          className="rounded bg-[#D71920] px-2 py-0.5 text-white shadow-xs"
+                        >
+                          {slide.category?.name_te ||
+                            slide.category?.name_en ||
+                            "వార్తలు"}
+                        </span>
+                        {slide.district && (
                           <span
                             lang="te"
-                            className="rounded bg-[#D71920] px-2 py-0.5 text-white"
+                            className="rounded bg-[#0B2D64] px-2 py-0.5 text-white shadow-xs"
                           >
-                            {slide.category?.name_te ||
-                              slide.category?.name_en ||
-                              "వార్తలు"}
+                            {slide.district.name_te}
                           </span>
-                          {slide.district && (
-                            <span
-                              lang="te"
-                              className="rounded bg-[#0B2D64] px-2 py-0.5 text-white"
-                            >
-                              {slide.district.name_te}
-                            </span>
-                          )}
-                          <time
-                            dateTime={slide.publishedAt}
-                            className="ml-auto text-white"
-                          >
-                            {formatRelativeIstTime(slide.publishedAt, "en")}
-                          </time>
-                        </div>
+                        )}
+                      </div>
 
+                      {/* Top-Right Timestamp Pill */}
+                      <time
+                        dateTime={slide.publishedAt}
+                        className="absolute right-3 top-3 z-10 rounded bg-black/50 px-2 py-0.5 text-[12px] font-medium text-white"
+                      >
+                        {formatRelativeIstTime(slide.publishedAt, "en")}
+                      </time>
+
+                      {/* Bottom-Clamped Headline (max 2 lines) & Excerpt (max 1 line on sm+) */}
+                      <div className="absolute inset-x-0 bottom-0 z-10 p-3 sm:p-5">
                         <h1
                           lang="te"
-                          className="font-telugu font-telugu-heading mt-2 line-clamp-2 break-words pb-[0.12em] text-[1.75rem] font-normal leading-[1.38] tracking-tight text-white sm:text-[2.1rem] md:text-[2.4rem]"
+                          className="font-telugu font-telugu-heading line-clamp-2 break-words pb-[0.06em] text-[17px] font-normal leading-[1.3] tracking-tight text-white sm:text-[22px] md:text-[26px]"
                         >
                           {slide.title}
                         </h1>
@@ -288,7 +291,7 @@ export function MainNewsCarousel({
                         {slideExcerpt && (
                           <p
                             lang="te"
-                            className="font-telugu mt-1.5 hidden line-clamp-2 text-[16px] leading-[1.55] text-white sm:block md:text-[17px]"
+                            className="font-telugu mt-1 hidden text-[14.5px] leading-[1.4] text-white/90 sm:block sm:line-clamp-1 md:text-[15.5px]"
                           >
                             {slideExcerpt}
                           </p>
