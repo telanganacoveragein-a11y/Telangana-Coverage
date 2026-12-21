@@ -26,67 +26,67 @@ const PLACEMENT_DIMENSIONS: Record<
   }
 > = {
   header_banner: {
-    container: "min-h-[84px] w-full max-w-4xl md:min-h-[96px]",
+    container: "min-h-[60px] w-full max-w-4xl sm:min-h-[84px] md:min-h-[96px]",
     sizes: "(max-width: 768px) 100vw, 896px",
     layout: "horizontal",
     labelEn: "Top Leaderboard Slot (728×90)",
   },
   homepage_hero_top: {
-    container: "min-h-[84px] w-full md:min-h-[96px]",
+    container: "min-h-[60px] w-full sm:min-h-[84px] md:min-h-[96px]",
     sizes: "(max-width: 1280px) 100vw, 1200px",
     layout: "horizontal",
     labelEn: "Homepage Top Leaderboard (970×90)",
   },
   homepage_sidebar: {
-    container: "min-h-[220px] w-full",
+    container: "min-h-[112px] w-full sm:min-h-[220px]",
     sizes: "(max-width: 1024px) 100vw, 360px",
     layout: "card",
     labelEn: "Sidebar Ad Slot (300×250)",
   },
   homepage_in_feed: {
-    container: "min-h-[96px] w-full sm:min-h-[112px]",
+    container: "min-h-[64px] w-full sm:min-h-[112px]",
     sizes: "(max-width: 1024px) 100vw, 820px",
     layout: "horizontal",
     labelEn: "Homepage Mid-Feed Banner",
   },
   article_sidebar: {
-    container: "min-h-[220px] w-full",
+    container: "min-h-[112px] w-full sm:min-h-[220px]",
     sizes: "(max-width: 1024px) 100vw, 360px",
     layout: "card",
     labelEn: "Article Sidebar Ad Slot (300×250)",
   },
   article_in_content: {
-    container: "min-h-[104px] w-full",
+    container: "min-h-[64px] w-full sm:min-h-[104px]",
     sizes: "(max-width: 1024px) 100vw, 728px",
     layout: "horizontal",
     labelEn: "Article In-Content Ad Slot",
   },
   footer: {
-    container: "min-h-[88px] w-full",
+    container: "min-h-[64px] w-full sm:min-h-[88px]",
     sizes: "(max-width: 1280px) 100vw, 1200px",
     layout: "horizontal",
     labelEn: "Footer Leaderboard Banner",
   },
   sidebar_top: {
-    container: "min-h-[220px] w-full",
+    container: "min-h-[112px] w-full sm:min-h-[220px]",
     sizes: "(max-width: 1024px) 100vw, 360px",
     layout: "card",
     labelEn: "Sidebar Ad Slot (300×250)",
   },
   sidebar_bottom: {
-    container: "min-h-[220px] w-full",
+    container: "min-h-[112px] w-full sm:min-h-[220px]",
     sizes: "(max-width: 1024px) 100vw, 360px",
     layout: "card",
     labelEn: "Sidebar Sponsor Slot (300×250)",
   },
   in_article: {
-    container: "min-h-[104px] w-full",
+    container: "min-h-[64px] w-full sm:min-h-[104px]",
     sizes: "(max-width: 1024px) 100vw, 728px",
     layout: "horizontal",
     labelEn: "In-Article Sponsor Slot",
   },
   footer_banner: {
-    container: "min-h-[88px] w-full",
+    container: "min-h-[64px] w-full sm:min-h-[88px]",
     sizes: "(max-width: 1280px) 100vw, 1200px",
     layout: "horizontal",
     labelEn: "Footer Leaderboard Banner",
@@ -134,32 +134,32 @@ export async function AdSlot({
       >
         <div
           className={cn(
-            "flex h-full w-full justify-between gap-3 px-4 py-3.5 sm:px-5",
+            "flex h-full w-full justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-5 sm:py-4",
             isHorizontal
-              ? "flex-col items-start sm:flex-row sm:items-center"
-              : "flex-col items-center justify-center py-6 text-center"
+              ? "flex-row items-center"
+              : "flex-row items-center sm:flex-col sm:justify-center sm:py-6 sm:text-center"
           )}
         >
           <div
             className={cn(
               "min-w-0",
-              isHorizontal ? "space-y-1" : "space-y-1.5 text-center"
+              isHorizontal ? "space-y-0.5 sm:space-y-1" : "space-y-0.5 sm:space-y-1.5 sm:text-center"
             )}
           >
             <div
               className={cn(
-                "flex flex-wrap items-center gap-2",
-                !isHorizontal && "justify-center"
+                "flex flex-wrap items-center gap-1.5 sm:gap-2",
+                !isHorizontal && "sm:justify-center"
               )}
             >
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#475569]">
+              <span className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#475569] sm:text-[10px]">
                 ADVERTISEMENT
               </span>
-              <span className="text-[11px] text-[#475569]">
+              <span className="hidden text-[11px] text-[#475569] sm:inline">
                 ({spec.labelEn})
               </span>
             </div>
-            <p className="text-sm font-medium leading-snug text-[#0B2D64]">
+            <p className="line-clamp-1 text-xs font-medium leading-snug text-[#0B2D64] sm:line-clamp-none sm:text-sm">
               Advertise on Telangana Coverage • Reach Readers Across All 33
               Districts
             </p>
@@ -167,9 +167,10 @@ export async function AdSlot({
 
           <Link
             href={`/${locale}/contact`}
-            className="inline-flex shrink-0 items-center justify-center rounded border border-[#D71920] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#D71920] transition-colors hover:border-[#D71920] hover:bg-[#D71920] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]"
+            className="inline-flex shrink-0 items-center justify-center rounded border border-[#D71920] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#D71920] transition-colors hover:border-[#D71920] hover:bg-[#D71920] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920] sm:px-3.5 sm:py-1.5 sm:text-xs"
           >
-            Contact Ad Desk
+            <span className="sm:hidden">Ad Desk</span>
+            <span className="hidden sm:inline">Contact Ad Desk</span>
           </Link>
         </div>
       </aside>

@@ -197,23 +197,53 @@ h3.line-clamp-3 {
 .article-body,
 .tc-article-prose {
   font-family: var(--font-noto-sans-telugu), var(--font-mandali), var(--font-source-sans-3), sans-serif;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 500;
-  line-height: 1.78;
+  line-height: 1.8;
   letter-spacing: 0.005em;
   color: #0A0A0A;
   font-synthesis-weight: auto;
   -webkit-font-smoothing: auto;
 }
 
+@media (min-width: 640px) {
+  #article-body,
+  .article-body,
+  .tc-article-prose {
+    font-size: 19px;
+  }
+}
+
+@media (min-width: 768px) {
+  #article-body,
+  .article-body,
+  .tc-article-prose {
+    font-size: 20px;
+  }
+}
+
 .tc-article-prose[data-font-scale="sm"],
 #article-body[data-font-scale="sm"] {
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
 }
 
 .tc-article-prose[data-font-scale="md"],
 #article-body[data-font-scale="md"] {
-  font-size: 20px;
+  font-size: 18px;
+}
+
+@media (min-width: 640px) {
+  .tc-article-prose[data-font-scale="md"],
+  #article-body[data-font-scale="md"] {
+    font-size: 19px;
+  }
+}
+
+@media (min-width: 768px) {
+  .tc-article-prose[data-font-scale="md"],
+  #article-body[data-font-scale="md"] {
+    font-size: 20px;
+  }
 }
 
 .tc-article-prose[data-font-scale="lg"],
@@ -240,9 +270,17 @@ h3.line-clamp-3 {
 #article-body p,
 .article-body p,
 .tc-article-prose p {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.15rem;
   color: #0A0A0A;
   font-weight: 500;
+}
+
+@media (min-width: 640px) {
+  #article-body p,
+  .article-body p,
+  .tc-article-prose p {
+    margin-bottom: 1.25rem;
+  }
 }
 
 #article-body p:last-child,

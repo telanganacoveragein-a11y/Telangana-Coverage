@@ -101,7 +101,7 @@ export function ArticleReaderControls({
         className
       )}
     >
-      <span className="px-1.5 text-[11px] font-semibold text-[#475569]">
+      <span className="hidden px-1.5 text-[11px] font-semibold text-[#475569] sm:inline">
         Text:
       </span>
 

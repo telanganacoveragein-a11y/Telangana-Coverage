@@ -22,7 +22,7 @@ export function AuthorAttributionCard({
   const cleanBio = bio?.trim() || "";
 
   return (
-    <div className="mt-6 flex items-start gap-3.5 rounded-md border border-[#E2E8F0] bg-[#F1F5F9]/70 p-4">
+    <div className="mt-5 flex items-center gap-3 rounded-sm border border-[#E2E8F0] bg-[#F1F5F9]/70 p-3 sm:mt-6 sm:gap-3.5 sm:p-4">
       <AuthorAvatar
         name={name}
         avatarUrl={avatarUrl}

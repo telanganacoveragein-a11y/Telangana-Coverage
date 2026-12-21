@@ -181,26 +181,43 @@ export default async function ArticleDetailPage({
     caption: media.caption_te || media.caption_en,
   }));
 
+  const seenIds = new Set<string>([article.id]);
+  const dedupedDistrictArticles = districtArticles
+    .filter((item) => {
+      if (seenIds.has(item.id)) return false;
+      seenIds.add(item.id);
+      return true;
+    })
+    .slice(0, 4);
+
+  const dedupedRelatedArticles = relatedArticles
+    .filter((item) => {
+      if (seenIds.has(item.id)) return false;
+      seenIds.add(item.id);
+      return true;
+    })
+    .slice(0, 4);
+
   const continuousLatestPool = [
     ...(homepageData.leadStory ? [homepageData.leadStory] : []),
     ...homepageData.supportingStories,
     ...homepageData.latestStories,
   ];
-  const seenIds = new Set<string>([
-    article.id,
-    ...districtArticles.map((d) => d.id),
-  ]);
   const moreLatestNews = continuousLatestPool
     .filter((item) => {
       if (seenIds.has(item.id)) return false;
       seenIds.add(item.id);
       return true;
     })
-    .slice(0, 6);
+    .slice(0, 4);
 
   const trendingSidebarArticles = trendingArticles
-    .filter((item) => item.id !== article.id)
-    .slice(0, 5);
+    .filter((item) => {
+      if (seenIds.has(item.id)) return false;
+      seenIds.add(item.id);
+      return true;
+    })
+    .slice(0, 4);
 
   const shareSourceUrl =
     article.featuredImageUrl ||
@@ -317,7 +334,7 @@ export default async function ArticleDetailPage({
   };
 
   return (
-    <div className="mx-auto w-full max-w-[72rem] px-3 py-5 sm:px-4 sm:py-7">
+    <div className="mx-auto w-full max-w-[72rem] px-4 py-4 sm:px-6 sm:py-7 lg:px-4">
       <BreadcrumbJsonLd
         items={[
           { name: "Home", path: `/${locale}` },
@@ -391,7 +408,7 @@ export default async function ArticleDetailPage({
           <ArticleCopyProtection>
             <h1
               lang="te"
-              className="tc-card-headline font-telugu font-telugu-heading mt-3 break-words pb-[0.1em] text-[20px] font-normal leading-[1.4] tracking-tight text-[#0B2D64] md:text-[22px]"
+              className="tc-card-headline font-telugu font-telugu-heading mt-3 break-words pb-[0.1em] text-[22px] font-normal leading-[1.35] tracking-tight text-[#0B2D64] sm:text-[26px] md:text-[30px]"
             >
               {article.title}
             </h1>
@@ -473,8 +490,8 @@ export default async function ArticleDetailPage({
             )
           )}
 
-          {/* High-Visibility Top Share, Font Controls & Language Switcher Bar */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#E2E8F0] bg-[#F1F5F9] px-3.5 py-2.5">
+          {/* Single-Line Share & Font Utility Toolbar */}
+          <div className="mt-4 flex items-center justify-between gap-2 overflow-x-auto border-y border-[#E2E8F0] py-2 no-scrollbar">
             <ShareButtons
               title={article.title}
               subheadline={article.subtitle}
@@ -484,8 +501,9 @@ export default async function ArticleDetailPage({
               locale={locale}
               variant="bar"
               paperClip={paperClipData}
+              className="flex-nowrap"
             />
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="shrink-0">
               <ArticleReaderControls
                 targetId="article-body-content"
                 locale={locale}
@@ -530,45 +548,31 @@ export default async function ArticleDetailPage({
             locale={locale}
           />
 
-          {/* Bottom Share Bar */}
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#E2E8F0] bg-[#F1F5F9] px-3.5 py-2.5">
-            <ShareButtons
-              title={article.title}
-              subheadline={article.subtitle}
-              summary={shareSummary}
-              url={shareUrl}
-              whatsappChannelUrl={whatsappChannelUrl}
-              locale={locale}
-              variant="bar"
-              paperClip={paperClipData}
-            />
-          </div>
-
-          {/* WhatsApp Channel Follow Strip */}
+          {/* Single Clean WhatsApp Channel Follow Strip */}
           <a
             href={whatsappChannelUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-emerald-200 bg-emerald-50/70 px-4 py-3 transition-colors hover:border-emerald-300 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D]"
+            className="group mt-4 flex items-center justify-between gap-3 rounded-sm border border-emerald-200 bg-emerald-50/70 px-3 py-2.5 transition-colors hover:border-emerald-300 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D] sm:px-4 sm:py-3"
           >
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white">
-                <WhatsAppLineIcon className="h-5 w-5" />
+            <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white sm:h-9 sm:w-9">
+                <WhatsAppLineIcon className="h-4 w-4 sm:h-5 sm:w-5" />
               </span>
-              <p className="text-sm font-bold text-[#0B2D64]">
+              <p className="text-xs font-bold leading-snug text-[#0B2D64] sm:text-sm">
                 Follow Telangana Coverage on WhatsApp for instant district alerts
               </p>
             </div>
-            <span className="inline-flex shrink-0 items-center rounded bg-[#16A34A] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wide text-white transition-colors group-hover:bg-[#15803D]">
-              Join WhatsApp
+            <span className="inline-flex shrink-0 items-center rounded-sm bg-[#16A34A] px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wide text-white transition-colors group-hover:bg-[#15803D] sm:px-3.5 sm:text-xs">
+              Join
             </span>
           </a>
           </div>
 
-          {/* Continuous Reading Feed directly below the article */}
-          {(districtArticles.length > 0 || moreLatestNews.length > 0) && (
-            <section className="mt-8 space-y-8 border-t border-[#E2E8F0] pt-8 md:space-y-10">
-              {districtArticles.length > 0 && districtName && article.district && (
+          {/* Continuous Reading Feed directly below the article (deduplicated) */}
+          {(dedupedDistrictArticles.length > 0 || moreLatestNews.length > 0) && (
+            <section className="mt-6 space-y-6 border-t border-[#E2E8F0] pt-6 sm:mt-8 sm:space-y-8 sm:pt-8 md:space-y-10">
+              {dedupedDistrictArticles.length > 0 && districtName && article.district && (
                 <div className="space-y-3">
                   <SectionHeader
                     title={`MORE ${article.district.name_en.toUpperCase()} DISTRICT NEWS`}
@@ -576,7 +580,7 @@ export default async function ArticleDetailPage({
                     viewAllLabel="VIEW ALL"
                   />
                   <div className="space-y-2.5">
-                    {districtArticles.map((item) => (
+                    {dedupedDistrictArticles.map((item) => (
                       <ArticleCard
                         key={item.id}
                         article={item}
@@ -609,13 +613,13 @@ export default async function ArticleDetailPage({
           )}
         </article>
 
-        {/* Sidebar: Related & Same-District Articles */}
+        {/* Sidebar: Deduplicated Trending & Related Articles */}
         <aside className="min-w-0 space-y-5 sm:space-y-6 lg:col-span-4">
           <AdSlot placement="sidebar_top" locale={locale} />
 
-          <TrendingWidget articles={trendingSidebarArticles} locale={locale} />
+          <TrendingWidget articles={trendingSidebarArticles} locale={locale} maxItems={4} />
 
-          {relatedArticles.length > 0 && (
+          {dedupedRelatedArticles.length > 0 && (
             <section className="rounded-md border border-[#E2E8F0] bg-tc-white p-3.5">
               <SectionHeader
                 title="RELATED NEWS"
@@ -624,27 +628,7 @@ export default async function ArticleDetailPage({
                 className="mb-2"
               />
               <div>
-                {relatedArticles.map((item) => (
-                  <ArticleCard
-                    key={item.id}
-                    article={item}
-                    variant="compact"
-                  />
-                ))}
-              </div>
-            </section>
-          )}
-
-          {districtArticles.length > 0 && districtName && article.district && (
-            <section className="rounded-md border border-[#E2E8F0] bg-tc-white p-3.5">
-              <SectionHeader
-                title={`MORE FROM ${article.district.name_en.toUpperCase()}`}
-                href={`/${locale}/districts/${article.district.slug}`}
-                viewAllLabel="VIEW ALL"
-                className="mb-2"
-              />
-              <div>
-                {districtArticles.map((item) => (
+                {dedupedRelatedArticles.map((item) => (
                   <ArticleCard
                     key={item.id}
                     article={item}

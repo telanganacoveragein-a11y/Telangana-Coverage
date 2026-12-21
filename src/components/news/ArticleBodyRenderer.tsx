@@ -251,7 +251,7 @@ function renderMediaFigure(
 ): ReactNode {
   if (media.type === "video") {
     return (
-      <figure className="my-5 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F1F5F9]">
+      <figure className="my-5 overflow-hidden rounded-sm border border-[#E2E8F0] bg-[#F1F5F9]">
         {media.youtubeEmbedUrl ? (
           <div className="aspect-video w-full bg-[#0B2D64]">
             <iframe
@@ -290,7 +290,7 @@ function renderMediaFigure(
   const isFallback = isFallbackLogoUrl(media.url);
 
   return (
-    <figure className="my-5 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F8F9FA]">
+    <figure className="my-5 overflow-hidden rounded-sm border border-[#E2E8F0] bg-[#F8F9FA]">
       {isFallback ? (
         <div className="flex items-center justify-center bg-white p-6">
           <Image
@@ -310,7 +310,7 @@ function renderMediaFigure(
           height={800}
           unoptimized={isExternalHttpUrl(media.url)}
           sizes="(max-width: 1024px) 100vw, 66vw"
-          className="mx-auto h-auto max-h-[540px] w-full bg-[#F8F9FA] object-contain"
+          className="mx-auto h-auto max-h-[540px] w-full max-w-full rounded-sm bg-[#F8F9FA] object-contain"
         />
       )}
       {media.caption && (

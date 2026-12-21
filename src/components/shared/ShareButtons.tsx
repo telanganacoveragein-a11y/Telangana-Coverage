@@ -199,9 +199,11 @@ export function ShareButtons({
 
   const tileClass = cn(
     SOCIAL_TILE_BASE_CLASSES,
-    isCompact ? SOCIAL_TILE_SIZE_CLASSES.compact : SOCIAL_TILE_SIZE_CLASSES.bar
+    isCompact
+      ? SOCIAL_TILE_SIZE_CLASSES.compact
+      : "h-8 w-8 shrink-0 sm:h-[34px] sm:w-[34px]"
   );
-  const iconSizeClass = isCompact ? "h-3.5 w-3.5" : "h-[18px] w-[18px]";
+  const iconSizeClass = isCompact ? "h-3.5 w-3.5" : "h-4 w-4 sm:h-[18px] sm:w-[18px]";
 
   const labels = {
     whatsapp: "Share on WhatsApp",
@@ -222,7 +224,7 @@ export function ShareButtons({
       )}
     >
       {!isCompact && (
-        <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-[#475569]">
+        <span className="mr-0.5 hidden text-xs font-semibold uppercase tracking-wider text-[#475569] sm:inline">
           Share
         </span>
       )}
@@ -310,8 +312,10 @@ export function ShareButtons({
         <button
           type="button"
           onClick={handleCopyPostClick}
+          aria-label={copiedPost ? "Copied Post!" : "Copy WhatsApp Post"}
+          title={copiedPost ? "Copied Post!" : "Copy WhatsApp Post"}
           className={cn(
-            "inline-flex min-h-[34px] items-center gap-1.5 rounded border px-2.5 py-1 text-xs font-semibold transition-colors",
+            "inline-flex h-8 shrink-0 items-center gap-1.5 rounded border px-2 text-xs font-semibold transition-colors sm:min-h-[34px] sm:px-2.5 sm:py-1",
             copiedPost
               ? "border-emerald-600/40 bg-emerald-50 text-emerald-700"
               : "border-[#25D366]/40 bg-white text-[#128C7E] hover:border-[#25D366] hover:bg-[#25D366]/10"
@@ -322,7 +326,7 @@ export function ShareButtons({
           ) : (
             <Copy className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
           )}
-          <span>{copiedPost ? "Copied Post!" : "Copy WhatsApp Post"}</span>
+          <span className="hidden sm:inline">{copiedPost ? "Copied Post!" : "Copy WhatsApp Post"}</span>
         </button>
       )}
 
@@ -335,10 +339,12 @@ export function ShareButtons({
               e.stopPropagation();
               setPaperClipOpen(true);
             }}
-            className="inline-flex min-h-[34px] items-center gap-1.5 rounded border border-[#D71920]/40 bg-white px-2.5 py-1 text-xs font-semibold text-[#D71920] transition-colors hover:border-[#D71920] hover:bg-[#D71920]/10"
+            aria-label="Paper Clip"
+            title="Paper Clip"
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded border border-[#D71920]/40 bg-white px-2 text-xs font-semibold text-[#D71920] transition-colors hover:border-[#D71920] hover:bg-[#D71920]/10 sm:min-h-[34px] sm:px-2.5"
           >
             <Newspaper className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-            <span>Paper Clip</span>
+            <span className="hidden sm:inline">Paper Clip</span>
           </button>
 
           <PaperClipGeneratorModal

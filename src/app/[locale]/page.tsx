@@ -225,7 +225,7 @@ export default async function HomePage({
   );
 
   return (
-    <div className="mx-auto w-full max-w-[72rem] space-y-6 px-3 py-5 sm:space-y-8 sm:px-4 sm:py-7">
+    <div className="mx-auto w-full max-w-[72rem] space-y-5 px-3 py-4 sm:space-y-8 sm:px-4 sm:py-7">
       <h1 className="sr-only">
         Telangana Coverage — Latest Telangana Telugu News Across 33 Districts
       </h1>
@@ -233,9 +233,9 @@ export default async function HomePage({
       <AdSlot placement="homepage_hero_top" locale={locale} />
 
       {/* 2. Original Split-Hero Bento & Editorial 2-Column Grid (~68% Main / ~32% Sidebar) */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-8">
         {/* Left Main Editorial Column (lg:col-span-8) */}
-        <div className="min-w-0 space-y-6 sm:space-y-8 lg:col-span-8">
+        <div className="min-w-0 space-y-5 sm:space-y-8 lg:col-span-8">
           {/* MAIN NEWS Interactive Hero Carousel */}
           <MainNewsCarousel
             articles={heroSlides}
@@ -252,7 +252,7 @@ export default async function HomePage({
               viewAllLabel="VIEW ALL"
             />
             {latestGridStories.length > 0 ? (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+              <div className="flex flex-col divide-y divide-[#E2E8F0] gap-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:divide-y-0 lg:grid-cols-3">
                 {latestGridStories.map((story) => (
                   <ArticleCard
                     key={story.id}
@@ -309,7 +309,7 @@ export default async function HomePage({
             />
 
             {videos.length > 0 ? (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="-mx-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0">
                 {videos.map((video) => {
                   const embedUrl = getYouTubeEmbedUrl(
                     video.youtube_url || video.youtube_video_id
@@ -318,7 +318,7 @@ export default async function HomePage({
                   return (
                     <article
                       key={video.id}
-                      className="overflow-hidden rounded border border-[#E2E8F0] bg-white"
+                      className="w-[78vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded border border-[#E2E8F0] bg-white sm:w-auto sm:max-w-none"
                     >
                       <div className="aspect-video w-full bg-[#07214A]">
                         {embedUrl ? (
@@ -334,7 +334,7 @@ export default async function HomePage({
                       <div className="p-3 sm:p-4">
                         <h3
                           lang="te"
-                          className="tc-card-headline font-telugu font-telugu-heading line-clamp-2 pb-[0.1em] text-[20px] font-normal leading-[1.4] text-[#0B2D64] transition-colors hover:text-[#D71920] md:text-[22px]"
+                          className="tc-card-headline font-telugu font-telugu-heading line-clamp-2 pb-[0.1em] text-[16px] font-normal leading-[1.4] text-[#0B2D64] transition-colors hover:text-[#D71920] sm:text-[20px] md:text-[22px]"
                         >
                           {title}
                         </h3>
@@ -459,7 +459,7 @@ export default async function HomePage({
             viewAllHref={`/${locale}/categories/local-news`}
             viewAllLabel="VIEW ALL"
           />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="flex flex-col divide-y divide-[#E2E8F0] gap-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:divide-y-0 lg:grid-cols-4">
             {localNewsStories.map((story) => (
               <ArticleCard
                 key={story.id}

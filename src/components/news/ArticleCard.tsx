@@ -246,7 +246,7 @@ export function ArticleCard({
     return (
       <article
         className={cn(
-          "group flex flex-col overflow-hidden rounded border border-[#E2E8F0] bg-white transition-colors hover:border-[#CBD5E1]",
+          "group flex flex-row items-start gap-3 bg-white py-3 transition-colors sm:flex-col sm:items-stretch sm:gap-0 sm:overflow-hidden sm:rounded sm:border sm:border-[#E2E8F0] sm:py-0 sm:hover:border-[#CBD5E1]",
           className
         )}
       >
@@ -254,7 +254,7 @@ export function ArticleCard({
           href={href}
           prefetch={true}
           className={cn(
-            "relative aspect-video w-full overflow-hidden border-b border-[#E2E8F0]",
+            "relative aspect-[16/10] w-[116px] shrink-0 overflow-hidden rounded-sm border border-[#E2E8F0] sm:aspect-video sm:w-full sm:rounded-none sm:border-0 sm:border-b",
             hasRealPhoto || (isVideoFeature && rawMediaUrl)
               ? "bg-[#F1F5F9]"
               : "bg-white"
@@ -272,27 +272,49 @@ export function ArticleCard({
             <ResponsiveNewsImage
               src={featureThumbUrl}
               alt={article.title}
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 280px"
+              sizes="(max-width: 640px) 116px, (max-width: 1024px) 50vw, 280px"
               isFallback={isFallback}
-              paddedClassName="bg-white p-2.5 sm:p-4"
+              paddedClassName="bg-white p-2 sm:p-4"
               imageClassName="object-cover object-top transition-transform duration-300 group-hover:scale-105"
             />
           )}
           {article.isBreaking && (
-            <span className="absolute left-2 top-2 rounded bg-[#D71920] px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
+            <span className="absolute left-1.5 top-1.5 rounded bg-[#D71920] px-1.5 py-0.5 text-[9px] font-bold uppercase text-white sm:left-2 sm:top-2 sm:text-[10px]">
               BREAKING
             </span>
           )}
         </Link>
 
-        <div className="flex flex-1 flex-col justify-between p-3 sm:p-4">
-          <h3 lang="te" className="tc-card-headline font-telugu font-telugu-heading line-clamp-2 break-words pb-[0.1em] text-[20px] font-normal leading-[1.4] text-[#0B2D64] md:text-[22px]">
+        <div className="flex min-w-0 flex-1 flex-col justify-between p-0 sm:p-4">
+          <div className="mb-1 flex flex-wrap items-center gap-1.5 text-[10.5px] font-bold sm:hidden">
+            <Link
+              href={`/${article.locale}/categories/${categorySlug}`}
+              lang="te"
+              className="text-[#D71920] hover:underline"
+            >
+              {categoryName}
+            </Link>
+            {districtName && article.district && (
+              <>
+                <span className="text-[#94A3B8]">•</span>
+                <Link
+                  href={`/${article.locale}/districts/${article.district.slug}`}
+                  lang="te"
+                  className="truncate text-[#0B2D64] hover:text-[#D71920]"
+                >
+                  {districtName}
+                </Link>
+              </>
+            )}
+          </div>
+
+          <h3 lang="te" className="tc-card-headline font-telugu font-telugu-heading line-clamp-2 break-words pb-[0.1em] text-[16px] font-normal leading-[1.4] text-[#0B2D64] sm:text-[20px] md:text-[22px]">
             <Link href={href} prefetch={true} className="transition-colors hover:text-[#D71920]">
               {article.title}
             </Link>
           </h3>
 
-          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1.5 border-t border-[#E2E8F0] pt-2 text-[11px]">
+          <div className="mt-2.5 hidden flex-wrap items-center justify-between gap-1.5 border-t border-[#E2E8F0] pt-2 text-[11px] sm:flex">
             <div className="flex min-w-0 flex-wrap items-center gap-1.5 font-bold">
               <Link
                 href={`/${article.locale}/categories/${categorySlug}`}
@@ -327,11 +349,18 @@ export function ArticleCard({
                 avatarUrl={byline.avatarUrl}
                 initials={byline.initials}
                 size="xs"
-                className="h-4 w-4 text-[8px]"
+                className="hidden h-4 w-4 text-[8px] sm:inline-flex"
               />
-              <span className="truncate font-medium text-[#475569]">
+              <span className="hidden truncate font-medium text-[#475569] sm:inline">
                 {reporterName}
               </span>
+              <time
+                dateTime={article.publishedAt}
+                className="inline-flex shrink-0 items-center gap-1 text-[#475569] sm:hidden"
+              >
+                <Clock className="h-3 w-3 shrink-0 text-[#64748B]" aria-hidden="true" />
+                <span>{timestamp}</span>
+              </time>
             </div>
             <span
               className="inline-flex shrink-0 items-center gap-1 tabular-nums text-[#475569]"

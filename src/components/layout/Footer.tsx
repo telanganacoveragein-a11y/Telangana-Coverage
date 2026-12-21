@@ -94,13 +94,13 @@ export async function Footer({ locale, categories }: FooterProps) {
     <footer className="mt-12 border-t-4 border-[#D71920] bg-[#07214A] text-white">
       {/* Visible Footer Leaderboard Ad Slot */}
       <div className="border-b border-white/15 bg-[#0B2D64]">
-        <div className="mx-auto w-full max-w-[72rem] px-3 py-5 sm:px-4">
+        <div className="mx-auto w-full max-w-[72rem] px-3 py-3 sm:px-4 sm:py-5">
           <AdSlot placement="footer_banner" locale={locale} />
         </div>
       </div>
 
       {/* 4-Column Brand Navy Broadsheet Footer Grid */}
-      <div className="mx-auto grid w-full max-w-[72rem] grid-cols-1 gap-8 px-3 py-10 sm:px-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid w-full max-w-[72rem] grid-cols-1 gap-6 px-3 pb-5 pt-8 sm:px-4 sm:pb-6 sm:pt-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         {/* Column 1: Brand Identity, Mission, Contact & Advertise With Us CTA */}
         <div className="space-y-4">
           <Link
@@ -307,8 +307,8 @@ export async function Footer({ locale, categories }: FooterProps) {
 
       {/* Bottom Legal, Staff, Social & Scroll-to-Top Bar */}
       <div className="border-t border-[#A00D24] bg-[#C8102E] text-white">
-        <div className="mx-auto flex w-full max-w-[72rem] flex-col items-center justify-between gap-3 px-3 py-4 text-xs text-white sm:px-4 lg:flex-row">
-          <p className="text-center text-white lg:text-left">
+        <div className="mx-auto flex w-full max-w-[72rem] flex-col items-center justify-between gap-2 px-4 py-3 text-center text-[12px] text-white sm:flex-row sm:text-left lg:gap-3">
+          <p className="text-center text-white sm:text-left">
             © {currentYear} Telangana Coverage. All rights reserved.
           </p>
 
@@ -363,21 +363,20 @@ export async function Footer({ locale, categories }: FooterProps) {
             </Link>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex flex-nowrap items-center justify-center gap-2">
             <a
               href={whatsappChannelUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded bg-[#16A34A] px-2.5 py-1.5 text-[11px] font-bold text-white transition-colors hover:bg-[#15803D]"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded bg-[#16A34A] px-2.5 py-1.5 text-[11px] font-bold text-white transition-colors hover:bg-[#15803D]"
             >
               <WhatsAppLineIcon className="h-3.5 w-3.5 shrink-0" />
-              <span>Join WhatsApp</span>
+              <span className="hidden sm:inline">Join WhatsApp</span>
             </a>
             <SocialIconBar
               links={siteSettings.social}
               locale={locale}
-              variant="dark"
-              size="compact"
+              variant="topbar"
             />
             <ScrollToTopButton locale={locale} />
           </div>
