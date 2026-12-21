@@ -1,4 +1,4 @@
-import { SquarePen } from "lucide-react";
+import { Megaphone, SquarePen } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { DistrictBar } from "@/components/layout/DistrictBar";
@@ -69,81 +69,82 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
   return (
     <>
       {/* Top Utility Bar (#0B2D64 Brand Navy) */}
-      <div className="w-full max-w-full overflow-x-hidden border-b border-[#07214A] bg-[#0B2D64] text-white">
-        <div className="mx-auto flex h-10 w-full max-w-[72rem] items-center justify-between gap-3 px-3 sm:px-4">
+      <div className="w-full max-w-full overflow-x-hidden border-b border-white/10 bg-[#0B2D64] text-white">
+        <div className="mx-auto flex h-10 w-full max-w-[72rem] items-center gap-2 px-3 sm:gap-3 sm:px-4">
           {/* LEFT: Fixed Date & Edition */}
-          <div className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap text-xs text-white md:flex">
-            <span className="font-medium">{istDate}</span>
-            <span className="text-white/60">•</span>
-            <span className="font-medium">
-              33 Districts • Telangana State Edition
-            </span>
+          <div className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap text-[12px] font-medium text-white/85 md:flex">
+            <span>{istDate}</span>
+            <span aria-hidden="true" className="text-white/45">•</span>
+            <span>33 Districts • Telangana State Edition</span>
           </div>
+          <span
+            aria-hidden="true"
+            className="hidden h-3.5 w-px shrink-0 bg-white/20 md:block"
+          />
 
-          {/* MIDDLE: Scrolling Issue CTA + Fixed News Red Button */}
-          <div className="flex min-w-0 flex-1 items-center gap-3 overflow-hidden">
-            <div className="min-w-0 flex-1 overflow-hidden">
-              <div className="animate-tc-marquee items-center">
-                <span
-                  lang="te"
-                  className="whitespace-nowrap px-4 text-[15px] font-medium leading-none text-white"
-                >
-                  📢 మీ ప్రాంతంలో సమస్యలు ఉన్నాయా? తెలంగాణ కవరేజ్ దృష్టికి
-                  తీసుకురండి! •
-                </span>
-                <span
-                  lang="te"
-                  aria-hidden="true"
-                  className="whitespace-nowrap px-4 text-[15px] font-medium leading-none text-white"
-                >
-                  📢 మీ ప్రాంతంలో సమస్యలు ఉన్నాయా? తెలంగాణ కవరేజ్ దృష్టికి
-                  తీసుకురండి! •
-                </span>
-                <span
-                  lang="te"
-                  aria-hidden="true"
-                  className="whitespace-nowrap px-4 text-[15px] font-medium leading-none text-white"
-                >
-                  📢 మీ ప్రాంతంలో సమస్యలు ఉన్నాయా? తెలంగాణ కవరేజ్ దృష్టికి
-                  తీసుకురండి! •
-                </span>
-                <span
-                  lang="te"
-                  aria-hidden="true"
-                  className="whitespace-nowrap px-4 text-[15px] font-medium leading-none text-white"
-                >
-                  📢 మీ ప్రాంతంలో సమస్యలు ఉన్నాయా? తెలంగాణ కవరేజ్ దృష్టికి
-                  తీసుకురండి! •
-                </span>
-              </div>
+          {/* MIDDLE: Smooth Edge-Faded Marquee + Fixed News Red Pill CTA */}
+          <div className="relative flex h-full min-w-0 flex-1 items-center overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_24px,black_calc(100%-24px),transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_24px,black_calc(100%-24px),transparent)]">
+            <div className="animate-tc-marquee flex items-center hover:[animation-play-state:paused]">
+              {[0, 1, 2, 3].map((idx) => (
+                <div key={idx} className="flex shrink-0 items-center">
+                  <Link
+                    href={`/${locale}/issues`}
+                    lang="te"
+                    tabIndex={idx === 0 ? undefined : -1}
+                    aria-hidden={idx === 0 ? undefined : true}
+                    className="inline-flex items-center gap-2 whitespace-nowrap px-3 text-[13.5px] font-normal leading-none tracking-[0.01em] text-white/95 transition-colors [font-synthesis:none] hover:text-[#FFD43B]"
+                  >
+                    <Megaphone
+                      className="h-3.5 w-3.5 shrink-0 -rotate-6 text-[#FFD43B]"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      మీ ప్రాంతంలో సమస్యలు ఉన్నాయా? తెలంగాణ కవరేజ్ దృష్టికి తీసుకురండి!
+                    </span>
+                  </Link>
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFD43B]/75"
+                  />
+                </div>
+              ))}
             </div>
-
-            <Link
-              href={`/${locale}/issues`}
-              lang="te"
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded bg-[#D71920] px-2.5 py-1.5 text-[13.5px] font-bold leading-none text-white transition-colors hover:bg-[#B01218]"
-            >
-              <SquarePen className="h-[13px] w-[13px] shrink-0" aria-hidden="true" />
-              <span>సమస్య నమోదు</span>
-            </Link>
           </div>
 
-          {/* RIGHT: Fixed WhatsApp & Social Icons */}
+          <Link
+            href={`/${locale}/issues`}
+            lang="te"
+            className="inline-flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-gradient-to-b from-[#E62229] to-[#BE1218] px-3 text-white shadow-[0_1px_2px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all duration-150 hover:from-[#F22B32] hover:to-[#A80E14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD43B] sm:px-3.5"
+          >
+            <SquarePen
+              className="h-3.5 w-3.5 shrink-0 text-[#FFD43B]"
+              aria-hidden="true"
+            />
+            <span className="text-[13.5px] font-normal leading-none tracking-[0.01em] [font-synthesis:none]">
+              సమస్య నమోదు
+            </span>
+          </Link>
+
+          {/* RIGHT: Fixed WhatsApp Pill & Uniform Social Icons */}
           <div className="flex shrink-0 items-center gap-2">
             <a
               href={whatsappChannelUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded bg-[#16A34A] px-2.5 py-1 text-[11px] font-bold text-white transition-colors hover:bg-[#15803D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              aria-label="Join WhatsApp"
+              className="inline-flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 bg-gradient-to-b from-[#1DB954] to-[#15803D] px-2.5 text-[12px] font-semibold text-white shadow-[0_1px_2px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.18)] transition-all duration-150 hover:from-[#22C55E] hover:to-[#166534] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD43B] sm:px-3"
             >
               <WhatsAppLineIcon className="h-3.5 w-3.5 shrink-0" />
               <span className="hidden sm:inline">Join WhatsApp</span>
             </a>
+            <span
+              aria-hidden="true"
+              className="hidden h-3.5 w-px shrink-0 bg-white/20 lg:block"
+            />
             <SocialIconBar
               links={siteSettings.social}
               locale={locale}
-              variant="dark"
-              size="compact"
+              variant="topbar"
               className="hidden lg:flex"
             />
           </div>

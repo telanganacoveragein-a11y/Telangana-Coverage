@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils/cn";
 interface SocialIconBarProps {
   links: SiteSocialLinks;
   locale: Locale;
-  variant?: "light" | "dark";
+  variant?: "light" | "dark" | "topbar";
   size?: "bar" | "compact";
   className?: string;
 }
@@ -66,18 +66,25 @@ export function SocialIconBar({
   size = "bar",
   className,
 }: SocialIconBarProps) {
-  const tileClass = cn(
-    variant === "dark"
-      ? "inline-flex items-center justify-center rounded border border-white/25 bg-[#0B2D64] text-white transition-colors hover:border-[#D71920] hover:bg-[#D71920] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-      : SOCIAL_TILE_BASE_CLASSES,
-    size === "compact"
-      ? SOCIAL_TILE_SIZE_CLASSES.compact
-      : SOCIAL_TILE_SIZE_CLASSES.bar
-  );
+  const tileClass =
+    variant === "topbar"
+      ? "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/5 text-white/90 transition-colors hover:border-[#D71920] hover:bg-[#D71920] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD43B]"
+      : cn(
+          variant === "dark"
+            ? "inline-flex items-center justify-center rounded border border-white/25 bg-[#0B2D64] text-white transition-colors hover:border-[#D71920] hover:bg-[#D71920] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+            : SOCIAL_TILE_BASE_CLASSES,
+          size === "compact"
+            ? SOCIAL_TILE_SIZE_CLASSES.compact
+            : SOCIAL_TILE_SIZE_CLASSES.bar
+        );
 
   return (
     <div
-      className={cn("flex flex-wrap items-center gap-1.5", className)}
+      className={cn(
+        "flex items-center gap-1.5",
+        variant === "topbar" ? "shrink-0 flex-nowrap" : "flex-wrap",
+        className
+      )}
       aria-label="Social media links"
     >
       {SOCIAL_ITEMS.map((item) => {
