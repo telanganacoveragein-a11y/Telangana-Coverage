@@ -105,19 +105,11 @@ h2[lang="te"],
 h3[lang="te"],
 h4[lang="te"],
 :is(h1, h2, h3, h4) [lang="te"],
-.tc-card-headline {
-  font-family: var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif;
-  font-weight: 400;
-  -webkit-text-stroke: 0;
-  letter-spacing: 0.005em;
-  line-height: 1.4;
-  padding-bottom: 0.1em;
-}
-
+.tc-card-headline,
 .tc-ticker-track {
   font-family: var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif;
-  font-weight: 700;
-  font-synthesis: weight style;
+  font-weight: 400;
+  font-synthesis-weight: none;
   -webkit-text-stroke: 0;
   letter-spacing: 0.005em;
   line-height: 1.4;

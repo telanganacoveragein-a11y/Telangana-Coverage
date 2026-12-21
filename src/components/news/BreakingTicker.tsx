@@ -64,10 +64,11 @@ function TickerItemNode({
         style={{
           fontFamily:
             "var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif",
-          lineHeight: 1.35,
-          fontWeight: 700,
+          lineHeight: 1.4,
+          fontWeight: 400,
+          fontSynthesisWeight: "none",
         }}
-        className="font-telugu-heading whitespace-nowrap pb-[0.05em] text-[19px] font-bold leading-[1.35] text-white transition-colors group-hover/ticker:underline"
+        className="font-telugu-heading whitespace-nowrap pb-[0.05em] text-[19px] font-normal leading-[1.4] tracking-[0.01em] text-white antialiased [font-synthesis:none] transition-colors group-hover/ticker:underline"
       >
         {item.text}
       </span>
@@ -75,7 +76,7 @@ function TickerItemNode({
   );
 
   const linkClass =
-    "group/ticker inline-flex shrink-0 items-center gap-3 rounded py-0.5 font-bold text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+    "group/ticker inline-flex shrink-0 items-center gap-3 rounded py-0.5 font-normal text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
   if (!item.href) {
     return <span className={linkClass}>{inner}</span>;
@@ -129,7 +130,7 @@ export function BreakingTicker({
         className="tc-ticker-container mx-auto flex h-[52px] w-full max-w-[72rem] items-center overflow-hidden px-3 sm:px-4"
       >
         {/* Dark Red Breaking News Badge */}
-        <div className="flex h-full shrink-0 items-center gap-1.5 whitespace-nowrap bg-[#B01218] px-5 text-[13px] font-bold uppercase tracking-wide text-white">
+        <div className="flex h-full shrink-0 items-center gap-1.5 whitespace-nowrap bg-[#B01218] px-5 text-[13px] font-semibold uppercase tracking-[0.05em] text-white antialiased">
           <Flame
             aria-hidden="true"
             className="h-4 w-4 shrink-0 text-white"
