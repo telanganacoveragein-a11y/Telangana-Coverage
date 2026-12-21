@@ -7,7 +7,10 @@ import { ScrollToTopButton } from "@/components/shared/ScrollToTopButton";
 import { WhatsAppLineIcon } from "@/components/shared/social-icons";
 import { SocialIconBar } from "@/components/shared/SocialIconBar";
 import { WhatsAppChannelBanner } from "@/components/shared/WhatsAppChannelBanner";
-import { getPaginatedArticles } from "@/data/articles";
+import {
+  getRecentFooterArticles,
+  type RecentFooterArticle,
+} from "@/data/articles";
 import {
   DEFAULT_PUBLIC_SETTINGS,
   getPublicSiteSettings,
@@ -49,20 +52,14 @@ export async function Footer({ locale, categories }: FooterProps) {
   const currentYear = new Date().getFullYear();
   let siteSettings: PublicSiteSettings = DEFAULT_PUBLIC_SETTINGS;
   let resolvedCategories: Category[] = categories ?? [];
-  let recentResult: Awaited<ReturnType<typeof getPaginatedArticles>> = {
-    articles: [],
-    totalCount: 0,
-    page: 1,
-    pageSize: 4,
-    totalPages: 1,
-  };
+  let recentPosts: RecentFooterArticle[] = [];
 
   try {
-    [siteSettings, resolvedCategories, recentResult] =
+    [siteSettings, resolvedCategories, recentPosts] =
       await Promise.all([
         getPublicSiteSettings(),
         categories ? Promise.resolve(categories) : getActiveCategories(),
-        getPaginatedArticles({ locale, page: 1, pageSize: 4 }),
+        getRecentFooterArticles(locale, 4),
       ]);
   } catch (error) {
     console.error("[Footer] Failed to load footer data:", error);
@@ -73,7 +70,6 @@ export async function Footer({ locale, categories }: FooterProps) {
       ? resolvedCategories
       : DEFAULT_ACTIVE_CATEGORIES
   ).slice(0, 12);
-  const recentPosts = recentResult.articles.slice(0, 4);
 
   const whatsappChannelUrl =
     siteSettings.whatsappChannelUrl || DEFAULT_WHATSAPP_CHANNEL_URL;

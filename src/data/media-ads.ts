@@ -114,38 +114,37 @@ const fetchActiveLiveStreamCached = unstable_cache(
   { revalidate: 60, tags: [CACHE_TAGS.mediaAds] }
 );
 
-const fetchActiveAdByPlacementCached = unstable_cache(
-  async (placement: AdPlacement): Promise<Advertisement | null> => {
+const fetchAllActiveAdsCached = unstable_cache(
+  async (): Promise<Advertisement[]> => {
     try {
       const supabase = createPublicClient();
       const nowIso = new Date().toISOString();
-      const placements = PLACEMENT_ALIASES[placement] ?? [placement];
 
       const { data, error } = await supabase
         .from("advertisements")
         .select(AD_SELECT)
-        .in("placement", placements)
         .eq("is_active", true)
         .or(`starts_at.is.null,starts_at.lte.${nowIso}`)
         .or(`ends_at.is.null,ends_at.gte.${nowIso}`)
         .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
+        .limit(50);
 
       if (error || !data) {
-        if (error) console.error("[media-ads] fetchActiveAdByPlacementCached error:", error.message);
-        return null;
+        if (error) console.error("[media-ads] fetchAllActiveAdsCached error:", error.message);
+        return [];
       }
 
-      return data as Advertisement;
+      return data as Advertisement[];
     } catch (error) {
-      console.error("[media-ads] fetchActiveAdByPlacementCached exception:", error);
-      return null;
+      console.error("[media-ads] fetchAllActiveAdsCached exception:", error);
+      return [];
     }
   },
-  ["public-active-ad"],
+  ["public-all-active-ads"],
   { revalidate: 60, tags: [CACHE_TAGS.mediaAds] }
 );
+
+const getAllActiveAds = cache(fetchAllActiveAdsCached);
 
 export const getActiveBreakingNews = cache(async (limit = 10) =>
   fetchBreakingNewsCached(limit)
@@ -228,6 +227,11 @@ export const getPaginatedVideos = cache(
 
 export const getActiveLiveStream = cache(fetchActiveLiveStreamCached);
 
-export const getActiveAdByPlacement = cache(async (placement: AdPlacement) =>
-  fetchActiveAdByPlacementCached(placement)
+export const getActiveAdByPlacement = cache(
+  async (placement: AdPlacement): Promise<Advertisement | null> => {
+    const placements = PLACEMENT_ALIASES[placement] ?? [placement];
+    const placementSet = new Set<string>(placements);
+    const activeAds = await getAllActiveAds();
+    return activeAds.find((ad) => placementSet.has(ad.placement)) ?? null;
+  }
 );

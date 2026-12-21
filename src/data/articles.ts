@@ -206,8 +206,10 @@ function pickSingle<T>(value: T | T[] | null | undefined): T | null {
 }
 
 async function fetchPublicAuthorsMap(
-  rows: RawArticleRow[]
+  rows: RawArticleRow[],
+  options: { includeBio?: boolean } = {}
 ): Promise<Map<string, ArticleAuthorInfo>> {
+  const { includeBio = true } = options;
   const map = new Map<string, ArticleAuthorInfo>();
   const authorIds = Array.from(
     new Set(
@@ -226,24 +228,26 @@ async function fetchPublicAuthorsMap(
   try {
     if (isServiceRoleConfigured()) {
       const adminClient = createAdminClient();
+      const selectCols = includeBio
+        ? "id, full_name, full_name_te, designation, avatar_url, role, bio, assigned_district_id"
+        : "id, full_name, full_name_te, designation, avatar_url, role, assigned_district_id";
+      const fallbackCols = includeBio
+        ? "id, full_name, full_name_te, avatar_url, role, bio, assigned_district_id"
+        : "id, full_name, full_name_te, avatar_url, role, assigned_district_id";
       const { data, error } = await adminClient
         .from("profiles")
-        .select(
-          "id, full_name, full_name_te, designation, avatar_url, role, bio, assigned_district_id"
-        )
+        .select(selectCols)
         .in("id", authorIds);
       if (!error && data) {
-        rawProfiles = data as RawPublicAuthorRow[];
+        rawProfiles = data as unknown as RawPublicAuthorRow[];
       } else if (error) {
         // Fallback when profiles.designation migration has not run yet
         const { data: fallbackData } = await adminClient
           .from("profiles")
-          .select(
-            "id, full_name, full_name_te, avatar_url, role, bio, assigned_district_id"
-          )
+          .select(fallbackCols)
           .in("id", authorIds);
         if (fallbackData) {
-          rawProfiles = fallbackData as RawPublicAuthorRow[];
+          rawProfiles = fallbackData as unknown as RawPublicAuthorRow[];
         }
       }
     } else {
@@ -386,7 +390,7 @@ const fetchHomepageDataCached = unstable_cache(
         .lte("published_at", nowIso)
         .eq("article_translations.locale", locale)
         .order("published_at", { ascending: false, nullsFirst: false })
-        .limit(60);
+        .limit(44);
 
       if (error || !data) {
         if (error) console.error("[articles] fetchHomepageDataCached error:", error.message);
@@ -394,7 +398,7 @@ const fetchHomepageDataCached = unstable_cache(
       }
 
       const rawRows = data as unknown as RawArticleRow[];
-      const authorsMap = await fetchPublicAuthorsMap(rawRows);
+      const authorsMap = await fetchPublicAuthorsMap(rawRows, { includeBio: false });
       const mapped = rawRows
         .map((row) => mapRawArticle(row, locale, authorsMap))
         .filter((item): item is PublishedArticle => item !== null);
@@ -507,7 +511,7 @@ const fetchTrendingArticlesCached = unstable_cache(
       }
 
       const rawRows = data as unknown as RawArticleRow[];
-      const authorsMap = await fetchPublicAuthorsMap(rawRows);
+      const authorsMap = await fetchPublicAuthorsMap(rawRows, { includeBio: false });
       return rawRows
         .map((row) => mapRawArticle(row, locale, authorsMap))
         .filter((item): item is PublishedArticle => item !== null);
@@ -523,6 +527,102 @@ const fetchTrendingArticlesCached = unstable_cache(
 export const getTrendingArticles = cache(
   async (locale: Locale, limit = 5): Promise<PublishedArticle[]> =>
     fetchTrendingArticlesCached(locale, limit)
+);
+
+export interface RecentFooterArticle {
+  id: string;
+  slug: string;
+  locale: Locale;
+  title: string;
+  featuredImageUrl: string | null;
+  isFallbackImage: boolean;
+  publishedAt: string;
+}
+
+const fetchRecentFooterArticlesCached = unstable_cache(
+  async (locale: Locale, limit: number): Promise<RecentFooterArticle[]> => {
+    try {
+      const supabase = createPublicClient();
+      const nowIso = new Date().toISOString();
+
+      const { data, error } = await supabase
+        .from("articles")
+        .select(
+          `
+          id,
+          slug,
+          featured_image_url,
+          published_at,
+          created_at,
+          article_translations!inner (
+            locale,
+            slug,
+            title
+          )
+        `
+        )
+        .eq("status", "published")
+        .lte("published_at", nowIso)
+        .eq("article_translations.locale", locale)
+        .order("published_at", { ascending: false, nullsFirst: false })
+        .limit(limit);
+
+      if (error || !data) {
+        if (error) {
+          console.error(
+            "[articles] fetchRecentFooterArticlesCached error:",
+            error.message
+          );
+        }
+        return [];
+      }
+
+      const items: RecentFooterArticle[] = [];
+      for (const row of data as unknown as Array<{
+        id: string;
+        slug: string;
+        featured_image_url: string | null;
+        published_at: string | null;
+        created_at: string;
+        article_translations: Array<{
+          locale: string;
+          slug: string | null;
+          title: string;
+        }> | null;
+      }>) {
+        const trans = row.article_translations?.find((t) => t.locale === locale);
+        const title = trans?.title?.trim();
+        if (!title) continue;
+        const featuredImageUrl = row.featured_image_url?.trim() || null;
+        items.push({
+          id: row.id,
+          slug: trans?.slug || row.slug,
+          locale,
+          title,
+          featuredImageUrl,
+          isFallbackImage:
+            !featuredImageUrl || isFallbackLogoUrl(featuredImageUrl),
+          publishedAt:
+            row.published_at || row.created_at || new Date().toISOString(),
+        });
+      }
+
+      return items;
+    } catch (error) {
+      console.error(
+        "[articles] fetchRecentFooterArticlesCached exception:",
+        error
+      );
+      return [];
+    }
+  },
+  ["public-recent-footer-articles"],
+  { revalidate: 60, tags: [CACHE_TAGS.articles] }
+);
+
+export const getRecentFooterArticles = cache(
+  async (locale: Locale, limit = 4): Promise<RecentFooterArticle[]> =>
+    fetchRecentFooterArticlesCached(locale, limit)
 );
 
 function sanitizePostgrestSearch(raw: string): string {

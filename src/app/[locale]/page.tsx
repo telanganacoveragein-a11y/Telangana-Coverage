@@ -35,7 +35,7 @@ import {
 import { getYouTubeEmbedUrl } from "@/lib/utils/youtube";
 import type { LiveStream, Video } from "@/types/database";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const EMPTY_HOMEPAGE_DATA: HomepageData = {
   leadStory: null,
