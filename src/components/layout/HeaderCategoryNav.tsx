@@ -1,5 +1,6 @@
 "use client";
 
+import { Home } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/i18n/config";
@@ -45,10 +46,12 @@ export function HeaderCategoryNav({
           aria-current={isHomeActive ? "page" : undefined}
           className={cn(
             baseItemClass,
+            "gap-1.5",
             isHomeActive ? activeItemClass : inactiveItemClass
           )}
         >
-          HOME
+          <Home className="hidden h-4 w-4 shrink-0 sm:inline-block" aria-hidden="true" />
+          <span>HOME</span>
         </Link>
 
         {categories.map((category) => {

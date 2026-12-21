@@ -1,7 +1,8 @@
-import { Eye } from "lucide-react";
+import { BellRing, ChevronRight, Clock, Eye, TrendingUp } from "lucide-react";
 import Link from "next/link";
 import type { PublishedArticle } from "@/data/articles";
 import { ResponsiveNewsImage } from "@/components/shared/ResponsiveNewsImage";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/utils/cn";
 import { formatRelativeIstTime } from "@/lib/utils/date";
@@ -49,23 +50,19 @@ export function TrendingWidget({
       )}
     >
       {/* Solid Red / Brand Navy Header Bar */}
-      <div
-        className={cn(
-          "flex items-center justify-between px-3 py-2 text-white",
-          headerVariant === "navy" ? "bg-[#0B2D64]" : "bg-[#D71920]"
-        )}
-      >
-        <h2 className="text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
-          {resolvedTitle}
-        </h2>
-        <Link
-          href={resolvedHref}
-          prefetch={true}
-          className="shrink-0 text-[11px] font-bold uppercase tracking-wide text-white transition-colors hover:text-[#FFD43B] hover:underline"
-        >
-          VIEW ALL
-        </Link>
-      </div>
+      <SectionHeader
+        title={resolvedTitle}
+        variant={headerVariant === "navy" ? "bar-navy" : "bar-red"}
+        icon={
+          headerVariant === "navy" ? (
+            <BellRing className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+          ) : (
+            <TrendingUp className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+          )
+        }
+        viewAllHref={resolvedHref}
+        viewAllLabel="VIEW ALL"
+      />
 
       {/* Compact Horizontal Rows: 96x64px Thumbnail Left + 2-Line Headline Right */}
       <ol className="divide-y divide-[#E2E8F0]">
@@ -136,16 +133,30 @@ export function TrendingWidget({
                 <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
                   <span lang="te" className="font-bold text-[#D71920]">{categoryName}</span>
                   <span className="text-[#94A3B8]">•</span>
-                  <time dateTime={article.publishedAt} className="text-[#475569]">
-                    {timestamp}
+                  <time
+                    dateTime={article.publishedAt}
+                    className="inline-flex shrink-0 items-center gap-1 text-[#475569]"
+                  >
+                    <Clock className="h-3.5 w-3.5 shrink-0 text-[#64748B]" aria-hidden="true" />
+                    <span>{timestamp}</span>
                   </time>
                   <span className="text-[#94A3B8]">•</span>
                   <span className="inline-flex items-center gap-1 tabular-nums text-[#475569]">
-                    <Eye className="h-3 w-3" aria-hidden="true" />
+                    <Eye className="h-3.5 w-3.5 shrink-0 text-[#64748B]" aria-hidden="true" />
                     <span>{formatViewsLabel(article.viewCount)}</span>
                   </span>
                 </div>
               </div>
+
+              <Link
+                href={href}
+                prefetch={true}
+                aria-hidden="true"
+                tabIndex={-1}
+                className="shrink-0 self-center text-[#94A3B8] transition-colors group-hover:text-[#D71920]"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </li>
           );
         })}

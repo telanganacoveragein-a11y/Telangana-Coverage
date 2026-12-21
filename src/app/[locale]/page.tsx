@@ -1,7 +1,8 @@
+import { MapPin, Newspaper, PlayCircle, Radio, Zap } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SectionHeader } from "@/components/home/SectionHeader";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ArticleCard } from "@/components/news/ArticleCard";
 import { MainNewsCarousel } from "@/components/news/MainNewsCarousel";
 import { TrendingWidget } from "@/components/news/TrendingWidget";
@@ -245,7 +246,9 @@ export default async function HomePage({
           <section className="space-y-3.5">
             <SectionHeader
               title="LATEST"
-              href={`/${locale}/news`}
+              variant="red"
+              icon={<Zap className="h-4 w-4" strokeWidth={2} aria-hidden="true" />}
+              viewAllHref={`/${locale}/news`}
               viewAllLabel="VIEW ALL"
             />
             {latestGridStories.length > 0 ? (
@@ -273,7 +276,9 @@ export default async function HomePage({
             <section className="space-y-3">
               <SectionHeader
                 title="TELANGANA STATE NEWS"
-                href={`/${locale}/categories/telangana`}
+                variant="red"
+                icon={<Newspaper className="h-4 w-4" strokeWidth={2} aria-hidden="true" />}
+                viewAllHref={`/${locale}/categories/telangana`}
                 viewAllLabel="VIEW ALL"
               />
               <div className="space-y-3">
@@ -297,7 +302,9 @@ export default async function HomePage({
           <section className="space-y-3">
             <SectionHeader
               title="LATEST VIDEO NEWS"
-              href={`/${locale}/videos`}
+              variant="red"
+              icon={<PlayCircle className="h-4 w-4" strokeWidth={2} aria-hidden="true" />}
+              viewAllHref={`/${locale}/videos`}
               viewAllLabel="VIEW ALL"
             />
 
@@ -357,20 +364,23 @@ export default async function HomePage({
             id="live-tv"
             className="overflow-hidden rounded border border-[#07214A] bg-[#07214A] text-white"
           >
-            <div className="flex items-center justify-between bg-[#D71920] px-3 py-2 text-white">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-white animate-pulse" />
-                <h2 className="text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
-                  LIVE TV
-                </h2>
-              </div>
-              <Link
-                href={`/${locale}/live`}
-                className="rounded border border-white/30 bg-[#B01218] px-2 py-0.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#8F0E13]"
-              >
-                {liveEmbedUrl ? "LIVE" : "WATCH"}
-              </Link>
-            </div>
+            <SectionHeader
+              title="LIVE TV"
+              variant="bar-red"
+              icon={<Radio className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />}
+              rightSlot={
+                <Link
+                  href={`/${locale}/live`}
+                  className="inline-flex items-center gap-1.5 rounded border border-white/30 bg-[#B01218] px-2 py-0.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#8F0E13]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 rounded-full bg-white animate-pulse"
+                  />
+                  <span>{liveEmbedUrl ? "LIVE" : "WATCH"}</span>
+                </Link>
+              }
+            />
 
             {liveEmbedUrl && liveStream ? (
               <div>
@@ -444,9 +454,10 @@ export default async function HomePage({
         <section className="space-y-4 border-t border-[#E2E8F0] pt-8">
           <SectionHeader
             title="LOCAL NEWS"
-            href={`/${locale}/categories/local-news`}
-            viewAllLabel="VIEW ALL"
             variant="navy"
+            icon={<MapPin className="h-4 w-4" strokeWidth={2} aria-hidden="true" />}
+            viewAllHref={`/${locale}/categories/local-news`}
+            viewAllLabel="VIEW ALL"
           />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {localNewsStories.map((story) => (
@@ -474,9 +485,10 @@ export default async function HomePage({
                 >
                   <SectionHeader
                     title={label.en.toUpperCase()}
-                    href={`/${locale}/categories/${catSlug}`}
+                    variant="bar-navy"
+                    icon={<Newspaper className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />}
+                    viewAllHref={`/${locale}/categories/${catSlug}`}
                     viewAllLabel="VIEW ALL"
-                    variant="navy"
                     className="rounded-none"
                   />
                   <div className="px-3.5 py-1">

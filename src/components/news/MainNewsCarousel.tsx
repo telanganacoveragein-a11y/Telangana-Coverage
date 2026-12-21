@@ -1,9 +1,10 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Newspaper } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type FocusEvent, type KeyboardEvent } from "react";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import type { PublishedArticle } from "@/data/articles";
 import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/utils/cn";
@@ -100,32 +101,33 @@ export function MainNewsCarousel({
       )}
     >
       {/* Carousel Header Bar */}
-      <div className="flex items-center justify-between rounded bg-[#D71920] px-3 py-2 text-white">
-        <h2 className="text-sm font-extrabold uppercase tracking-wider text-white sm:text-base">
-          MAIN NEWS
-        </h2>
-
-        {slides.length > 1 && (
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={goPrev}
-              aria-label="Previous slide"
-              className="inline-flex h-8 w-8 items-center justify-center rounded border border-white/30 bg-[#B01218] text-white transition-colors hover:bg-[#8F0E13] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white sm:h-7 sm:w-7"
-            >
-              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={goNext}
-              aria-label="Next slide"
-              className="inline-flex h-8 w-8 items-center justify-center rounded border border-white/30 bg-[#B01218] text-white transition-colors hover:bg-[#8F0E13] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white sm:h-7 sm:w-7"
-            >
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-        )}
-      </div>
+      <SectionHeader
+        title="MAIN NEWS"
+        variant="red"
+        icon={<Newspaper className="h-4 w-4" strokeWidth={2} aria-hidden="true" />}
+        rightSlot={
+          slides.length > 1 ? (
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Previous slide"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[#CBD5E1] bg-white text-[#0B2D64] transition-colors hover:border-[#D71920] hover:bg-[#D71920] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#D71920] sm:h-7 sm:w-7"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Next slide"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[#CBD5E1] bg-white text-[#0B2D64] transition-colors hover:border-[#D71920] hover:bg-[#D71920] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#D71920] sm:h-7 sm:w-7"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          ) : undefined
+        }
+      />
 
       {/* Main Feature Frame */}
       {slides.length > 0 ? (

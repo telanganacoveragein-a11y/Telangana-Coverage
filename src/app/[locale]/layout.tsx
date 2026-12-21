@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { BreakingTicker } from "@/components/news/BreakingTicker";
 import { HtmlLangSync } from "@/components/seo/HtmlLangSync";
 import { PortalStructuredData } from "@/components/seo/PortalStructuredData";
+import { ScrollToTopButton } from "@/components/ui/ScrollToTopButton";
 import { getActiveBreakingNews, type BreakingTickerItem } from "@/data/breaking-news";
 import {
   DEFAULT_PUBLIC_SETTINGS,
@@ -136,6 +137,7 @@ export default async function LocaleLayout({
       <BreakingTicker items={breakingItems} locale={locale} />
       <main className="flex-1">{children}</main>
       <Footer locale={locale} categories={categories} />
+      <ScrollToTopButton />
     </div>
   );
 }

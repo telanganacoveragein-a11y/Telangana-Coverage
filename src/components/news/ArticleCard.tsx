@@ -1,4 +1,4 @@
-import { Eye } from "lucide-react";
+import { Clock, Eye } from "lucide-react";
 import Link from "next/link";
 import type { PublishedArticle } from "@/data/articles";
 import { AuthorAvatar } from "@/components/shared/AuthorAvatar";
@@ -148,12 +148,13 @@ export function ArticleCard({
                 <span className="truncate">{reporterName}</span>
               </span>
               <span>•</span>
-              <time dateTime={article.publishedAt} className="shrink-0">
-                {timestamp}
+              <time dateTime={article.publishedAt} className="inline-flex shrink-0 items-center gap-1">
+                <Clock className="h-3.5 w-3.5 shrink-0 text-[#64748B]" aria-hidden="true" />
+                <span>{timestamp}</span>
               </time>
               <span>•</span>
               <span className="inline-flex shrink-0 items-center gap-1 tabular-nums text-[#475569]">
-                <Eye className="h-3 w-3" aria-hidden="true" />
+                <Eye className="h-3.5 w-3.5 shrink-0 text-[#64748B]" aria-hidden="true" />
                 <span>{formatViewsLabel(article.viewCount)}</span>
               </span>
             </div>
@@ -226,12 +227,13 @@ export function ArticleCard({
             </Link>
           </h3>
           <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-[#475569]">
-            <time dateTime={article.publishedAt} className="shrink-0">
-              {timestamp}
+            <time dateTime={article.publishedAt} className="inline-flex shrink-0 items-center gap-1">
+              <Clock className="h-3.5 w-3.5 shrink-0 text-[#64748B]" aria-hidden="true" />
+              <span>{timestamp}</span>
             </time>
             <span>•</span>
             <span className="inline-flex shrink-0 items-center gap-1 tabular-nums">
-              <Eye className="h-3 w-3" aria-hidden="true" />
+              <Eye className="h-3.5 w-3.5 shrink-0 text-[#64748B]" aria-hidden="true" />
               <span>{formatViewsLabel(article.viewCount)}</span>
             </span>
           </div>
@@ -311,9 +313,10 @@ export function ArticleCard({
             </div>
             <time
               dateTime={article.publishedAt}
-              className="shrink-0 text-[#475569]"
+              className="inline-flex shrink-0 items-center gap-1 text-[#475569]"
             >
-              {timestamp}
+              <Clock className="h-3.5 w-3.5 shrink-0 text-[#64748B]" aria-hidden="true" />
+              <span>{timestamp}</span>
             </time>
           </div>
 
@@ -431,12 +434,13 @@ export function ArticleCard({
               <span className="truncate">{reporterName}</span>
             </span>
             <span>•</span>
-            <time dateTime={article.publishedAt} className="shrink-0">
-              {timestamp}
+            <time dateTime={article.publishedAt} className="inline-flex shrink-0 items-center gap-1">
+              <Clock className="h-3.5 w-3.5 shrink-0 text-[#64748B]" aria-hidden="true" />
+              <span>{timestamp}</span>
             </time>
             <span>•</span>
             <span className="inline-flex shrink-0 items-center gap-1 tabular-nums">
-              <Eye className="h-3 w-3" aria-hidden="true" />
+              <Eye className="h-3.5 w-3.5 shrink-0 text-[#64748B]" aria-hidden="true" />
               <span>{formatViewsLabel(article.viewCount)}</span>
             </span>
           </div>
