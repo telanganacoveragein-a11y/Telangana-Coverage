@@ -1,5 +1,6 @@
 import type { User } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import type { Profile } from "@/types/database";
 
@@ -8,40 +9,46 @@ export interface AuthenticatedProfile {
   profile: Profile;
 }
 
+const PROFILE_COLUMNS =
+  "id, email, full_name, full_name_te, designation, role, avatar_url, bio, phone, assigned_district_id, is_active, created_at, updated_at";
+
 /**
  * Fetch the authenticated Supabase user and matching public.profiles record.
+ * Cached per request via React cache() so layouts and pages share a single auth lookup.
  * Returns null if unauthenticated or profile lookup fails.
  */
-export async function getCurrentProfile(): Promise<AuthenticatedProfile | null> {
-  try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
+export const getCurrentProfile = cache(
+  async (): Promise<AuthenticatedProfile | null> => {
+    try {
+      const supabase = await createClient();
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
 
-    if (userError || !user) {
+      if (userError || !user) {
+        return null;
+      }
+
+      const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select(PROFILE_COLUMNS)
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (profileError || !profile) {
+        return null;
+      }
+
+      return {
+        user,
+        profile: profile as Profile,
+      };
+    } catch {
       return null;
     }
-
-    const { data: profile, error: profileError } = await supabase
-      .from("profiles")
-      .select("*")
-      .eq("id", user.id)
-      .maybeSingle();
-
-    if (profileError || !profile) {
-      return null;
-    }
-
-    return {
-      user,
-      profile: profile as Profile,
-    };
-  } catch {
-    return null;
   }
-}
+);
 
 /**
  * Enforce active editorial owner access on /admin/* server routes.

@@ -1,10 +1,12 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { cache } from "react";
 
 /**
- * Create a server-side Supabase client bound to Next.js request cookies.
+ * Create a request-scoped server-side Supabase client bound to Next.js request cookies.
+ * Wrapped in React cache() so layout, page, and query helpers share one client per request.
  */
-export async function createClient() {
+export const createClient = cache(async () => {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
@@ -28,9 +30,9 @@ export async function createClient() {
           });
         } catch {
           // Called from a Server Component where setting cookies is a no-op;
-          // middleware handles refreshing the session cookie.
+          // proxy handles refreshing the session cookie.
         }
       },
     },
   });
-}
+});

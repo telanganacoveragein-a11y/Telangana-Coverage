@@ -42,6 +42,18 @@ export interface AdminArticleSummary {
   enComplete: boolean;
 }
 
+export interface AdminDashboardQueueItem {
+  id: string;
+  slug: string;
+  status: ArticleStatus;
+  submittedAt: string | null;
+  categoryName: string;
+  districtName: string | null;
+  reporterName: string;
+  titleTe: string;
+  titleEn: string;
+}
+
 export interface AdminAuditEntry {
   id: string;
   action: string;
@@ -183,6 +195,36 @@ function mapAdminArticleSummary(row: RawAdminArticleRow): AdminArticleSummary {
   };
 }
 
+const ADMIN_DASHBOARD_QUEUE_SELECT = `
+  id,
+  slug,
+  status,
+  submitted_at,
+  category:categories!articles_category_id_fkey ( name_en ),
+  district:districts!articles_district_id_fkey ( name_en ),
+  author:profiles!articles_author_id_fkey ( full_name ),
+  article_translations ( locale, title )
+`;
+
+const ADMIN_NEWS_LIST_SELECT = `
+  id,
+  slug,
+  status,
+  is_lead,
+  is_supporting,
+  is_breaking,
+  is_featured,
+  view_count,
+  submitted_at,
+  published_at,
+  scheduled_for,
+  updated_at,
+  category:categories!articles_category_id_fkey ( name_en ),
+  district:districts!articles_district_id_fkey ( name_en ),
+  author:profiles!articles_author_id_fkey ( full_name, email ),
+  article_translations ( locale, title, subtitle, summary )
+`;
+
 const ADMIN_SUMMARY_SELECT = `
   id,
   slug,
@@ -202,9 +244,12 @@ const ADMIN_SUMMARY_SELECT = `
   article_translations ( locale, title, subtitle, summary, content )
 `;
 
+const MEDIA_ITEM_COLUMNS =
+  "id, article_id, uploader_id, file_name, storage_path, public_url, mime_type, size_bytes, width, height, alt_text_en, alt_text_te, caption_en, caption_te, created_at";
+
 export async function getAdminDashboardData(): Promise<{
   metrics: AdminDashboardMetrics;
-  pendingQueue: AdminArticleSummary[];
+  pendingQueue: AdminDashboardQueueItem[];
   recentAuditLogs: AdminAuditEntry[];
 }> {
   const emptyMetrics: AdminDashboardMetrics = {
@@ -255,10 +300,15 @@ export async function getAdminDashboardData(): Promise<{
         .select("id", { count: "exact", head: true })
         .eq("status", "published")
         .gte("published_at", istStartIso),
-      supabase.from("articles").select("view_count"),
       supabase
         .from("articles")
-        .select(ADMIN_SUMMARY_SELECT)
+        .select("view_count")
+        .gt("view_count", 0)
+        .order("view_count", { ascending: false })
+        .limit(500),
+      supabase
+        .from("articles")
+        .select(ADMIN_DASHBOARD_QUEUE_SELECT)
         .in("status", ["pending_review", "changes_requested"])
         .order("submitted_at", { ascending: false, nullsFirst: false })
         .limit(6),
@@ -300,9 +350,33 @@ export async function getAdminDashboardData(): Promise<{
       (viewsRes.data as Array<{ view_count: number }> | null) ?? []
     ).reduce((sum, row) => sum + (row.view_count || 0), 0);
 
-    const pendingQueue = (
-      (queueRes.data as unknown as RawAdminArticleRow[] | null) ?? []
-    ).map(mapAdminArticleSummary);
+    const pendingQueue: AdminDashboardQueueItem[] = (
+      (queueRes.data as unknown as Array<{
+        id: string;
+        slug: string;
+        status: ArticleStatus;
+        submitted_at: string | null;
+        category: { name_en: string } | Array<{ name_en: string }> | null;
+        district: { name_en: string } | Array<{ name_en: string }> | null;
+        author: { full_name: string } | Array<{ full_name: string }> | null;
+        article_translations: Array<{
+          locale: string;
+          title: string | null;
+        }> | null;
+      }> | null) ?? []
+    ).map((row) => ({
+      id: row.id,
+      slug: row.slug,
+      status: row.status,
+      submittedAt: row.submitted_at,
+      categoryName: pickSingle(row.category)?.name_en ?? "Uncategorized",
+      districtName: pickSingle(row.district)?.name_en ?? null,
+      reporterName: pickSingle(row.author)?.full_name ?? "Editorial Desk",
+      titleTe:
+        row.article_translations?.find((t) => t.locale === "te")?.title ?? "",
+      titleEn:
+        row.article_translations?.find((t) => t.locale === "en")?.title ?? "",
+    }));
 
     const recentAuditLogs: AdminAuditEntry[] = (
       (auditRes.data as unknown as Array<{
@@ -352,7 +426,8 @@ export async function getAdminApprovalQueue(): Promise<AdminArticleSummary[]> {
       .from("articles")
       .select(ADMIN_SUMMARY_SELECT)
       .in("status", ["pending_review", "changes_requested"])
-      .order("submitted_at", { ascending: false, nullsFirst: false });
+      .order("submitted_at", { ascending: false, nullsFirst: false })
+      .limit(50);
 
     if (error || !data) {
       if (error) console.error("[admin/getAdminApprovalQueue] Query error:", error);
@@ -373,8 +448,9 @@ export async function getAdminNewsList(
     const supabase = await createClient();
     let query = supabase
       .from("articles")
-      .select(ADMIN_SUMMARY_SELECT)
-      .order("updated_at", { ascending: false });
+      .select(ADMIN_NEWS_LIST_SELECT)
+      .order("updated_at", { ascending: false })
+      .limit(100);
 
     if (statusFilter && statusFilter !== "all") {
       query = query.eq("status", statusFilter);
@@ -431,7 +507,7 @@ export async function getAdminApprovalDetail(
     const [mediaRes, reviewsRes, auditRes] = await Promise.all([
       supabase
         .from("media")
-        .select("*")
+        .select(MEDIA_ITEM_COLUMNS)
         .eq("article_id", articleId)
         .order("created_at", { ascending: true }),
       supabase
