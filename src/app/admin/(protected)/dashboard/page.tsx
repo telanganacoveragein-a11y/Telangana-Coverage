@@ -57,17 +57,17 @@ export default async function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Editorial Desk Header & Quick Actions */}
-      <div className="flex flex-col gap-4 border-b border-zinc-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-[#E2E8F0] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="border-l-4 border-[#D71920] pl-3">
           <p className="text-[11px] font-bold uppercase tracking-wider text-[#D71920]">
             Owner / Editor-in-Chief Desk
           </p>
-          <h1 className="mt-0.5 text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
+          <h1 className="mt-0.5 text-xl font-extrabold uppercase tracking-wide text-[#0B2D64] sm:text-2xl">
             Editorial Command Center
           </h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="mt-1 text-sm text-[#475569]">
             Signed in as{" "}
-            <span className="font-semibold text-[#101010]">
+            <span className="font-semibold text-[#0B2D64]">
               {profile.full_name}
             </span>
           </p>
@@ -76,25 +76,25 @@ export default async function AdminDashboardPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/admin/news/create"
-            className="inline-flex min-h-[38px] items-center rounded bg-[#D71920] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#B0141A]"
+            className="inline-flex min-h-[38px] items-center rounded bg-[#D71920] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#B01218]"
           >
             + New Story
           </Link>
           <Link
             href="/admin/approvals"
-            className="inline-flex min-h-[38px] items-center rounded border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
+            className="inline-flex min-h-[38px] items-center rounded border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-bold text-[#0B2D64] transition-colors hover:border-[#0B2D64] hover:bg-[#0B2D64] hover:text-white"
           >
             Review Queue ({metrics.pendingApprovals})
           </Link>
           <Link
             href="/admin/advertisements"
-            className="inline-flex min-h-[38px] items-center rounded border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
+            className="inline-flex min-h-[38px] items-center rounded border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-bold text-[#0B2D64] transition-colors hover:border-[#0B2D64] hover:bg-[#0B2D64] hover:text-white"
           >
             Manage Ads
           </Link>
           <Link
             href="/admin/media"
-            className="inline-flex min-h-[38px] items-center rounded border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
+            className="inline-flex min-h-[38px] items-center rounded border border-[#CBD5E1] bg-white px-3.5 py-2 text-xs font-bold text-[#0B2D64] transition-colors hover:border-[#0B2D64] hover:bg-[#0B2D64] hover:text-white"
           >
             Media Library
           </Link>
@@ -108,19 +108,19 @@ export default async function AdminDashboardPage() {
             key={card.label}
             href={card.href}
             className={cn(
-              "group flex flex-col justify-between rounded border bg-white p-4 transition-colors hover:border-[#D71920]",
+              "group flex flex-col justify-between rounded border bg-white p-4 transition-colors hover:border-[#0B2D64]",
               card.accent
                 ? "border-[#D71920]/60 border-t-2 border-t-[#D71920]"
-                : "border-zinc-200"
+                : "border-[#E2E8F0] border-t-2 border-t-[#0B2D64]"
             )}
           >
-            <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-600">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#475569]">
               {card.label}
             </p>
             <p
               className={cn(
                 "mt-3 text-2xl font-extrabold tabular-nums tracking-tight",
-                card.accent ? "text-[#D71920]" : "text-[#101010]"
+                card.accent ? "text-[#D71920]" : "text-[#0B2D64]"
               )}
             >
               {card.value}

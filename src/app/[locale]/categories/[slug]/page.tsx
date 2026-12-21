@@ -145,17 +145,17 @@ export default async function CategoryDetailPage({
       />
       <JsonLdScript data={collectionJsonLd} />
       <div className="border-b-2 border-tc-red pb-4">
-        <div className="text-xs text-zinc-500">
+        <div className="text-xs text-[#475569]">
           <Link href={`/${locale}`} className="hover:text-tc-red">
             Home
           </Link>{" "}
           / <span>{categoryTitle}</span>
         </div>
-        <h1 className="mt-2 text-2xl font-extrabold text-tc-black sm:text-3xl">
+        <h1 className="mt-2 text-2xl font-extrabold text-[#0B2D64] sm:text-3xl">
           {categoryTitle}
         </h1>
         {categoryDescription && (
-          <p className="mt-1 text-sm text-tc-ink-muted">
+          <p className="mt-1 text-sm text-[#475569]">
             {categoryDescription}
           </p>
         )}
@@ -182,11 +182,11 @@ export default async function CategoryDetailPage({
               />
             </>
           ) : (
-            <div className="rounded-lg border border-dashed border-tc-border bg-tc-surface p-8 text-center">
-              <p className="text-base font-semibold text-tc-black">
+            <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F1F5F9] p-8 text-center">
+              <p className="text-base font-semibold text-[#0B2D64]">
                 No published articles found in {categoryTitle} yet.
               </p>
-              <p className="mt-1 text-sm text-tc-ink-muted">
+              <p className="mt-1 text-sm text-[#475569]">
                 New verified reports will appear here as soon as they are
                 published.
               </p>

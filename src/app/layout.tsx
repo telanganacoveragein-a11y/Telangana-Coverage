@@ -104,7 +104,7 @@ export default function RootLayout({
     >
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-tc-white text-tc-black font-sans antialiased"
+        className="min-h-screen bg-tc-white text-[#0B2D64] font-sans antialiased"
       >
         {children}
       </body>

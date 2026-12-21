@@ -179,21 +179,21 @@ export function MobileNavDrawer({
 
               {/* Primary Portal Sections */}
               <div>
-                <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-zinc-500">
+                <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-[#475569]">
                   Portals &amp; Media
                 </h2>
                 <nav className="grid grid-cols-2 gap-2 text-sm font-semibold">
                   <Link
                     href={`/${locale}`}
                     onClick={closeDrawer}
-                    className="rounded-md border border-tc-border bg-tc-white px-3 py-2 text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
+                    className="rounded-md border border-[#E2E8F0] bg-tc-white px-3 py-2 text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
                   >
                     Home
                   </Link>
                   <Link
                     href={`/${locale}/news`}
                     onClick={closeDrawer}
-                    className="rounded-md border border-tc-border bg-tc-white px-3 py-2 text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
+                    className="rounded-md border border-[#E2E8F0] bg-tc-white px-3 py-2 text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
                   >
                     Latest News
                   </Link>
@@ -208,14 +208,14 @@ export function MobileNavDrawer({
                   <Link
                     href={`/${locale}/videos`}
                     onClick={closeDrawer}
-                    className="rounded-md border border-tc-border bg-tc-white px-3 py-2 text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
+                    className="rounded-md border border-[#E2E8F0] bg-tc-white px-3 py-2 text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
                   >
                     Videos
                   </Link>
                   <Link
                     href={`/${locale}/districts`}
                     onClick={closeDrawer}
-                    className="col-span-2 rounded-md border border-tc-border bg-tc-surface px-3 py-2 text-center text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
+                    className="col-span-2 rounded-md border border-[#E2E8F0] bg-[#F1F5F9] px-3 py-2 text-center text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
                   >
                     All 33 Telangana Districts
                   </Link>
@@ -224,7 +224,7 @@ export function MobileNavDrawer({
 
               {/* Dynamic Categories */}
               <div>
-                <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-zinc-500">
+                <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-[#475569]">
                   News Categories
                 </h2>
                 <div className="grid grid-cols-2 gap-1.5 text-xs font-semibold">
@@ -238,7 +238,7 @@ export function MobileNavDrawer({
                         key={cat.slug}
                         href={href}
                         onClick={closeDrawer}
-                        className="truncate rounded border border-tc-border bg-tc-white px-2.5 py-2 text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
+                        className="truncate rounded border border-[#E2E8F0] bg-tc-white px-2.5 py-2 text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
                       >
                         {cat.name_en}
                       </Link>
@@ -250,7 +250,7 @@ export function MobileNavDrawer({
               {/* Quick District Jump Links */}
               <div>
                 <div className="mb-2 flex items-center justify-between">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#475569]">
                     District Quick Links
                   </h2>
                   <Link
@@ -268,7 +268,7 @@ export function MobileNavDrawer({
                       href={`/${locale}/districts/${dist.slug}`}
                       onClick={closeDrawer}
                       lang="te"
-                      className="rounded border border-tc-border bg-tc-surface px-2.5 py-1 text-xs font-medium text-tc-ink-muted transition-colors hover:border-tc-red hover:text-tc-red"
+                      className="rounded border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 py-1 text-xs font-medium text-[#475569] transition-colors hover:border-tc-red hover:text-tc-red"
                     >
                       {dist.name_te}
                     </Link>
@@ -277,8 +277,8 @@ export function MobileNavDrawer({
               </div>
 
               {/* Social & Editorial Links */}
-              <div className="space-y-3 border-t border-tc-border pt-4">
-                <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+              <div className="space-y-3 border-t border-[#E2E8F0] pt-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#475569]">
                   Connect &amp; Editorial
                 </p>
                 <a
@@ -291,7 +291,7 @@ export function MobileNavDrawer({
                   <span>Join WhatsApp</span>
                 </a>
                 <SocialIconBar links={socialLinks} locale={locale} />
-                <div className="space-y-1.5 rounded-md border border-tc-border bg-tc-surface px-3 py-2.5 text-xs text-tc-ink-muted">
+                <div className="space-y-1.5 rounded-md border border-[#E2E8F0] bg-[#F1F5F9] px-3 py-2.5 text-xs text-[#475569]">
                   <a
                     href={`mailto:${resolvedEmail}`}
                     className="flex items-center gap-2 font-medium text-[#0B2D64] hover:text-tc-red hover:underline"
@@ -307,7 +307,7 @@ export function MobileNavDrawer({
                     <span>{resolvedPhone}</span>
                   </a>
                 </div>
-                <div className="flex flex-wrap gap-3 pt-1 text-xs font-semibold text-tc-ink-muted">
+                <div className="flex flex-wrap gap-3 pt-1 text-xs font-semibold text-[#475569]">
                   <Link
                     href={`/${locale}/about`}
                     onClick={closeDrawer}

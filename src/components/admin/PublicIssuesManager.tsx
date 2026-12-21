@@ -130,12 +130,12 @@ export function PublicIssuesManager({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-zinc-200 pb-4">
+      <div className="border-b border-[#E2E8F0] pb-4">
         <div className="border-l-4 border-[#D71920] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#0B2D64] sm:text-2xl">
             Public Issues Console
           </h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="mt-1 text-sm text-[#475569]">
             Review citizen complaints, update tracking statuses, and publish
             editorial resolution notes.
           </p>
@@ -171,8 +171,8 @@ export function PublicIssuesManager({
               className={cn(
                 "rounded border px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors",
                 isActive
-                  ? "border-[#101010] bg-[#101010] text-white"
-                  : "border-zinc-200 bg-white text-zinc-700 hover:border-[#D71920] hover:text-[#D71920]"
+                  ? "border-[#0B2D64] bg-[#0B2D64] text-white"
+                  : "border-[#E2E8F0] bg-white text-[#1E293B] hover:border-[#D71920] hover:text-[#D71920]"
               )}
             >
               {filter.label}
@@ -182,7 +182,7 @@ export function PublicIssuesManager({
       </div>
 
       {items.length === 0 ? (
-        <div className="rounded border border-dashed border-zinc-300 bg-white p-8 text-center text-sm text-zinc-600">
+        <div className="rounded border border-dashed border-[#CBD5E1] bg-white p-8 text-center text-sm text-[#475569]">
           No public issues found for this filter.
         </div>
       ) : (
@@ -193,12 +193,12 @@ export function PublicIssuesManager({
             return (
               <article
                 key={item.id}
-                className="rounded border border-zinc-200 bg-white p-5 shadow-xs space-y-4"
+                className="rounded border border-[#E2E8F0] bg-white p-5 shadow-xs space-y-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-100 pb-3">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded bg-[#101010] px-2.5 py-0.5 font-mono text-xs font-bold text-[#FACC15]">
+                      <span className="rounded bg-[#0B2D64] px-2.5 py-0.5 font-mono text-xs font-bold text-[#FACC15]">
                         {item.tracking_id}
                       </span>
                       <span
@@ -217,11 +217,11 @@ export function PublicIssuesManager({
                       </span>
                     </div>
 
-                    <h2 lang="te" className="text-base font-bold text-[#101010]">
+                    <h2 lang="te" className="text-base font-bold text-[#0B2D64]">
                       {item.title}
                     </h2>
 
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-600">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#475569]">
                       <span>
                         <strong>Reporter:</strong>{" "}
                         {item.is_anonymous ? (
@@ -261,14 +261,14 @@ export function PublicIssuesManager({
 
                 {item.evidence_url && (
                   <div className="space-y-1">
-                    <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#475569]">
                       Attached Photo Evidence
                     </p>
                     <a
                       href={item.evidence_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-block overflow-hidden rounded border border-zinc-200"
+                      className="inline-block overflow-hidden rounded border border-[#E2E8F0]"
                     >
                       <Image
                         src={item.evidence_url}
@@ -286,7 +286,7 @@ export function PublicIssuesManager({
                   <div>
                     <label
                       htmlFor={`status-${item.id}`}
-                      className="block text-xs font-bold uppercase tracking-wider text-zinc-600"
+                      className="block text-xs font-bold uppercase tracking-wider text-[#475569]"
                     >
                       Status
                     </label>
@@ -298,7 +298,7 @@ export function PublicIssuesManager({
                           status: e.target.value as PublicIssueStatus,
                         })
                       }
-                      className="mt-1 w-full rounded border border-zinc-300 bg-white px-2.5 py-2 text-xs font-semibold text-[#101010] focus:border-[#D71920] focus:outline-none"
+                      className="mt-1 w-full rounded border border-[#CBD5E1] bg-white px-2.5 py-2 text-xs font-semibold text-[#0B2D64] focus:border-[#D71920] focus:outline-none"
                     >
                       {PUBLIC_ISSUE_STATUSES.map((st) => (
                         <option key={st} value={st}>
@@ -312,7 +312,7 @@ export function PublicIssuesManager({
                   <div>
                     <label
                       htmlFor={`note-${item.id}`}
-                      className="block text-xs font-bold uppercase tracking-wider text-zinc-600"
+                      className="block text-xs font-bold uppercase tracking-wider text-[#475569]"
                     >
                       Public Admin Note (Shown on Tracking)
                     </label>
@@ -324,7 +324,7 @@ export function PublicIssuesManager({
                         setDraftField(item, { adminNote: e.target.value })
                       }
                       placeholder="Add public status note in Telugu or English..."
-                      className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-xs text-[#101010] focus:border-[#D71920] focus:outline-none"
+                      className="mt-1 w-full rounded border border-[#CBD5E1] px-3 py-2 text-xs text-[#0B2D64] focus:border-[#D71920] focus:outline-none"
                     />
                   </div>
 
@@ -332,7 +332,7 @@ export function PublicIssuesManager({
                     type="button"
                     disabled={isPending}
                     onClick={() => handleSave(item)}
-                    className="inline-flex h-9 items-center justify-center rounded bg-[#D71920] px-4 text-xs font-bold text-white transition-colors hover:bg-[#B0141A] disabled:opacity-50"
+                    className="inline-flex h-9 items-center justify-center rounded bg-[#D71920] px-4 text-xs font-bold text-white transition-colors hover:bg-[#B01218] disabled:opacity-50"
                   >
                     Save Update
                   </button>

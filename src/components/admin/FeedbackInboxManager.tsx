@@ -28,7 +28,7 @@ const FILTERS: ReadonlyArray<{ key: string; label: string }> = [
 const STATUS_STYLE: Record<FeedbackStatus, string> = {
   new: "bg-[#D71920] text-white",
   reviewed: "bg-emerald-600 text-white",
-  archived: "bg-zinc-200 text-zinc-700",
+  archived: "bg-zinc-200 text-[#1E293B]",
 };
 
 export function FeedbackInboxManager({
@@ -93,12 +93,12 @@ export function FeedbackInboxManager({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-zinc-200 pb-4">
+      <div className="border-b border-[#E2E8F0] pb-4">
         <div className="border-l-4 border-[#D71920] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#0B2D64] sm:text-2xl">
             Reader Feedback Inbox
           </h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="mt-1 text-sm text-[#475569]">
             Review reader news tips, editorial corrections, and public feedback
             submitted from the Contact page.
           </p>
@@ -120,7 +120,7 @@ export function FeedbackInboxManager({
                 "rounded border px-3.5 py-1.5 text-xs font-bold transition-colors",
                 activeFilter === tab.key
                   ? "border-[#D71920] bg-[#D71920] text-white"
-                  : "border-zinc-200 bg-white text-zinc-600 hover:border-[#D71920] hover:text-[#D71920]"
+                  : "border-[#E2E8F0] bg-white text-[#475569] hover:border-[#D71920] hover:text-[#D71920]"
               )}
             >
               {tab.label}
@@ -148,9 +148,9 @@ export function FeedbackInboxManager({
           {items.map((item) => (
             <article
               key={item.id}
-              className="rounded border border-zinc-200 bg-white p-5"
+              className="rounded border border-[#E2E8F0] bg-white p-5"
             >
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-200 pb-3">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E2E8F0] pb-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span
@@ -161,13 +161,13 @@ export function FeedbackInboxManager({
                     >
                       {item.status}
                     </span>
-                    <h2 className="text-base font-bold text-[#101010]">
+                    <h2 className="text-base font-bold text-[#0B2D64]">
                       {item.subject}
                     </h2>
                   </div>
-                  <p className="mt-1 text-xs text-zinc-500">
+                  <p className="mt-1 text-xs text-[#475569]">
                     From{" "}
-                    <span className="font-semibold text-[#101010]">
+                    <span className="font-semibold text-[#0B2D64]">
                       {item.name}
                     </span>
                     {item.email ? ` • ${item.email}` : ""}
@@ -176,12 +176,12 @@ export function FeedbackInboxManager({
                   </p>
                 </div>
 
-                <span className="text-xs tabular-nums text-zinc-500">
+                <span className="text-xs tabular-nums text-[#475569]">
                   {formatIstDateTime(item.created_at, "en")}
                 </span>
               </div>
 
-              <p className="mt-3 whitespace-pre-line text-sm text-zinc-700">
+              <p className="mt-3 whitespace-pre-line text-sm text-[#1E293B]">
                 {item.message}
               </p>
 
@@ -202,7 +202,7 @@ export function FeedbackInboxManager({
                     type="button"
                     disabled={isPending}
                     onClick={() => handleStatusChange(item.id, "archived")}
-                    className="rounded border border-zinc-200 bg-[#F4F4F5] px-3 py-1.5 text-xs font-bold text-[#101010] hover:border-[#101010] disabled:opacity-50"
+                    className="rounded border border-[#E2E8F0] bg-[#F1F5F9] px-3 py-1.5 text-xs font-bold text-[#0B2D64] hover:border-[#0B2D64] disabled:opacity-50"
                   >
                     Archive
                   </button>
@@ -221,7 +221,7 @@ export function FeedbackInboxManager({
           ))}
         </div>
       ) : (
-        <div className="rounded border border-dashed border-zinc-200 bg-white p-8 text-center text-sm text-zinc-600">
+        <div className="rounded border border-dashed border-[#E2E8F0] bg-white p-8 text-center text-sm text-[#475569]">
           No feedback messages in &ldquo;{activeFilter}&rdquo;.
         </div>
       )}

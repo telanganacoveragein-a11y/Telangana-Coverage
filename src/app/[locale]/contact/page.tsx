@@ -86,63 +86,63 @@ export default async function ContactPage({
         />
 
         <div className="border-b-2 border-tc-red pb-4">
-          <div className="text-xs text-zinc-500">
+          <div className="text-xs text-[#475569]">
             <Link href={`/${locale}`} className="hover:text-tc-red">
               Home
             </Link>{" "}
             / <span>{pageTitle}</span>
           </div>
-          <h1 className="mt-2 text-2xl font-extrabold text-tc-black sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-extrabold text-[#0B2D64] sm:text-3xl">
             {pageTitle}
           </h1>
-          <p className="mt-2 text-sm text-tc-ink-muted">
+          <p className="mt-2 text-sm text-[#475569]">
             Send news tips, corrections, or feedback directly to the Telangana
             Coverage editorial desk.
           </p>
-          <p className="mt-1 text-xs text-zinc-500">
+          <p className="mt-1 text-xs text-[#475569]">
             Last updated: December 2026 • Telangana Coverage (telanganacoverage.in)
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-lg border border-tc-border bg-tc-white p-4">
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tc-ink-muted">
+          <div className="rounded-lg border border-[#E2E8F0] bg-tc-white p-4">
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#475569]">
               <Mail className="h-3.5 w-3.5 text-tc-red" aria-hidden="true" />
               <span>Editorial Email</span>
             </p>
             <a
               href={`mailto:${contactEmail}`}
-              className="mt-1.5 block break-all text-sm font-semibold text-tc-black hover:text-tc-red hover:underline"
+              className="mt-1.5 block break-all text-sm font-semibold text-[#0B2D64] hover:text-tc-red hover:underline"
             >
               {contactEmail}
             </a>
           </div>
 
-          <div className="rounded-lg border border-tc-border bg-tc-white p-4">
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tc-ink-muted">
+          <div className="rounded-lg border border-[#E2E8F0] bg-tc-white p-4">
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#475569]">
               <Phone className="h-3.5 w-3.5 text-tc-red" aria-hidden="true" />
               <span>Newsroom Phone</span>
             </p>
             <a
               href={formatTelHref(contactPhone)}
-              className="mt-1.5 block text-sm font-semibold text-tc-black hover:text-tc-red hover:underline"
+              className="mt-1.5 block text-sm font-semibold text-[#0B2D64] hover:text-tc-red hover:underline"
             >
               {contactPhone}
             </a>
           </div>
 
-          <div className="rounded-lg border border-tc-border bg-tc-white p-4">
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tc-ink-muted">
+          <div className="rounded-lg border border-[#E2E8F0] bg-tc-white p-4">
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#475569]">
               <MapPin className="h-3.5 w-3.5 text-tc-red" aria-hidden="true" />
               <span>Newsroom Address</span>
             </p>
-            <p className="mt-1.5 text-sm font-semibold text-tc-black">
+            <p className="mt-1.5 text-sm font-semibold text-[#0B2D64]">
               {officeAddress}
             </p>
           </div>
 
-          <div className="rounded-lg border border-tc-border bg-tc-white p-4">
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tc-ink-muted">
+          <div className="rounded-lg border border-[#E2E8F0] bg-tc-white p-4">
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#475569]">
               <MessageCircle
                 className="h-3.5 w-3.5 text-tc-red"
                 aria-hidden="true"
@@ -178,8 +178,8 @@ export default async function ContactPage({
 
         <ContactForm locale={locale} districts={districts} />
 
-        <section className="rounded-lg border border-tc-border bg-tc-surface p-5 space-y-2 text-sm text-tc-ink-muted">
-          <h2 className="text-base font-bold text-tc-black">
+        <section className="rounded-lg border border-[#E2E8F0] bg-[#F1F5F9] p-5 space-y-2 text-sm text-[#475569]">
+          <h2 className="text-base font-bold text-[#0B2D64]">
             Grievance Redressal Officer (IT Rules, 2021 — Rule 11(2))
           </h2>
           <p>

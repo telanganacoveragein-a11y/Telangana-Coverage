@@ -36,7 +36,7 @@ export function ContactForm({ locale, districts }: ContactFormProps) {
   return (
     <form
       action={formAction}
-      className="space-y-4 rounded-lg border border-tc-border bg-tc-white p-6 shadow-xs"
+      className="space-y-4 rounded-lg border border-[#E2E8F0] bg-tc-white p-6 shadow-xs"
     >
       <input type="hidden" name="locale" value={locale} />
 
@@ -57,7 +57,7 @@ export function ContactForm({ locale, districts }: ContactFormProps) {
         <div>
           <label
             htmlFor="feedback-name"
-            className="block text-sm font-semibold text-tc-black"
+            className="block text-sm font-semibold text-[#0B2D64]"
           >
             Your Name *
           </label>
@@ -66,7 +66,7 @@ export function ContactForm({ locale, districts }: ContactFormProps) {
             name="name"
             type="text"
             required
-            className="mt-1 w-full rounded border border-tc-border px-3 py-2 text-sm text-tc-black focus:border-tc-red focus:outline-none"
+            className="mt-1 w-full rounded border border-[#E2E8F0] px-3 py-2 text-sm text-[#0B2D64] focus:border-tc-red focus:outline-none"
           />
           {state.fieldErrors?.name && (
             <p className="mt-1 text-xs text-tc-red">{state.fieldErrors.name}</p>
@@ -76,7 +76,7 @@ export function ContactForm({ locale, districts }: ContactFormProps) {
         <div>
           <label
             htmlFor="feedback-email"
-            className="block text-sm font-semibold text-tc-black"
+            className="block text-sm font-semibold text-[#0B2D64]"
           >
             Email
           </label>
@@ -84,7 +84,7 @@ export function ContactForm({ locale, districts }: ContactFormProps) {
             id="feedback-email"
             name="email"
             type="email"
-            className="mt-1 w-full rounded border border-tc-border px-3 py-2 text-sm text-tc-black focus:border-tc-red focus:outline-none"
+            className="mt-1 w-full rounded border border-[#E2E8F0] px-3 py-2 text-sm text-[#0B2D64] focus:border-tc-red focus:outline-none"
           />
           {state.fieldErrors?.email && (
             <p className="mt-1 text-xs text-tc-red">
@@ -98,7 +98,7 @@ export function ContactForm({ locale, districts }: ContactFormProps) {
         <div>
           <label
             htmlFor="feedback-phone"
-            className="block text-sm font-semibold text-tc-black"
+            className="block text-sm font-semibold text-[#0B2D64]"
           >
             Phone Number
           </label>
@@ -106,7 +106,7 @@ export function ContactForm({ locale, districts }: ContactFormProps) {
             id="feedback-phone"
             name="phone"
             type="tel"
-            className="mt-1 w-full rounded border border-tc-border px-3 py-2 text-sm text-tc-black focus:border-tc-red focus:outline-none"
+            className="mt-1 w-full rounded border border-[#E2E8F0] px-3 py-2 text-sm text-[#0B2D64] focus:border-tc-red focus:outline-none"
           />
           {state.fieldErrors?.phone && (
             <p className="mt-1 text-xs text-tc-red">
@@ -118,7 +118,7 @@ export function ContactForm({ locale, districts }: ContactFormProps) {
         <div>
           <label
             htmlFor="feedback-district"
-            className="block text-sm font-semibold text-tc-black"
+            className="block text-sm font-semibold text-[#0B2D64]"
           >
             District
           </label>
@@ -126,16 +126,16 @@ export function ContactForm({ locale, districts }: ContactFormProps) {
             id="feedback-district"
             name="district_id"
             defaultValue=""
-            className="mt-1 w-full rounded border border-tc-border bg-tc-white px-3 py-2 text-sm text-tc-black focus:border-tc-red focus:outline-none"
+            className="mt-1 w-full rounded border border-[#E2E8F0] bg-tc-white px-3 py-2 text-sm text-[#0B2D64] focus:border-tc-red focus:outline-none"
           >
-            <option value="" className="bg-white text-[#101010]">
+            <option value="" className="bg-white text-[#0B2D64]">
               -- Select District --
             </option>
             {safeDistricts.map((district) => (
               <option
                 key={district.id}
                 value={district.id}
-                className="bg-white text-[#101010]"
+                className="bg-white text-[#0B2D64]"
               >
                 {district.name_te}
               </option>
@@ -152,7 +152,7 @@ export function ContactForm({ locale, districts }: ContactFormProps) {
       <div>
         <label
           htmlFor="feedback-subject"
-          className="block text-sm font-semibold text-tc-black"
+          className="block text-sm font-semibold text-[#0B2D64]"
         >
           Subject *
         </label>
@@ -161,7 +161,7 @@ export function ContactForm({ locale, districts }: ContactFormProps) {
           name="subject"
           type="text"
           required
-          className="mt-1 w-full rounded border border-tc-border px-3 py-2 text-sm text-tc-black focus:border-tc-red focus:outline-none"
+          className="mt-1 w-full rounded border border-[#E2E8F0] px-3 py-2 text-sm text-[#0B2D64] focus:border-tc-red focus:outline-none"
         />
         {state.fieldErrors?.subject && (
           <p className="mt-1 text-xs text-tc-red">
@@ -173,7 +173,7 @@ export function ContactForm({ locale, districts }: ContactFormProps) {
       <div>
         <label
           htmlFor="feedback-message"
-          className="block text-sm font-semibold text-tc-black"
+          className="block text-sm font-semibold text-[#0B2D64]"
         >
           Message *
         </label>
@@ -182,7 +182,7 @@ export function ContactForm({ locale, districts }: ContactFormProps) {
           name="message"
           rows={5}
           required
-          className="mt-1 w-full rounded border border-tc-border px-3 py-2 text-sm text-tc-black focus:border-tc-red focus:outline-none"
+          className="mt-1 w-full rounded border border-[#E2E8F0] px-3 py-2 text-sm text-[#0B2D64] focus:border-tc-red focus:outline-none"
         />
         {state.fieldErrors?.message && (
           <p className="mt-1 text-xs text-tc-red">

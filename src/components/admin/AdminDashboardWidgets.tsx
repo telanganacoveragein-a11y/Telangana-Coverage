@@ -15,11 +15,11 @@ const STATUS_BADGE_STYLES: Record<
 > = {
   draft: {
     label: "Draft",
-    className: "border border-zinc-200 bg-[#F4F4F5] text-zinc-700",
+    className: "border border-[#CBD5E1] bg-[#F1F5F9] text-[#475569]",
   },
   pending_review: {
     label: "Pending Review",
-    className: "bg-[#101010] text-white",
+    className: "border border-amber-300 bg-amber-50 text-amber-900",
   },
   changes_requested: {
     label: "Changes Requested",
@@ -39,7 +39,7 @@ const STATUS_BADGE_STYLES: Record<
   },
   archived: {
     label: "Archived",
-    className: "border border-zinc-200 bg-zinc-100 text-zinc-600",
+    className: "border border-[#E2E8F0] bg-[#F1F5F9] text-[#475569]",
   },
 };
 
@@ -55,9 +55,9 @@ export default function AdminDashboardWidgets({
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       {/* Pending Approval Queue Preview */}
-      <section className="min-w-0 rounded border border-zinc-200 bg-white p-4 sm:p-5 lg:col-span-8">
-        <div className="mb-4 flex items-center justify-between gap-3 border-b border-zinc-200 pb-3">
-          <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
+      <section className="min-w-0 rounded border border-[#E2E8F0] bg-white p-4 sm:p-5 lg:col-span-8">
+        <div className="mb-4 flex items-center justify-between gap-3 border-b border-[#E2E8F0] pb-3">
+          <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#0B2D64]">
             Pending Approval Queue
           </h2>
           <Link
@@ -71,7 +71,7 @@ export default function AdminDashboardWidgets({
         {pendingQueue.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-zinc-200 bg-[#F4F4F5] text-[11px] font-bold uppercase tracking-wider text-zinc-600">
+              <thead className="border-b border-[#E2E8F0] bg-[#F1F5F9] text-[11px] font-bold uppercase tracking-wider text-[#0B2D64]">
                 <tr>
                   <th className="px-3 py-2.5">Headline</th>
                   <th className="px-3 py-2.5">Reporter</th>
@@ -79,24 +79,24 @@ export default function AdminDashboardWidgets({
                   <th className="px-3 py-2.5 text-right">Review</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-200">
+              <tbody className="divide-y divide-[#E2E8F0]">
                 {pendingQueue.map((item) => {
                   const badge = STATUS_BADGE_STYLES[item.status];
                   return (
-                    <tr key={item.id} className="hover:bg-zinc-50">
+                    <tr key={item.id} className="hover:bg-[#F8FAFC]">
                       <td className="px-3 py-3">
                         <p
-                          className="line-clamp-1 font-semibold text-[#101010]"
+                          className="line-clamp-1 font-semibold text-[#0B2D64]"
                           lang="te"
                         >
                           {item.titleTe || item.titleEn || item.slug}
                         </p>
-                        <p className="text-xs text-zinc-600">
+                        <p className="text-xs text-[#475569]">
                           {item.categoryName}
                           {item.districtName ? ` • ${item.districtName}` : ""}
                         </p>
                       </td>
-                      <td className="px-3 py-3 text-xs font-medium text-zinc-600">
+                      <td className="px-3 py-3 text-xs font-medium text-[#475569]">
                         {item.reporterName}
                       </td>
                       <td className="px-3 py-3">
@@ -124,16 +124,16 @@ export default function AdminDashboardWidgets({
             </table>
           </div>
         ) : (
-          <div className="rounded border border-dashed border-zinc-200 bg-[#F4F4F5] p-6 text-center text-sm text-zinc-600">
+          <div className="rounded border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-6 text-center text-sm text-[#475569]">
             No stories are currently waiting in the approval queue.
           </div>
         )}
       </section>
 
       {/* Recent Audit Activity */}
-      <section className="min-w-0 rounded border border-zinc-200 bg-white p-4 sm:p-5 lg:col-span-4">
-        <div className="mb-4 flex items-center justify-between gap-3 border-b border-zinc-200 pb-3">
-          <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
+      <section className="min-w-0 rounded border border-[#E2E8F0] bg-white p-4 sm:p-5 lg:col-span-4">
+        <div className="mb-4 flex items-center justify-between gap-3 border-b border-[#E2E8F0] pb-3">
+          <h2 className="border-l-4 border-[#0B2D64] pl-3 text-sm font-bold uppercase tracking-wide text-[#0B2D64]">
             Recent Audit Activity
           </h2>
           <Link
@@ -149,24 +149,24 @@ export default function AdminDashboardWidgets({
             {recentAuditLogs.map((log) => (
               <li
                 key={log.id}
-                className="rounded border border-zinc-200 bg-[#F4F4F5] p-3 text-xs"
+                className="rounded border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono font-bold text-[#101010]">
+                  <span className="font-mono font-bold text-[#0B2D64]">
                     {log.action}
                   </span>
-                  <span className="tabular-nums text-[11px] text-zinc-500">
+                  <span className="tabular-nums text-[11px] text-[#475569]">
                     {formatIstDateTime(log.created_at, "en")}
                   </span>
                 </div>
-                <p className="mt-1 text-zinc-600">
+                <p className="mt-1 text-[#475569]">
                   By {log.actorName} • {log.entity_type}
                 </p>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-zinc-600">
+          <p className="text-sm text-[#475569]">
             No audit log activity recorded yet.
           </p>
         )}

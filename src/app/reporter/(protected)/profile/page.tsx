@@ -12,30 +12,30 @@ export default async function ReporterProfilePage() {
 
   return (
     <div className="max-w-3xl space-y-6">
-      <div className="border-b border-zinc-200 pb-4">
+      <div className="border-b border-[#E2E8F0] pb-4">
         <div className="border-l-4 border-[#D71920] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-tight text-[#101010] sm:text-2xl">
+          <h1 className="text-xl font-extrabold uppercase tracking-tight text-[#0B2D64] sm:text-2xl">
             Reporter Profile
           </h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="mt-1 text-sm text-[#475569]">
             Manage your public byline and newsroom contact details.
           </p>
         </div>
       </div>
 
       {/* Account Metadata Card */}
-      <div className="grid grid-cols-1 gap-4 rounded border border-zinc-200 bg-white p-5 sm:grid-cols-3 sm:p-6">
+      <div className="grid grid-cols-1 gap-4 rounded border border-[#E2E8F0] bg-white p-5 sm:grid-cols-3 sm:p-6">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#475569]">
             Email Address
           </p>
-          <p className="mt-1 truncate text-sm font-semibold text-[#101010]">
+          <p className="mt-1 truncate text-sm font-semibold text-[#0B2D64]">
             {profile.email}
           </p>
         </div>
 
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#475569]">
             Role
           </p>
           <span className="mt-1 inline-block rounded bg-[#D71920]/10 px-2.5 py-0.5 text-xs font-bold uppercase text-[#D71920]">
@@ -44,10 +44,10 @@ export default async function ReporterProfilePage() {
         </div>
 
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#475569]">
             Assigned District
           </p>
-          <p className="mt-1 text-sm font-semibold text-[#101010]">
+          <p className="mt-1 text-sm font-semibold text-[#0B2D64]">
             {assignedDistrict
               ? `${assignedDistrict.name_en} (${assignedDistrict.name_te})`
               : "All Districts / State"}

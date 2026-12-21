@@ -29,7 +29,7 @@ export function YouTubeFacadePlayer({
 
   if (!embedUrl || !thumbnailUrl) {
     return (
-      <div className="flex aspect-video w-full items-center justify-center bg-tc-black text-xs text-zinc-400">
+      <div className="flex aspect-video w-full items-center justify-center bg-[#0B2D64] text-xs text-zinc-400">
         Invalid video stream
       </div>
     );
@@ -37,7 +37,7 @@ export function YouTubeFacadePlayer({
 
   if (isPlaying) {
     return (
-      <div className="aspect-video w-full bg-tc-black">
+      <div className="aspect-video w-full bg-[#0B2D64]">
         <iframe
           src={`${embedUrl}?autoplay=1&rel=0`}
           title={resolvedTitle}
@@ -54,7 +54,7 @@ export function YouTubeFacadePlayer({
       type="button"
       onClick={() => setIsPlaying(true)}
       aria-label={`Play video: ${resolvedTitle}`}
-      className="group relative aspect-video w-full overflow-hidden bg-tc-black text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-tc-red"
+      className="group relative aspect-video w-full overflow-hidden bg-[#0B2D64] text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-tc-red"
     >
       <Image
         src={thumbnailUrl}

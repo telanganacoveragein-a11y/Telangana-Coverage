@@ -12,12 +12,12 @@ export default async function AdminApprovalsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-zinc-200 pb-4">
+      <div className="border-b border-[#E2E8F0] pb-4">
         <div className="border-l-4 border-[#D71920] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#0B2D64] sm:text-2xl">
             Editorial Approval Queue
           </h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="mt-1 text-sm text-[#475569]">
             Review reporter submissions awaiting approval or revision
             verification. Approving never auto-publishes—stories must be
             explicitly published from Review or News Management.
@@ -25,11 +25,11 @@ export default async function AdminApprovalsPage() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded border border-zinc-200 bg-white">
+      <div className="overflow-hidden rounded border border-[#E2E8F0] bg-white">
         {queue.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-zinc-200 bg-[#F4F4F5] text-[11px] font-bold uppercase tracking-wider text-zinc-600">
+              <thead className="border-b border-[#E2E8F0] bg-[#F1F5F9] text-[11px] font-bold uppercase tracking-wider text-[#475569]">
                 <tr>
                   <th className="px-4 py-3">Story Headline</th>
                   <th className="px-4 py-3">Telugu Readiness</th>
@@ -40,16 +40,16 @@ export default async function AdminApprovalsPage() {
                   <th className="px-4 py-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-200">
+              <tbody className="divide-y divide-[#E2E8F0]">
                 {queue.map((item) => {
                   const badge = STATUS_BADGE_STYLES[item.status];
                   const priorityMeta = getEditorialPriorityMeta(
                     item.suggestedPriority
                   );
                   return (
-                    <tr key={item.id} className="hover:bg-zinc-50">
+                    <tr key={item.id} className="hover:bg-[#F8FAFC]">
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-[#101010]" lang="te">
+                        <p className="font-semibold text-[#0B2D64]" lang="te">
                           {item.titleTe || item.titleEn || item.slug}
                         </p>
                         {item.suggestedPriority !== "standard" && (
@@ -75,15 +75,15 @@ export default async function AdminApprovalsPage() {
                           {item.teComplete ? "TE Ready ✓" : "TE Incomplete !"}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-xs text-zinc-600">
-                        <span className="font-semibold text-[#101010]">
+                      <td className="px-4 py-3 text-xs text-[#475569]">
+                        <span className="font-semibold text-[#0B2D64]">
                           {item.categoryName}
                         </span>
-                        <span className="block text-zinc-500">
+                        <span className="block text-[#475569]">
                           {item.districtName ?? "Statewide"}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-xs font-medium text-zinc-600">
+                      <td className="px-4 py-3 text-xs font-medium text-[#475569]">
                         {item.reporterName}
                       </td>
                       <td className="px-4 py-3">
@@ -96,7 +96,7 @@ export default async function AdminApprovalsPage() {
                           {badge.label}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-xs tabular-nums text-zinc-500">
+                      <td className="px-4 py-3 text-xs tabular-nums text-[#475569]">
                         {item.submittedAt
                           ? formatIstDateTime(item.submittedAt, "en")
                           : formatIstDateTime(item.updatedAt, "en")}
@@ -104,7 +104,7 @@ export default async function AdminApprovalsPage() {
                       <td className="px-4 py-3 text-right">
                         <Link
                           href={`/admin/approvals/${item.id}`}
-                          className="inline-flex rounded bg-[#D71920] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#B0141A]"
+                          className="inline-flex rounded bg-[#D71920] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#B01218]"
                         >
                           Review Story
                         </Link>
@@ -116,7 +116,7 @@ export default async function AdminApprovalsPage() {
             </table>
           </div>
         ) : (
-          <div className="p-8 text-center text-sm text-zinc-600">
+          <div className="p-8 text-center text-sm text-[#475569]">
             All submitted articles have been reviewed. No pending stories right
             now.
           </div>

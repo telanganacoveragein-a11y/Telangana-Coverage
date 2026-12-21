@@ -159,12 +159,12 @@ export function VideosManager({ videos, categories }: VideosManagerProps) {
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-zinc-200 pb-4">
+      <div className="border-b border-[#E2E8F0] pb-4">
         <div className="border-l-4 border-[#D71920] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#0B2D64] sm:text-2xl">
             YouTube Videos Manager
           </h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="mt-1 text-sm text-[#475569]">
             Add, edit, reorder, feature, and publish YouTube news bulletins for
             the homepage and Video Gallery.
           </p>
@@ -188,11 +188,11 @@ export function VideosManager({ videos, categories }: VideosManagerProps) {
       {/* Add / Edit Video Form */}
       <form
         onSubmit={handleSubmit}
-        className="grid grid-cols-1 gap-5 rounded border border-zinc-200 bg-white p-5 lg:grid-cols-12"
+        className="grid grid-cols-1 gap-5 rounded border border-[#E2E8F0] bg-white p-5 lg:grid-cols-12"
       >
         <div className="space-y-5 lg:col-span-8">
-          <div className="flex items-center justify-between border-b border-zinc-200 pb-3">
-            <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
+          <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+            <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#0B2D64]">
               {editingId ? "Edit Video" : "Add YouTube Video"}
             </h2>
             {editingId && (
@@ -208,7 +208,7 @@ export function VideosManager({ videos, categories }: VideosManagerProps) {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]">
                 YouTube URL or Video ID *
               </label>
               <input
@@ -217,18 +217,18 @@ export function VideosManager({ videos, categories }: VideosManagerProps) {
                 value={youtubeUrl}
                 onChange={(e) => setYoutubeUrl(e.target.value)}
                 placeholder="https://www.youtube.com/watch?v=..."
-                className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+                className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]">
                 Category
               </label>
               <select
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+                className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
               >
                 <option value="">-- General / None --</option>
                 {categories.map((cat) => (
@@ -242,7 +242,7 @@ export function VideosManager({ videos, categories }: VideosManagerProps) {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]">
                 Telugu Title *
               </label>
               <input
@@ -251,12 +251,12 @@ export function VideosManager({ videos, categories }: VideosManagerProps) {
                 lang="te"
                 value={titleTe}
                 onChange={(e) => setTitleTe(e.target.value)}
-                className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+                className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]">
                 English Title *
               </label>
               <input
@@ -264,14 +264,14 @@ export function VideosManager({ videos, categories }: VideosManagerProps) {
                 required
                 value={titleEn}
                 onChange={(e) => setTitleEn(e.target.value)}
-                className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+                className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
               />
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-6">
             <div>
-              <label className="mr-2 text-xs font-bold uppercase tracking-wider text-[#101010]">
+              <label className="mr-2 text-xs font-bold uppercase tracking-wider text-[#0B2D64]">
                 Display Order:
               </label>
               <input
@@ -279,11 +279,11 @@ export function VideosManager({ videos, categories }: VideosManagerProps) {
                 min={0}
                 value={displayOrder}
                 onChange={(e) => setDisplayOrder(Number(e.target.value))}
-                className="w-20 rounded border border-zinc-200 bg-white px-2.5 py-1 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none"
+                className="w-20 rounded border border-[#E2E8F0] bg-white px-2.5 py-1 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none"
               />
             </div>
 
-            <label className="flex items-center gap-2 text-sm font-medium text-[#101010]">
+            <label className="flex items-center gap-2 text-sm font-medium text-[#0B2D64]">
               <input
                 type="checkbox"
                 checked={isFeatured}
@@ -293,7 +293,7 @@ export function VideosManager({ videos, categories }: VideosManagerProps) {
               <span>Featured</span>
             </label>
 
-            <label className="flex items-center gap-2 text-sm font-medium text-[#101010]">
+            <label className="flex items-center gap-2 text-sm font-medium text-[#0B2D64]">
               <input
                 type="checkbox"
                 checked={isPublished}
@@ -306,7 +306,7 @@ export function VideosManager({ videos, categories }: VideosManagerProps) {
             <button
               type="submit"
               disabled={isPending}
-              className="ml-auto rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:opacity-60"
+              className="ml-auto rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B01218] disabled:opacity-60"
             >
               {isPending
                 ? "Saving..."
@@ -319,10 +319,10 @@ export function VideosManager({ videos, categories }: VideosManagerProps) {
 
         {/* Thumbnail Preview */}
         <div className="lg:col-span-4">
-          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-zinc-600">
+          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#475569]">
             YouTube Thumbnail Preview
           </p>
-          <div className="relative aspect-video w-full overflow-hidden rounded border border-zinc-200 bg-[#F4F4F5]">
+          <div className="relative aspect-video w-full overflow-hidden rounded border border-[#E2E8F0] bg-[#F1F5F9]">
             {previewThumb ? (
               <Image
                 src={previewThumb}
@@ -332,7 +332,7 @@ export function VideosManager({ videos, categories }: VideosManagerProps) {
                 className="object-cover"
               />
             ) : (
-              <div className="flex h-full items-center justify-center px-4 text-center text-xs text-zinc-500">
+              <div className="flex h-full items-center justify-center px-4 text-center text-xs text-[#475569]">
                 Enter a valid YouTube URL to preview thumbnail
               </div>
             )}
@@ -350,9 +350,9 @@ export function VideosManager({ videos, categories }: VideosManagerProps) {
             return (
               <article
                 key={video.id}
-                className="flex flex-col overflow-hidden rounded border border-zinc-200 bg-white"
+                className="flex flex-col overflow-hidden rounded border border-[#E2E8F0] bg-white"
               >
-                <div className="relative aspect-video w-full bg-[#101010]">
+                <div className="relative aspect-video w-full bg-[#0B2D64]">
                   {thumb && (
                     <Image
                       src={thumb}
@@ -362,26 +362,26 @@ export function VideosManager({ videos, categories }: VideosManagerProps) {
                       className="object-cover"
                     />
                   )}
-                  <span className="absolute left-2 top-2 rounded bg-[#101010]/85 px-2 py-0.5 text-[11px] font-bold tabular-nums text-white">
+                  <span className="absolute left-2 top-2 rounded bg-[#0B2D64]/85 px-2 py-0.5 text-[11px] font-bold tabular-nums text-white">
                     #{video.display_order ?? 0}
                   </span>
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between p-4 text-xs">
                   <div>
-                    <p className="font-bold text-[#101010]">{video.title_en}</p>
-                    <p className="mt-0.5 text-zinc-600" lang="te">
+                    <p className="font-bold text-[#0B2D64]">{video.title_en}</p>
+                    <p className="mt-0.5 text-[#475569]" lang="te">
                       {video.title_te}
                     </p>
                     {video.category_id && (
-                      <p className="mt-1 text-zinc-500">
+                      <p className="mt-1 text-[#475569]">
                         Category:{" "}
                         {categoryMap.get(video.category_id) ?? "General"}
                       </p>
                     )}
                   </div>
 
-                  <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-zinc-200 pt-3">
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[#E2E8F0] pt-3">
                     <button
                       type="button"
                       disabled={isPending}
@@ -390,7 +390,7 @@ export function VideosManager({ videos, categories }: VideosManagerProps) {
                         "rounded px-2.5 py-0.5 font-bold",
                         video.is_published
                           ? "bg-emerald-600 text-white"
-                          : "bg-zinc-200 text-zinc-700"
+                          : "bg-zinc-200 text-[#1E293B]"
                       )}
                     >
                       {video.is_published ? "Published" : "Hidden"}
@@ -404,7 +404,7 @@ export function VideosManager({ videos, categories }: VideosManagerProps) {
                         "rounded px-2.5 py-0.5 font-bold",
                         video.is_featured
                           ? "bg-[#D71920] text-white"
-                          : "bg-[#F4F4F5] text-zinc-600"
+                          : "bg-[#F1F5F9] text-[#475569]"
                       )}
                     >
                       {video.is_featured ? "Featured ★" : "Feature"}
@@ -414,7 +414,7 @@ export function VideosManager({ videos, categories }: VideosManagerProps) {
                       <button
                         type="button"
                         onClick={() => startEdit(video)}
-                        className="rounded border border-zinc-200 bg-white px-2.5 py-1 font-bold text-[#101010] hover:border-[#101010]"
+                        className="rounded border border-[#E2E8F0] bg-white px-2.5 py-1 font-bold text-[#0B2D64] hover:border-[#0B2D64]"
                       >
                         Edit
                       </button>
@@ -434,7 +434,7 @@ export function VideosManager({ videos, categories }: VideosManagerProps) {
           })}
         </div>
       ) : (
-        <div className="rounded border border-dashed border-zinc-200 bg-white p-8 text-center text-sm text-zinc-600">
+        <div className="rounded border border-dashed border-[#E2E8F0] bg-white p-8 text-center text-sm text-[#475569]">
           No YouTube videos added yet.
         </div>
       )}

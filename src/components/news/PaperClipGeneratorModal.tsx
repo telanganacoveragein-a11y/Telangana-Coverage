@@ -337,7 +337,7 @@ function renderPaperClippingCanvas({
   ctx.fillStyle = "#FFFFFF";
   ctx.fillRect(frameInset, frameInset, frameW, frameH);
 
-  ctx.strokeStyle = "#101010";
+  ctx.strokeStyle = "#0B2D64";
   ctx.lineWidth = 3;
   ctx.strokeRect(frameInset, frameInset, frameW, frameH);
 
@@ -355,7 +355,7 @@ function renderPaperClippingCanvas({
   const innerY = frameInset + 8;
   const innerW = frameW - 16;
 
-  ctx.fillStyle = "#101010";
+  ctx.fillStyle = "#0B2D64";
   ctx.fillRect(innerX, innerY, innerW, mastheadHeight);
 
   // Top crimson ribbon accent
@@ -434,7 +434,7 @@ function renderPaperClippingCanvas({
 
   if (districtLabel) {
     const distWidth = ctx.measureText(districtLabel).width + 26;
-    ctx.fillStyle = "#101010";
+    ctx.fillStyle = "#0B2D64";
     drawRoundedRectPath(ctx, badgeX, subBarY + 11, distWidth, 34, 4);
     ctx.fill();
 
@@ -454,7 +454,7 @@ function renderPaperClippingCanvas({
   let drawY = subBarY + subBarHeight + 34;
 
   ctx.font = headlineFont;
-  ctx.fillStyle = "#101010";
+  ctx.fillStyle = "#0B2D64";
   for (const line of headlineLines) {
     drawY += headlineLineHeight * 0.72;
     ctx.fillText(line, CARD_PADDING_X, drawY);
@@ -522,7 +522,7 @@ function renderPaperClippingCanvas({
   ctx.fillRect(innerX, footerTopY, innerW, footerHeight);
 
   // Double horizontal rule
-  ctx.strokeStyle = "#101010";
+  ctx.strokeStyle = "#0B2D64";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(innerX, footerTopY);
@@ -543,7 +543,7 @@ function renderPaperClippingCanvas({
   const ctaLabel = `Read full story at ${siteHost}`;
 
   ctx.font = `700 22px ${bodyFontFamily}`;
-  ctx.fillStyle = "#101010";
+  ctx.fillStyle = "#0B2D64";
   ctx.fillText(bylineLabel, CARD_PADDING_X, footerTopY + 46);
 
   ctx.font = `500 18px ${bodyFontFamily}`;
@@ -755,9 +755,9 @@ export function PaperClipGeneratorModal({
       }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-[1px]"
     >
-      <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-2xl">
+      <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-[#E2E8F0] bg-white shadow-2xl">
         {/* Modal Header */}
-        <div className="flex items-center justify-between border-b border-zinc-200 bg-[#101010] px-4 py-3 text-white">
+        <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#0B2D64] px-4 py-3 text-white">
           <div className="flex items-center gap-2">
             <Newspaper className="h-4 w-4 text-[#D71920]" aria-hidden="true" />
             <h2
@@ -778,9 +778,9 @@ export function PaperClipGeneratorModal({
         </div>
 
         {/* Preview Stage */}
-        <div className="flex-1 overflow-y-auto bg-[#F4F4F5] p-4">
+        <div className="flex-1 overflow-y-auto bg-[#F1F5F9] p-4">
           {rendering && (
-            <div className="flex min-h-[320px] flex-col items-center justify-center gap-2 text-sm font-medium text-zinc-600">
+            <div className="flex min-h-[320px] flex-col items-center justify-center gap-2 text-sm font-medium text-[#475569]">
               <Loader2 className="h-6 w-6 animate-spin text-[#D71920]" aria-hidden="true" />
               <span>Rendering Telugu E-Paper clipping...</span>
             </div>
@@ -793,7 +793,7 @@ export function PaperClipGeneratorModal({
           )}
 
           {!rendering && !errorMessage && previewUrl && (
-            <div className="mx-auto max-w-md overflow-hidden rounded border border-zinc-300 bg-white shadow-md">
+            <div className="mx-auto max-w-md overflow-hidden rounded border border-[#CBD5E1] bg-white shadow-md">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={previewUrl}
@@ -805,7 +805,7 @@ export function PaperClipGeneratorModal({
         </div>
 
         {/* Action Footer */}
-        <div className="border-t border-zinc-200 bg-white px-4 py-3">
+        <div className="border-t border-[#E2E8F0] bg-white px-4 py-3">
           {statusMessage && (
             <p className="mb-2.5 rounded border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-800">
               {statusMessage}
@@ -815,7 +815,7 @@ export function PaperClipGeneratorModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded border border-zinc-200 bg-white px-3.5 py-2 text-xs font-bold text-zinc-700 transition-colors hover:border-[#101010] hover:text-[#101010]"
+              className="rounded border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-bold text-[#1E293B] transition-colors hover:border-[#0B2D64] hover:text-[#0B2D64]"
             >
               Close
             </button>
@@ -823,7 +823,7 @@ export function PaperClipGeneratorModal({
               type="button"
               disabled={rendering || !pngBlob}
               onClick={handleDownload}
-              className="inline-flex items-center gap-1.5 rounded border border-[#101010] bg-[#101010] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded border border-[#0B2D64] bg-[#0B2D64] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#07214A] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Download Paper Clip (PNG)</span>
@@ -832,7 +832,7 @@ export function PaperClipGeneratorModal({
               type="button"
               disabled={rendering || !pngBlob}
               onClick={handleShareImage}
-              className="inline-flex items-center gap-1.5 rounded bg-[#D71920] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#B0141A] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded bg-[#D71920] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#B01218] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Share Image</span>

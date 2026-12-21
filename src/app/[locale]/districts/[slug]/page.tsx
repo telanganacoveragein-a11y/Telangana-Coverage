@@ -145,7 +145,7 @@ export default async function DistrictDetailPage({
       />
       <JsonLdScript data={collectionJsonLd} />
       <div className="border-b-2 border-tc-red pb-4">
-        <div className="text-xs text-zinc-500">
+        <div className="text-xs text-[#475569]">
           <Link href={`/${locale}`} className="hover:text-tc-red">
             Home
           </Link>{" "}
@@ -155,9 +155,9 @@ export default async function DistrictDetailPage({
           </Link>{" "}
           / <span lang="te">{districtTitle}</span>
         </div>
-        <h1 className="mt-2 text-2xl font-extrabold text-tc-black sm:text-3xl">
+        <h1 className="mt-2 text-2xl font-extrabold text-[#0B2D64] sm:text-3xl">
           <span lang="te">{districtTitle}</span>{" "}
-          <span className="text-zinc-500 font-bold text-lg sm:text-xl">
+          <span className="text-[#475569] font-bold text-lg sm:text-xl">
             ({districtNameEn} District News)
           </span>
         </h1>
@@ -189,11 +189,11 @@ export default async function DistrictDetailPage({
               />
             </>
           ) : (
-            <div className="rounded-lg border border-dashed border-tc-border bg-tc-surface p-8 text-center">
-              <p className="text-base font-semibold text-tc-black">
+            <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F1F5F9] p-8 text-center">
+              <p className="text-base font-semibold text-[#0B2D64]">
                 No published articles found for {districtNameEn} yet.
               </p>
-              <p className="mt-1 text-sm text-tc-ink-muted">
+              <p className="mt-1 text-sm text-[#475569]">
                 District dispatches will appear here once approved and
                 published.
               </p>
@@ -204,9 +204,9 @@ export default async function DistrictDetailPage({
         <aside className="min-w-0 space-y-6 lg:col-span-4">
           <AdSlot placement="sidebar_top" locale={locale} />
 
-          <section className="rounded-lg border border-tc-border bg-tc-white p-4">
-            <div className="flex items-center justify-between border-b border-tc-border pb-2">
-              <h2 className="text-base font-bold uppercase tracking-tight text-tc-black">
+          <section className="rounded-lg border border-[#E2E8F0] bg-tc-white p-4">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2">
+              <h2 className="text-base font-bold uppercase tracking-tight text-[#0B2D64]">
                 ALL 33 DISTRICTS
               </h2>
               <Link
@@ -222,7 +222,7 @@ export default async function DistrictDetailPage({
                   <Link
                     href={`/${locale}/districts/${d.slug}`}
                     lang="te"
-                    className="block rounded border border-tc-border bg-tc-surface px-2.5 py-1.5 font-medium text-tc-ink-muted hover:border-tc-red hover:text-tc-red"
+                    className="block rounded border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 py-1.5 font-medium text-[#475569] hover:border-tc-red hover:text-tc-red"
                   >
                     {d.name_te}
                   </Link>

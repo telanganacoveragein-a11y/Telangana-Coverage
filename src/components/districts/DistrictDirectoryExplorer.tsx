@@ -124,7 +124,7 @@ export function DistrictDirectoryExplorer({
   return (
     <div className="space-y-5">
       {/* Region Tabs & Quick Search Bar */}
-      <div className="space-y-3 rounded-lg border border-tc-border bg-tc-surface p-3.5 sm:p-4">
+      <div className="space-y-3 rounded-lg border border-[#E2E8F0] bg-[#F1F5F9] p-3.5 sm:p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1 sm:max-w-sm">
             <Search
@@ -137,21 +137,21 @@ export function DistrictDirectoryExplorer({
               onChange={(e) => setSearchQuery(e.target.value)}
               aria-label="Filter districts by name"
               placeholder="Quick search district (e.g. Khammam, Warangal)..."
-              className="w-full rounded-md border border-tc-border bg-tc-white py-2 pl-9 pr-8 text-sm text-tc-black placeholder:text-zinc-500 focus:border-tc-red focus:outline-none"
+              className="w-full rounded-md border border-[#E2E8F0] bg-tc-white py-2 pl-9 pr-8 text-sm text-[#0B2D64] placeholder:text-[#475569] focus:border-tc-red focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-tc-black"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-[#0B2D64]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             )}
           </div>
 
-          <p className="text-xs font-semibold text-tc-ink-muted">
+          <p className="text-xs font-semibold text-[#475569]">
             {districts.length} Telangana Districts
           </p>
         </div>
@@ -178,14 +178,14 @@ export function DistrictDirectoryExplorer({
                   "rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors",
                   isSelected
                     ? "border-tc-red bg-tc-red text-tc-white"
-                    : "border-tc-border bg-tc-white text-tc-black hover:border-tc-red hover:text-tc-red"
+                    : "border-[#E2E8F0] bg-tc-white text-[#0B2D64] hover:border-tc-red hover:text-tc-red"
                 )}
               >
                 {tab.labelEn}{" "}
                 <span
                   className={cn(
                     "ml-1 text-[11px]",
-                    isSelected ? "text-white/90" : "text-zinc-500"
+                    isSelected ? "text-white/90" : "text-[#475569]"
                   )}
                 >
                   ({count})
@@ -206,7 +206,7 @@ export function DistrictDirectoryExplorer({
               key={district.slug}
               href={`/${locale}/districts/${district.slug}`}
               className={cn(
-                "group flex flex-col justify-between rounded-lg border border-tc-border bg-tc-white p-4 transition-all hover:border-tc-red hover:shadow-sm",
+                "group flex flex-col justify-between rounded-lg border border-[#E2E8F0] bg-tc-white p-4 transition-all hover:border-tc-red hover:shadow-sm",
                 !isVisible && "hidden"
               )}
             >
@@ -215,15 +215,15 @@ export function DistrictDirectoryExplorer({
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 {district.region && (
-                  <span className="truncate rounded bg-tc-surface px-2 py-0.5 text-[11px] font-medium text-tc-ink-muted">
+                  <span className="truncate rounded bg-[#F1F5F9] px-2 py-0.5 text-[11px] font-medium text-[#475569]">
                     {district.region}
                   </span>
                 )}
               </div>
-              <h2 lang="te" className="font-telugu font-telugu-heading mt-3 text-base font-normal text-tc-black group-hover:text-tc-red">
+              <h2 lang="te" className="font-telugu font-telugu-heading mt-3 text-base font-normal text-[#0B2D64] group-hover:text-tc-red">
                 {district.name_te}
               </h2>
-              <p className="mt-0.5 text-xs text-zinc-500">
+              <p className="mt-0.5 text-xs text-[#475569]">
                 {district.name_en}
               </p>
             </Link>
@@ -232,8 +232,8 @@ export function DistrictDirectoryExplorer({
       </div>
 
       {visibleSlugs.size === 0 && (
-        <div className="rounded-lg border border-dashed border-tc-border bg-tc-surface p-8 text-center">
-          <p className="text-sm font-semibold text-tc-black">
+        <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F1F5F9] p-8 text-center">
+          <p className="text-sm font-semibold text-[#0B2D64]">
             No districts matched your current filter.
           </p>
           <button

@@ -183,13 +183,13 @@ export function ApprovalReviewPanel({
           : null;
 
   return (
-    <div className="space-y-5 rounded border border-zinc-200 bg-white p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
+    <div className="space-y-5 rounded border border-[#E2E8F0] bg-white p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
         <div>
-          <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
+          <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#0B2D64]">
             Editorial Review Decision
           </h2>
-          <p className="mt-1 text-xs text-zinc-600">
+          <p className="mt-1 text-xs text-[#475569]">
             Approving marks the story ready; publishing remains a separate
             Owner action.
           </p>
@@ -197,17 +197,17 @@ export function ApprovalReviewPanel({
 
         <Link
           href={`/admin/news/${articleId}/edit`}
-          className="rounded border border-zinc-200 bg-[#F4F4F5] px-3 py-1.5 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
+          className="rounded border border-[#E2E8F0] bg-[#F1F5F9] px-3 py-1.5 text-xs font-bold text-[#0B2D64] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
         >
           Edit Telugu Content
         </Link>
       </div>
 
       {/* Suggested Priority & Confirmed Editorial Placement */}
-      <div className="space-y-3 rounded border border-zinc-200 bg-[#F4F4F5] p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 pb-3">
+      <div className="space-y-3 rounded border border-[#E2E8F0] bg-[#F1F5F9] p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-3">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-zinc-600">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#475569]">
               Reporter Suggested Priority:
             </span>
             <span
@@ -218,7 +218,7 @@ export function ApprovalReviewPanel({
             >
               {priorityMeta.label}
             </span>
-            <span className="text-xs text-zinc-600">
+            <span className="text-xs text-[#475569]">
               — {priorityMeta.description}
             </span>
           </div>
@@ -230,7 +230,7 @@ export function ApprovalReviewPanel({
                 type="button"
                 disabled={isPending}
                 onClick={handleConfirmSuggestedApproval}
-                className="rounded bg-[#101010] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#D71920] disabled:opacity-60"
+                className="rounded bg-[#0B2D64] px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#D71920] disabled:opacity-60"
               >
                 {isPending ? "Working..." : quickConfirmLabel}
               </button>
@@ -239,11 +239,11 @@ export function ApprovalReviewPanel({
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-5">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#101010]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0B2D64]">
               Confirm Placement:
             </span>
 
-            <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#101010]">
+            <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#0B2D64]">
               <input
                 type="checkbox"
                 checked={isLead}
@@ -253,7 +253,7 @@ export function ApprovalReviewPanel({
               <span>Lead Story</span>
             </label>
 
-            <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#101010]">
+            <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#0B2D64]">
               <input
                 type="checkbox"
                 checked={isSupporting}
@@ -263,7 +263,7 @@ export function ApprovalReviewPanel({
               <span>Supporting Story</span>
             </label>
 
-            <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#101010]">
+            <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#0B2D64]">
               <input
                 type="checkbox"
                 checked={isBreaking}
@@ -282,7 +282,7 @@ export function ApprovalReviewPanel({
                 setIsSupporting(false);
                 setIsBreaking(false);
               }}
-              className="text-xs font-bold text-zinc-600 underline hover:text-[#D71920]"
+              className="text-xs font-bold text-[#475569] underline hover:text-[#D71920]"
             >
               Reset to Standard
             </button>
@@ -307,7 +307,7 @@ export function ApprovalReviewPanel({
       <div>
         <label
           htmlFor="review-feedback"
-          className="block text-xs font-bold uppercase tracking-wider text-zinc-600"
+          className="block text-xs font-bold uppercase tracking-wider text-[#475569]"
         >
           Editorial Feedback / Revision Notes (Required for Request Changes)
         </label>
@@ -317,7 +317,7 @@ export function ApprovalReviewPanel({
           value={feedback}
           onChange={(e) => setFeedback(e.target.value)}
           placeholder="Specify factual checks, Telugu spelling adjustments, headline edits, or image requirements..."
-          className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+          className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
         />
       </div>
 
@@ -375,7 +375,7 @@ export function ApprovalReviewPanel({
             type="button"
             disabled={isPending}
             onClick={handlePublishNow}
-            className="ml-auto inline-flex items-center gap-1.5 rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:cursor-not-allowed disabled:opacity-60"
+            className="ml-auto inline-flex items-center gap-1.5 rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B01218] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isPending && activeAction === "publish" && (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

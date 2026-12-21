@@ -24,7 +24,7 @@ function renderStatusTransition(metadata: Record<string, unknown>) {
   return (
     <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
       {prev && (
-        <span className="rounded border border-zinc-200 bg-[#F4F4F5] px-2 py-0.5 text-zinc-700">
+        <span className="rounded border border-[#E2E8F0] bg-[#F1F5F9] px-2 py-0.5 text-[#1E293B]">
           {prev}
         </span>
       )}
@@ -44,23 +44,23 @@ export default async function AdminAuditLogsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-zinc-200 pb-4">
+      <div className="border-b border-[#E2E8F0] pb-4">
         <div className="border-l-4 border-[#D71920] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#0B2D64] sm:text-2xl">
             Newsroom Audit Logs
           </h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="mt-1 text-sm text-[#475569]">
             Chronological, immutable trail of editorial reviews, publishing
             actions, reporter provisioning, and taxonomy updates.
           </p>
         </div>
       </div>
 
-      <div className="overflow-hidden rounded border border-zinc-200 bg-white">
+      <div className="overflow-hidden rounded border border-[#E2E8F0] bg-white">
         {logs.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-zinc-200 bg-[#F4F4F5] text-[11px] font-bold uppercase tracking-wider text-zinc-600">
+              <thead className="border-b border-[#E2E8F0] bg-[#F1F5F9] text-[11px] font-bold uppercase tracking-wider text-[#475569]">
                 <tr>
                   <th className="px-4 py-3">Timestamp (IST)</th>
                   <th className="px-4 py-3">Actor &amp; Role</th>
@@ -69,14 +69,14 @@ export default async function AdminAuditLogsPage() {
                   <th className="px-4 py-3">Status Transition</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-200">
+              <tbody className="divide-y divide-[#E2E8F0]">
                 {logs.map((log) => (
-                  <tr key={log.id} className="hover:bg-zinc-50">
-                    <td className="whitespace-nowrap px-4 py-3 text-xs tabular-nums text-zinc-500">
+                  <tr key={log.id} className="hover:bg-[#F8FAFC]">
+                    <td className="whitespace-nowrap px-4 py-3 text-xs tabular-nums text-[#475569]">
                       {formatIstDateTime(log.created_at, "en")}
                     </td>
                     <td className="px-4 py-3">
-                      <span className="font-semibold text-[#101010]">
+                      <span className="font-semibold text-[#0B2D64]">
                         {log.actorName}
                       </span>
                       <span
@@ -85,17 +85,17 @@ export default async function AdminAuditLogsPage() {
                           log.actorRole === "owner"
                             ? "bg-[#D71920]/10 text-[#D71920]"
                             : log.actorRole === "reporter"
-                              ? "border border-zinc-300 bg-[#F4F4F5] text-[#101010]"
-                              : "bg-zinc-200 text-zinc-700"
+                              ? "border border-[#CBD5E1] bg-[#F1F5F9] text-[#0B2D64]"
+                              : "bg-zinc-200 text-[#1E293B]"
                         )}
                       >
                         {log.actorRole}
                       </span>
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs font-bold text-[#101010]">
+                    <td className="px-4 py-3 font-mono text-xs font-bold text-[#0B2D64]">
                       {log.action}
                     </td>
-                    <td className="px-4 py-3 text-xs text-zinc-600">
+                    <td className="px-4 py-3 text-xs text-[#475569]">
                       <span className="font-semibold">{log.entity_type}</span>
                       {log.entity_id && (
                         <span className="ml-1.5 font-mono text-[11px] text-zinc-400">
@@ -112,7 +112,7 @@ export default async function AdminAuditLogsPage() {
             </table>
           </div>
         ) : (
-          <div className="p-8 text-center text-sm text-zinc-600">
+          <div className="p-8 text-center text-sm text-[#475569]">
             No audit log entries recorded yet.
           </div>
         )}

@@ -66,16 +66,16 @@ export default async function DistrictsDirectoryPage({
         ]}
       />
       <div className="border-b-2 border-tc-red pb-4">
-        <div className="text-xs text-zinc-500">
+        <div className="text-xs text-[#475569]">
           <Link href={`/${locale}`} className="hover:text-tc-red">
             Home
           </Link>{" "}
           / <span>33 Districts</span>
         </div>
-        <h1 className="mt-2 text-2xl font-extrabold uppercase tracking-tight text-tc-black sm:text-3xl">
+        <h1 className="mt-2 text-2xl font-extrabold uppercase tracking-tight text-[#0B2D64] sm:text-3xl">
           All 33 Telangana Districts
         </h1>
-        <p className="mt-1 text-sm text-tc-ink-muted">
+        <p className="mt-1 text-sm text-[#475569]">
           Select any district across Telangana for local Telugu news dispatches
           and regional coverage.
         </p>

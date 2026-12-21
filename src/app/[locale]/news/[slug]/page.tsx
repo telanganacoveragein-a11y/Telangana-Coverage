@@ -342,7 +342,7 @@ export default async function ArticleDetailPage({
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
-        className="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-zinc-500"
+        className="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-[#475569]"
       >
         <Link href={`/${locale}`} className="hover:text-tc-red">
           Home
@@ -421,20 +421,20 @@ export default async function ArticleDetailPage({
               Published: {formatIstDateTime(article.publishedAt, "en")}
             </time>
             <span>•</span>
-            <span className="inline-flex items-center gap-1 font-medium text-tc-ink-muted">
-              <Clock className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 font-medium text-[#475569]">
+              <Clock className="h-3.5 w-3.5 text-[#475569]" aria-hidden="true" />
               <span>{readingMinutes} min read</span>
             </span>
             <span>•</span>
-            <span className="inline-flex items-center gap-1 font-medium text-tc-ink-muted tabular-nums">
-              <Eye className="h-3.5 w-3.5 text-zinc-500" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 font-medium text-[#475569] tabular-nums">
+              <Eye className="h-3.5 w-3.5 text-[#475569]" aria-hidden="true" />
               <span>{formatViewsLabel(article.viewCount)}</span>
             </span>
           </div>
 
           {article.featuredImageUrl && (
             isVideoMediaUrl(article.featuredImageUrl) ? (
-              <div className="mt-4 overflow-hidden rounded-md border border-tc-border bg-black">
+              <div className="mt-4 overflow-hidden rounded-md border border-[#E2E8F0] bg-[#07214A]">
                 <video
                   controls
                   playsInline
@@ -444,7 +444,7 @@ export default async function ArticleDetailPage({
                 />
               </div>
             ) : article.isFallbackImage || isFallbackLogoUrl(article.featuredImageUrl) ? (
-              <div className="mt-4 flex items-center justify-center overflow-hidden rounded-md border border-tc-border bg-white p-6 sm:p-10">
+              <div className="mt-4 flex items-center justify-center overflow-hidden rounded-md border border-[#E2E8F0] bg-white p-6 sm:p-10">
                 <Image
                   src={BRAND_FALLBACK_LOGO_SRC}
                   alt={article.title}
@@ -456,7 +456,7 @@ export default async function ArticleDetailPage({
                 />
               </div>
             ) : (
-              <div className="mt-4 overflow-hidden rounded-md border border-tc-border bg-[#F8F9FA]">
+              <div className="mt-4 overflow-hidden rounded-md border border-[#E2E8F0] bg-[#F8F9FA]">
                 <Image
                   src={optimizeCloudinaryImageUrl(article.featuredImageUrl, {
                     width: 1400,
@@ -474,7 +474,7 @@ export default async function ArticleDetailPage({
           )}
 
           {/* High-Visibility Top Share, Font Controls & Language Switcher Bar */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-md border border-tc-border bg-tc-surface px-3.5 py-2.5">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#E2E8F0] bg-[#F1F5F9] px-3.5 py-2.5">
             <ShareButtons
               title={article.title}
               subheadline={article.subtitle}
@@ -494,7 +494,7 @@ export default async function ArticleDetailPage({
           </div>
 
           {youtubeEmbedUrl && (
-            <div className="mt-5 overflow-hidden rounded-md border border-tc-border bg-tc-black">
+            <div className="mt-5 overflow-hidden rounded-md border border-[#E2E8F0] bg-[#0B2D64]">
               <div className="aspect-video w-full">
                 <iframe
                   src={youtubeEmbedUrl}
@@ -531,7 +531,7 @@ export default async function ArticleDetailPage({
           />
 
           {/* Bottom Share Bar */}
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-md border border-tc-border bg-tc-surface px-3.5 py-2.5">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#E2E8F0] bg-[#F1F5F9] px-3.5 py-2.5">
             <ShareButtons
               title={article.title}
               subheadline={article.subtitle}
@@ -555,7 +555,7 @@ export default async function ArticleDetailPage({
               <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#16A34A] text-white">
                 <WhatsAppLineIcon className="h-5 w-5" />
               </span>
-              <p className="text-sm font-bold text-[#101010]">
+              <p className="text-sm font-bold text-[#0B2D64]">
                 Follow Telangana Coverage on WhatsApp for instant district alerts
               </p>
             </div>
@@ -567,7 +567,7 @@ export default async function ArticleDetailPage({
 
           {/* Continuous Reading Feed directly below the article */}
           {(districtArticles.length > 0 || moreLatestNews.length > 0) && (
-            <section className="mt-8 space-y-8 border-t border-tc-border pt-8 md:space-y-10">
+            <section className="mt-8 space-y-8 border-t border-[#E2E8F0] pt-8 md:space-y-10">
               {districtArticles.length > 0 && districtName && article.district && (
                 <div className="space-y-3">
                   <SectionHeader
@@ -616,7 +616,7 @@ export default async function ArticleDetailPage({
           <TrendingWidget articles={trendingSidebarArticles} locale={locale} />
 
           {relatedArticles.length > 0 && (
-            <section className="rounded-md border border-tc-border bg-tc-white p-3.5">
+            <section className="rounded-md border border-[#E2E8F0] bg-tc-white p-3.5">
               <SectionHeader
                 title="RELATED NEWS"
                 href={`/${locale}/categories/${article.category.slug}`}
@@ -636,7 +636,7 @@ export default async function ArticleDetailPage({
           )}
 
           {districtArticles.length > 0 && districtName && article.district && (
-            <section className="rounded-md border border-tc-border bg-tc-white p-3.5">
+            <section className="rounded-md border border-[#E2E8F0] bg-tc-white p-3.5">
               <SectionHeader
                 title={`MORE FROM ${article.district.name_en.toUpperCase()}`}
                 href={`/${locale}/districts/${article.district.slug}`}

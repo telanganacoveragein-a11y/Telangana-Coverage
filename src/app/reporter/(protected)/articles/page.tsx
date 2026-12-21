@@ -30,12 +30,12 @@ export default async function ReporterArticlesPage({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2E8F0] pb-4">
         <div className="border-l-4 border-[#D71920] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-tight text-[#101010] sm:text-2xl">
+          <h1 className="text-xl font-extrabold uppercase tracking-tight text-[#0B2D64] sm:text-2xl">
             My Articles
           </h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="mt-1 text-sm text-[#475569]">
             Manage drafts, address Owner revision notes, and track published
             stories.
           </p>
@@ -43,7 +43,7 @@ export default async function ReporterArticlesPage({
 
         <Link
           href="/reporter/articles/new"
-          className="inline-flex min-h-[38px] items-center rounded bg-[#D71920] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#B0141A]"
+          className="inline-flex min-h-[38px] items-center rounded bg-[#D71920] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#B01218]"
         >
           + New Article
         </Link>
@@ -66,7 +66,7 @@ export default async function ReporterArticlesPage({
                 "rounded border px-3.5 py-1.5 text-xs font-bold transition-colors",
                 isCurrent
                   ? "border-[#D71920] bg-[#D71920] text-white"
-                  : "border-zinc-200 bg-white text-zinc-600 hover:border-[#D71920] hover:text-[#D71920]"
+                  : "border-[#E2E8F0] bg-white text-[#475569] hover:border-[#D71920] hover:text-[#D71920]"
               )}
             >
               {tab.label}
@@ -76,11 +76,11 @@ export default async function ReporterArticlesPage({
       </div>
 
       {/* Articles Table */}
-      <div className="overflow-hidden rounded border border-zinc-200 bg-white">
+      <div className="overflow-hidden rounded border border-[#E2E8F0] bg-white">
         {articles.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-zinc-200 bg-[#F4F4F5] text-[11px] font-bold uppercase tracking-wider text-zinc-600">
+              <thead className="border-b border-[#E2E8F0] bg-[#F1F5F9] text-[11px] font-bold uppercase tracking-wider text-[#475569]">
                 <tr>
                   <th className="px-4 py-3">Headline (తెలుగు)</th>
                   <th className="px-4 py-3">Category / District</th>
@@ -89,7 +89,7 @@ export default async function ReporterArticlesPage({
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-200">
+              <tbody className="divide-y divide-[#E2E8F0]">
                 {articles.map((article) => {
                   const badge = STATUS_BADGE_STYLES[article.status];
                   const canEdit =
@@ -97,18 +97,18 @@ export default async function ReporterArticlesPage({
                     article.status === "changes_requested";
 
                   return (
-                    <tr key={article.id} className="hover:bg-zinc-50">
+                    <tr key={article.id} className="hover:bg-[#F8FAFC]">
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-[#101010]" lang="te">
+                        <p className="font-semibold text-[#0B2D64]" lang="te">
                           {article.headlineTe || article.headlineEn || article.slug}
                         </p>
                       </td>
-                      <td className="px-4 py-3 text-xs text-zinc-600">
-                        <span className="font-semibold text-[#101010]">
+                      <td className="px-4 py-3 text-xs text-[#475569]">
+                        <span className="font-semibold text-[#0B2D64]">
                           {article.categoryName}
                         </span>
                         {article.districtName && (
-                          <span className="block text-zinc-500">
+                          <span className="block text-[#475569]">
                             {article.districtName}
                           </span>
                         )}
@@ -123,7 +123,7 @@ export default async function ReporterArticlesPage({
                           {badge.label}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-xs tabular-nums text-zinc-500">
+                      <td className="px-4 py-3 text-xs tabular-nums text-[#475569]">
                         {formatIstDateTime(article.updated_at, "en")}
                       </td>
                       <td className="space-x-3 px-4 py-3 text-right">
@@ -137,7 +137,7 @@ export default async function ReporterArticlesPage({
                           <Link
                             href={`/te/news/${article.slug}`}
                             target="_blank"
-                            className="text-xs font-bold text-[#101010] hover:text-[#D71920] hover:underline"
+                            className="text-xs font-bold text-[#0B2D64] hover:text-[#D71920] hover:underline"
                           >
                             View Public
                           </Link>
@@ -150,7 +150,7 @@ export default async function ReporterArticlesPage({
             </table>
           </div>
         ) : (
-          <div className="p-8 text-center text-sm text-zinc-600">
+          <div className="p-8 text-center text-sm text-[#475569]">
             No articles found for filter &ldquo;{activeStatus.replace("_", " ")}&rdquo;.
           </div>
         )}

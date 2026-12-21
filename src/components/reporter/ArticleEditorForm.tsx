@@ -273,17 +273,17 @@ export function ArticleEditorForm({
   }
 
   const inputClass =
-    "mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20 disabled:bg-[#F4F4F5]";
+    "mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20 disabled:bg-[#F1F5F9]";
 
   function renderTeluguPanel() {
     return (
-      <div className="space-y-5 rounded border border-zinc-200 bg-white p-5">
-        <div className="flex items-center justify-between border-b border-zinc-200 pb-3">
+      <div className="space-y-5 rounded border border-[#E2E8F0] bg-white p-5">
+        <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
           <div>
-            <h3 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
+            <h3 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#0B2D64]">
               తెలుగు ఎడిషన్ (Telugu Edition)
             </h3>
-            <p className="mt-1 text-[11px] text-zinc-500">
+            <p className="mt-1 text-[11px] text-[#475569]">
               ప్రచురణ సమీక్షకు తెలుగు శీర్షిక మరియు కథనం అవసరం
             </p>
           </div>
@@ -303,11 +303,11 @@ export function ArticleEditorForm({
           <div className="flex items-center justify-between">
             <label
               htmlFor="reporter-te-title"
-              className="text-xs font-bold uppercase tracking-wider text-[#101010]"
+              className="text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
             >
               హెడ్‌లైన్ (Headline) *
             </label>
-            <span className="text-[11px] tabular-nums text-zinc-500">
+            <span className="text-[11px] tabular-nums text-[#475569]">
               {te.title.trim().length} / 240
             </span>
           </div>
@@ -327,11 +327,11 @@ export function ArticleEditorForm({
           <div className="flex items-center justify-between">
             <label
               htmlFor="reporter-te-subtitle"
-              className="text-xs font-bold uppercase tracking-wider text-[#101010]"
+              className="text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
             >
               సబ్-హెడ్‌లైన్ (Subheadline)
             </label>
-            <span className="text-[11px] tabular-nums text-zinc-500">
+            <span className="text-[11px] tabular-nums text-[#475569]">
               {te.subtitle.trim().length} / 300
             </span>
           </div>
@@ -351,11 +351,11 @@ export function ArticleEditorForm({
           <div className="flex items-center justify-between">
             <label
               htmlFor="reporter-te-content"
-              className="text-xs font-bold uppercase tracking-wider text-[#101010]"
+              className="text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
             >
               పూర్తి వార్త (Full Article Content) *
             </label>
-            <span className="text-[11px] tabular-nums text-zinc-500">
+            <span className="text-[11px] tabular-nums text-[#475569]">
               {te.content.trim().length} chars (min 50)
             </span>
           </div>
@@ -409,7 +409,7 @@ export function ArticleEditorForm({
 
       {/* Read-Only Banner */}
       {isReadOnly && (
-        <div className="rounded border border-zinc-200 bg-[#F4F4F5] p-4 text-sm text-zinc-600">
+        <div className="rounded border border-[#E2E8F0] bg-[#F1F5F9] p-4 text-sm text-[#475569]">
           {status === "published" || status === "approved"
             ? `This article is currently "${status}". Approved and published articles can only be modified by the Owner.`
             : `This article is currently "${status}" and cannot be edited right now.`}
@@ -431,9 +431,9 @@ export function ArticleEditorForm({
       )}
 
       {/* Taxonomy & Media Metadata Card */}
-      <div className="space-y-5 rounded border border-zinc-200 bg-white p-5">
-        <h2 className="border-b border-zinc-200 pb-3">
-          <span className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
+      <div className="space-y-5 rounded border border-[#E2E8F0] bg-white p-5">
+        <h2 className="border-b border-[#E2E8F0] pb-3">
+          <span className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#0B2D64]">
             Beat, Taxonomy &amp; Field Media
           </span>
         </h2>
@@ -442,7 +442,7 @@ export function ArticleEditorForm({
           <div>
             <label
               htmlFor="article-category"
-              className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+              className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
             >
               Category *
             </label>
@@ -464,7 +464,7 @@ export function ArticleEditorForm({
           <div>
             <label
               htmlFor="article-district"
-              className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+              className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
             >
               Telangana District (33 Districts)
             </label>
@@ -489,11 +489,11 @@ export function ArticleEditorForm({
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <label
                 id="suggested-priority-label"
-                className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+                className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
               >
                 Suggested Placement / Editorial Priority
               </label>
-              <span className="text-[11px] text-zinc-500">
+              <span className="text-[11px] text-[#475569]">
                 Advisory tag for the Owner desk — confirmed upon editorial approval
               </span>
             </div>
@@ -513,7 +513,7 @@ export function ArticleEditorForm({
                       isReadOnly && "cursor-not-allowed opacity-70",
                       isSelected
                         ? "border-[#D71920] bg-[#D71920]/5 ring-1 ring-[#D71920]"
-                        : "border-zinc-200 bg-[#F4F4F5]/60 hover:border-zinc-400"
+                        : "border-[#E2E8F0] bg-[#F1F5F9]/60 hover:border-zinc-400"
                     )}
                   >
                     <div className="flex items-start gap-2.5">
@@ -527,10 +527,10 @@ export function ArticleEditorForm({
                         className="mt-0.5 h-4 w-4 shrink-0 accent-[#D71920]"
                       />
                       <div className="min-w-0">
-                        <span className="block text-xs font-bold uppercase tracking-wide text-[#101010]">
+                        <span className="block text-xs font-bold uppercase tracking-wide text-[#0B2D64]">
                           {option.label}
                         </span>
-                        <span className="mt-0.5 block text-[11px] leading-snug text-zinc-600">
+                        <span className="mt-0.5 block text-[11px] leading-snug text-[#475569]">
                           {option.description}
                         </span>
                       </div>
@@ -543,19 +543,19 @@ export function ArticleEditorForm({
 
           {/* Featured Image Uploader */}
           <div className="space-y-2">
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]">
               Featured Image (Max 10 MB)
             </label>
 
             {featuredImageUrl ? (
-              <div className="relative aspect-video w-full overflow-hidden rounded border border-zinc-200 bg-[#F4F4F5]">
+              <div className="relative aspect-video w-full overflow-hidden rounded border border-[#E2E8F0] bg-[#F1F5F9]">
                 {isVideoMediaUrl(featuredImageUrl) ? (
                   <video
                     controls
                     playsInline
                     preload="metadata"
                     src={featuredImageUrl}
-                    className="h-full w-full bg-black object-cover"
+                    className="h-full w-full bg-[#07214A] object-cover"
                   />
                 ) : (
                   <Image
@@ -573,15 +573,15 @@ export function ArticleEditorForm({
                       setFeaturedImageUrl("");
                       setFeaturedMediaId("");
                     }}
-                    className="absolute right-2 top-2 rounded bg-[#101010]/85 px-2.5 py-1 text-xs font-bold text-white hover:bg-[#D71920]"
+                    className="absolute right-2 top-2 rounded bg-[#0B2D64]/85 px-2.5 py-1 text-xs font-bold text-white hover:bg-[#D71920]"
                   >
                     Remove
                   </button>
                 )}
               </div>
             ) : (
-              <label className="flex cursor-pointer flex-col items-center justify-center rounded border border-dashed border-zinc-200 bg-[#F4F4F5] p-6 text-center transition-colors hover:border-[#D71920]">
-                <span className="inline-flex items-center gap-2 text-sm font-bold text-[#101010]">
+              <label className="flex cursor-pointer flex-col items-center justify-center rounded border border-dashed border-[#E2E8F0] bg-[#F1F5F9] p-6 text-center transition-colors hover:border-[#D71920]">
+                <span className="inline-flex items-center gap-2 text-sm font-bold text-[#0B2D64]">
                   {uploadingFeatured && (
                     <Loader2 className="h-4 w-4 animate-spin text-[#D71920]" aria-hidden="true" />
                   )}
@@ -599,7 +599,7 @@ export function ArticleEditorForm({
                     />
                   </div>
                 )}
-                <span className="mt-1 text-xs text-zinc-500">
+                <span className="mt-1 text-xs text-[#475569]">
                   16:9 recommended • JPG, PNG, WebP, GIF
                 </span>
                 <input
@@ -617,7 +617,7 @@ export function ArticleEditorForm({
           <div className="space-y-2">
             <label
               htmlFor="article-youtube"
-              className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+              className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
             >
               YouTube Video URL / ID (Optional)
             </label>
@@ -638,7 +638,7 @@ export function ArticleEditorForm({
             )}
 
             {youtubeEmbedUrl && (
-              <div className="aspect-video w-full overflow-hidden rounded border border-zinc-200 bg-[#101010]">
+              <div className="aspect-video w-full overflow-hidden rounded border border-[#E2E8F0] bg-[#0B2D64]">
                 <iframe
                   src={youtubeEmbedUrl}
                   title="YouTube video preview"
@@ -653,11 +653,11 @@ export function ArticleEditorForm({
           {/* Additional Gallery Images Uploader */}
           <div className="space-y-3 lg:col-span-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#101010]">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#0B2D64]">
                 Additional Gallery Images ({galleryMedia.length})
               </label>
               {!isReadOnly && (
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-zinc-200 bg-[#F4F4F5] px-3 py-1.5 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]">
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#E2E8F0] bg-[#F1F5F9] px-3 py-1.5 text-xs font-bold text-[#0B2D64] transition-colors hover:border-[#D71920] hover:text-[#D71920]">
                   {uploadingGallery && (
                     <Loader2 className="h-3.5 w-3.5 animate-spin text-[#D71920]" aria-hidden="true" />
                   )}
@@ -683,7 +683,7 @@ export function ArticleEditorForm({
                 {galleryMedia.map((item) => (
                   <div
                     key={item.id}
-                    className="relative aspect-video overflow-hidden rounded border border-zinc-200 bg-[#F4F4F5]"
+                    className="relative aspect-video overflow-hidden rounded border border-[#E2E8F0] bg-[#F1F5F9]"
                   >
                     {isVideoMediaUrl(item.url) ? (
                       <video
@@ -691,7 +691,7 @@ export function ArticleEditorForm({
                         playsInline
                         preload="metadata"
                         src={item.url}
-                        className="h-full w-full bg-black object-cover"
+                        className="h-full w-full bg-[#07214A] object-cover"
                       />
                     ) : (
                       <Image
@@ -708,7 +708,7 @@ export function ArticleEditorForm({
                           type="button"
                           onClick={() => handleInsertGalleryItem(item)}
                           title="Insert into Telugu article at cursor"
-                          className="absolute left-1.5 top-1.5 rounded bg-[#101010]/90 px-2 py-0.5 text-[11px] font-bold text-white transition-colors hover:bg-[#D71920]"
+                          className="absolute left-1.5 top-1.5 rounded bg-[#0B2D64]/90 px-2 py-0.5 text-[11px] font-bold text-white transition-colors hover:bg-[#D71920]"
                         >
                           Insert into Article
                         </button>
@@ -719,7 +719,7 @@ export function ArticleEditorForm({
                               prev.filter((entry) => entry.id !== item.id)
                             )
                           }
-                          className="absolute right-1.5 top-1.5 rounded bg-[#101010]/85 px-2 py-0.5 text-[11px] font-bold text-white hover:bg-[#D71920]"
+                          className="absolute right-1.5 top-1.5 rounded bg-[#0B2D64]/85 px-2 py-0.5 text-[11px] font-bold text-white hover:bg-[#D71920]"
                         >
                           Remove
                         </button>
@@ -737,11 +737,11 @@ export function ArticleEditorForm({
       {renderTeluguPanel()}
 
       {/* Action Bar: Preview + Save Draft + Submit for Owner Review (Strictly NO Publish button) */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-zinc-200 bg-white p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-[#E2E8F0] bg-white p-4">
         <button
           type="button"
           onClick={() => setPreviewOpen(true)}
-          className="rounded border border-zinc-200 bg-[#F4F4F5] px-4 py-2 text-sm font-bold text-[#101010] transition-colors hover:border-[#101010]"
+          className="rounded border border-[#E2E8F0] bg-[#F1F5F9] px-4 py-2 text-sm font-bold text-[#0B2D64] transition-colors hover:border-[#0B2D64]"
         >
           Preview Article
         </button>
@@ -752,7 +752,7 @@ export function ArticleEditorForm({
               type="button"
               disabled={isPending || uploadingFeatured || uploadingGallery}
               onClick={() => handleSave("draft")}
-              className="inline-flex items-center gap-1.5 rounded border border-[#101010] bg-white px-5 py-2 text-sm font-bold text-[#101010] transition-colors hover:bg-[#F4F4F5] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded border border-[#0B2D64] bg-white px-5 py-2 text-sm font-bold text-[#0B2D64] transition-colors hover:bg-[#F1F5F9] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isPending && savingIntent === "draft" && (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -767,7 +767,7 @@ export function ArticleEditorForm({
               type="button"
               disabled={isPending || uploadingFeatured || uploadingGallery}
               onClick={() => handleSave("submit")}
-              className="inline-flex items-center gap-1.5 rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B01218] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isPending && savingIntent === "submit" && (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -790,17 +790,17 @@ export function ArticleEditorForm({
           aria-label="Article preview"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
         >
-          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-lg border border-zinc-200 bg-white shadow-xl">
+          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-lg border border-[#E2E8F0] bg-white shadow-xl">
             <div className="h-1.5 w-full bg-[#D71920]" />
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-zinc-200 bg-white px-6 py-4">
-              <span className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E2E8F0] bg-white px-6 py-4">
+              <span className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#0B2D64]">
                 తెలుగు ప్రివ్యూ (Article Preview)
               </span>
 
               <button
                 type="button"
                 onClick={() => setPreviewOpen(false)}
-                className="rounded border border-zinc-200 px-3 py-1 text-xs font-bold text-[#101010] hover:border-[#D71920] hover:text-[#D71920]"
+                className="rounded border border-[#E2E8F0] px-3 py-1 text-xs font-bold text-[#0B2D64] hover:border-[#D71920] hover:text-[#D71920]"
               >
                 Close
               </button>
@@ -814,7 +814,7 @@ export function ArticleEditorForm({
                   </span>
                 )}
                 {selectedDistrict && (
-                  <span className="rounded bg-[#F4F4F5] px-2.5 py-0.5 text-zinc-600">
+                  <span className="rounded bg-[#F1F5F9] px-2.5 py-0.5 text-[#475569]">
                     {selectedDistrict.name_te}
                   </span>
                 )}
@@ -830,25 +830,25 @@ export function ArticleEditorForm({
                 )}
               </div>
 
-              <h2 className="text-2xl font-extrabold text-[#101010]">
+              <h2 className="text-2xl font-extrabold text-[#0B2D64]">
                 {te.title || "(ఇంకా శీర్షిక రాయలేదు)"}
               </h2>
 
               {te.subtitle && (
-                <p className="text-base font-medium text-zinc-600">
+                <p className="text-base font-medium text-[#475569]">
                   {te.subtitle}
                 </p>
               )}
 
               {featuredImageUrl && (
-                <div className="overflow-hidden rounded border border-zinc-200 bg-[#F8F9FA]">
+                <div className="overflow-hidden rounded border border-[#E2E8F0] bg-[#F8F9FA]">
                   {isVideoMediaUrl(featuredImageUrl) ? (
                     <video
                       controls
                       playsInline
                       preload="metadata"
                       src={featuredImageUrl}
-                      className="aspect-video w-full bg-black object-contain"
+                      className="aspect-video w-full bg-[#07214A] object-contain"
                     />
                   ) : (
                     <Image
@@ -864,7 +864,7 @@ export function ArticleEditorForm({
               )}
 
               {youtubeEmbedUrl && (
-                <div className="aspect-video w-full overflow-hidden rounded border border-zinc-200 bg-[#101010]">
+                <div className="aspect-video w-full overflow-hidden rounded border border-[#E2E8F0] bg-[#0B2D64]">
                   <iframe
                     src={youtubeEmbedUrl}
                     title="Preview YouTube embed"
@@ -888,7 +888,7 @@ export function ArticleEditorForm({
                   className="mt-0 text-sm sm:text-base"
                 />
               ) : (
-                <p className="text-sm text-zinc-500">
+                <p className="text-sm text-[#475569]">
                   (ఇంకా కథనం రాయలేదు)
                 </p>
               )}

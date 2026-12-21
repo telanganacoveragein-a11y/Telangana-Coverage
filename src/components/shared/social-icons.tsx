@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils/cn";
 
 export const SOCIAL_TILE_BASE_CLASSES =
-  "inline-flex items-center justify-center rounded-md border border-zinc-200 bg-white text-[#101010] shadow-xs transition-colors hover:bg-zinc-100 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400";
+  "inline-flex items-center justify-center rounded-md border border-[#E2E8F0] bg-white text-[#0B2D64] shadow-xs transition-colors hover:bg-[#F1F5F9] hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400";
 
 export const SOCIAL_TILE_SIZE_CLASSES = {
   bar: "h-9 w-9",

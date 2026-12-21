@@ -297,12 +297,12 @@ export function ReportersManager({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2E8F0] pb-4">
         <div className="border-l-4 border-[#D71920] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#0B2D64] sm:text-2xl">
             Reporters Management
           </h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="mt-1 text-sm text-[#475569]">
             Provision invite-only reporter accounts, assign districts, and
             manage active permissions.
           </p>
@@ -311,7 +311,7 @@ export function ReportersManager({
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex min-h-[38px] items-center rounded bg-[#D71920] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#B0141A]"
+          className="inline-flex min-h-[38px] items-center rounded bg-[#D71920] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#B01218]"
         >
           + Add / Provision Reporter
         </button>
@@ -332,11 +332,11 @@ export function ReportersManager({
       )}
 
       {/* Reporters Table */}
-      <div className="overflow-hidden rounded border border-zinc-200 bg-white">
+      <div className="overflow-hidden rounded border border-[#E2E8F0] bg-white">
         {reporters.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-left text-sm">
-              <thead className="border-b border-zinc-200 bg-[#F4F4F5] text-[11px] font-bold uppercase tracking-wider text-zinc-600">
+              <thead className="border-b border-[#E2E8F0] bg-[#F1F5F9] text-[11px] font-bold uppercase tracking-wider text-[#475569]">
                 <tr>
                   <th className="px-4 py-3">Reporter</th>
                   <th className="px-4 py-3">Assigned District</th>
@@ -345,11 +345,11 @@ export function ReportersManager({
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-200">
+              <tbody className="divide-y divide-[#E2E8F0]">
                 {reporters.map((item) => {
                   const isEditing = editingReporterId === item.profile.id;
                   return (
-                    <tr key={item.profile.id} className="hover:bg-zinc-50">
+                    <tr key={item.profile.id} className="hover:bg-[#F8FAFC]">
                       <td className="px-4 py-3">
                         {isEditing ? (
                           <div className="space-y-2">
@@ -361,7 +361,7 @@ export function ReportersManager({
                                 className="h-9 w-9 text-xs"
                               />
                               <div className="flex flex-wrap items-center gap-1.5">
-                                <label className="cursor-pointer rounded bg-[#101010] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#D71920]">
+                                <label className="cursor-pointer rounded bg-[#0B2D64] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#D71920]">
                                   {uploadingAvatar
                                     ? "Uploading..."
                                     : editAvatarUrl
@@ -380,7 +380,7 @@ export function ReportersManager({
                                     type="button"
                                     disabled={uploadingAvatar || isPending}
                                     onClick={() => setEditAvatarUrl("")}
-                                    className="rounded border border-zinc-200 bg-white px-2 py-1 text-[11px] font-bold text-[#101010] hover:border-[#D71920] hover:text-[#D71920]"
+                                    className="rounded border border-[#E2E8F0] bg-white px-2 py-1 text-[11px] font-bold text-[#0B2D64] hover:border-[#D71920] hover:text-[#D71920]"
                                   >
                                     Remove
                                   </button>
@@ -391,7 +391,7 @@ export function ReportersManager({
                               type="text"
                               value={editName}
                               onChange={(e) => setEditName(e.target.value)}
-                              className="w-full rounded border border-zinc-200 bg-white px-2.5 py-1.5 text-xs text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+                              className="w-full rounded border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
                               placeholder="Full name (English)"
                             />
                             <input
@@ -399,14 +399,14 @@ export function ReportersManager({
                               lang="te"
                               value={editNameTe}
                               onChange={(e) => setEditNameTe(e.target.value)}
-                              className="w-full rounded border border-zinc-200 bg-white px-2.5 py-1.5 text-xs text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+                              className="w-full rounded border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
                               placeholder="Telugu name (తెలుగు పేరు)"
                             />
                             <input
                               type="tel"
                               value={editPhone}
                               onChange={(e) => setEditPhone(e.target.value)}
-                              className="w-full rounded border border-zinc-200 bg-white px-2.5 py-1.5 text-xs text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+                              className="w-full rounded border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
                               placeholder="Phone"
                             />
                           </div>
@@ -419,13 +419,13 @@ export function ReportersManager({
                               className="h-9 w-9 text-xs"
                             />
                             <div className="min-w-0">
-                              <p className="font-semibold text-[#101010]">
+                              <p className="font-semibold text-[#0B2D64]">
                                 {item.profile.full_name}
                                 {item.profile.full_name_te
                                   ? ` (${item.profile.full_name_te})`
                                   : ""}
                               </p>
-                              <p className="text-xs text-zinc-500">
+                              <p className="text-xs text-[#475569]">
                                 {item.profile.email}
                                 {item.profile.phone
                                   ? ` • ${item.profile.phone}`
@@ -436,12 +436,12 @@ export function ReportersManager({
                         )}
                       </td>
 
-                      <td className="px-4 py-3 text-xs text-zinc-600">
+                      <td className="px-4 py-3 text-xs text-[#475569]">
                         {isEditing ? (
                           <select
                             value={editDistrictId}
                             onChange={(e) => setEditDistrictId(e.target.value)}
-                            className="rounded border border-zinc-200 bg-white px-2.5 py-1.5 text-xs text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+                            className="rounded border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
                           >
                             <option value="">All / Statewide</option>
                             {districts.map((d) => (
@@ -455,7 +455,7 @@ export function ReportersManager({
                         )}
                       </td>
 
-                      <td className="px-4 py-3 text-xs font-bold tabular-nums text-[#101010]">
+                      <td className="px-4 py-3 text-xs font-bold tabular-nums text-[#0B2D64]">
                         {item.totalArticles} /{" "}
                         <span className="text-emerald-600">
                           {item.publishedArticles} published
@@ -464,7 +464,7 @@ export function ReportersManager({
 
                       <td className="px-4 py-3">
                         {isEditing ? (
-                          <label className="flex items-center gap-1.5 text-xs font-semibold text-[#101010]">
+                          <label className="flex items-center gap-1.5 text-xs font-semibold text-[#0B2D64]">
                             <input
                               type="checkbox"
                               checked={editActive}
@@ -505,7 +505,7 @@ export function ReportersManager({
                               type="button"
                               disabled={isPending}
                               onClick={() => setEditingReporterId(null)}
-                              className="rounded border border-zinc-200 px-2.5 py-1 text-xs font-bold text-[#101010]"
+                              className="rounded border border-[#E2E8F0] px-2.5 py-1 text-xs font-bold text-[#0B2D64]"
                             >
                               Cancel
                             </button>
@@ -514,7 +514,7 @@ export function ReportersManager({
                           <button
                             type="button"
                             onClick={() => startEditing(item)}
-                            className="rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-bold text-[#101010] hover:border-[#D71920] hover:text-[#D71920]"
+                            className="rounded border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-bold text-[#0B2D64] hover:border-[#D71920] hover:text-[#D71920]"
                           >
                             Edit
                           </button>
@@ -527,9 +527,9 @@ export function ReportersManager({
             </table>
           </div>
         ) : (
-          <div className="p-8 text-center text-sm text-zinc-600">
+          <div className="p-8 text-center text-sm text-[#475569]">
             No reporter accounts provisioned yet. Click{" "}
-            <span className="font-bold text-[#101010]">
+            <span className="font-bold text-[#0B2D64]">
               + Add / Provision Reporter
             </span>{" "}
             to create one.
@@ -548,18 +548,18 @@ export function ReportersManager({
           }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
         >
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg border border-zinc-200 bg-white shadow-xl">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg border border-[#E2E8F0] bg-white shadow-xl">
             <div className="h-1.5 w-full bg-[#D71920]" />
             <div className="p-5 sm:p-6">
-              <div className="flex items-center justify-between border-b border-zinc-200 pb-3">
-                <h2 className="border-l-4 border-[#D71920] pl-3 text-base font-extrabold uppercase tracking-wide text-[#101010]">
+              <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+                <h2 className="border-l-4 border-[#D71920] pl-3 text-base font-extrabold uppercase tracking-wide text-[#0B2D64]">
                   Provision New Reporter
                 </h2>
                 <button
                   type="button"
                   disabled={isCreating}
                   onClick={closeCreateModal}
-                  className="rounded border border-zinc-200 px-2.5 py-1 text-xs font-bold text-[#101010] hover:border-[#D71920] hover:text-[#D71920] disabled:opacity-50"
+                  className="rounded border border-[#E2E8F0] px-2.5 py-1 text-xs font-bold text-[#0B2D64] hover:border-[#D71920] hover:text-[#D71920] disabled:opacity-50"
                 >
                   Close
                 </button>
@@ -578,7 +578,7 @@ export function ReportersManager({
                 <div>
                   <label
                     htmlFor="create-reporter-fullname"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+                    className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
                   >
                     Full Name *
                   </label>
@@ -590,14 +590,14 @@ export function ReportersManager({
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Ramesh Goud"
-                    className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20 disabled:bg-[#F4F4F5]"
+                    className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20 disabled:bg-[#F1F5F9]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="create-reporter-email"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+                    className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
                   >
                     Email Address *
                   </label>
@@ -609,7 +609,7 @@ export function ReportersManager({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="reporter@telanganacoverage.in"
-                    className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20 disabled:bg-[#F4F4F5]"
+                    className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20 disabled:bg-[#F1F5F9]"
                   />
                 </div>
 
@@ -617,7 +617,7 @@ export function ReportersManager({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <label
                       htmlFor="create-reporter-password"
-                      className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+                      className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
                     >
                       Temporary Password *
                     </label>
@@ -646,7 +646,7 @@ export function ReportersManager({
                       }}
                       placeholder="Min 8 chars, letter + number"
                       className={cn(
-                        "w-full rounded border border-zinc-200 bg-white py-2 pl-3 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20 disabled:bg-[#F4F4F5]",
+                        "w-full rounded border border-[#E2E8F0] bg-white py-2 pl-3 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20 disabled:bg-[#F1F5F9]",
                         password ? "pr-20" : "pr-10"
                       )}
                     />
@@ -663,7 +663,7 @@ export function ReportersManager({
                               : "Copy temporary password"
                           }
                           title={copiedPassword ? "Copied!" : "Copy password"}
-                          className="inline-flex h-7 items-center gap-1 rounded border border-zinc-200 bg-[#F4F4F5] px-1.5 text-[11px] font-bold text-[#101010] hover:border-[#D71920] hover:text-[#D71920]"
+                          className="inline-flex h-7 items-center gap-1 rounded border border-[#E2E8F0] bg-[#F1F5F9] px-1.5 text-[11px] font-bold text-[#0B2D64] hover:border-[#D71920] hover:text-[#D71920]"
                         >
                           {copiedPassword ? (
                             <Check className="h-3 w-3 text-emerald-600" aria-hidden="true" />
@@ -681,7 +681,7 @@ export function ReportersManager({
                           showPassword ? "Hide password" : "Show password"
                         }
                         title={showPassword ? "Hide password" : "Show password"}
-                        className="inline-flex h-7 w-7 items-center justify-center rounded text-zinc-500 hover:bg-[#F4F4F5] hover:text-[#101010]"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0B2D64]"
                       >
                         {showPassword ? (
                           <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -691,7 +691,7 @@ export function ReportersManager({
                       </button>
                     </div>
                   </div>
-                  <p className="mt-1 text-[11px] text-zinc-500">
+                  <p className="mt-1 text-[11px] text-[#475569]">
                     Must be at least 8 characters with at least one letter and
                     one number.
                   </p>
@@ -701,7 +701,7 @@ export function ReportersManager({
                   <div>
                     <label
                       htmlFor="create-reporter-district"
-                      className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+                      className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
                     >
                       Assigned District
                     </label>
@@ -710,7 +710,7 @@ export function ReportersManager({
                       disabled={isCreating}
                       value={assignedDistrictId}
                       onChange={(e) => setAssignedDistrictId(e.target.value)}
-                      className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20 disabled:bg-[#F4F4F5]"
+                      className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20 disabled:bg-[#F1F5F9]"
                     >
                       <option value="">All / Statewide</option>
                       {districts.map((d) => (
@@ -724,7 +724,7 @@ export function ReportersManager({
                   <div>
                     <label
                       htmlFor="create-reporter-phone"
-                      className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+                      className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
                     >
                       Phone Number
                     </label>
@@ -735,24 +735,24 @@ export function ReportersManager({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+91 98XXXXXXXX"
-                      className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20 disabled:bg-[#F4F4F5]"
+                      className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20 disabled:bg-[#F1F5F9]"
                     />
                   </div>
                 </div>
 
-                <div className="flex flex-wrap justify-end gap-2 border-t border-zinc-200 pt-4">
+                <div className="flex flex-wrap justify-end gap-2 border-t border-[#E2E8F0] pt-4">
                   <button
                     type="button"
                     disabled={isCreating}
                     onClick={closeCreateModal}
-                    className="rounded border border-zinc-200 bg-white px-4 py-2 text-sm font-bold text-[#101010] hover:bg-[#F4F4F5] disabled:opacity-50"
+                    className="rounded border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-bold text-[#0B2D64] hover:bg-[#F1F5F9] disabled:opacity-50"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isCreating}
-                    className="rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B01218] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {isCreating
                       ? "Creating Reporter..."

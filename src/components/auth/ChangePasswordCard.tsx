@@ -69,15 +69,15 @@ export function ChangePasswordCard({ className }: ChangePasswordCardProps) {
   return (
     <section
       className={cn(
-        "space-y-5 rounded border border-zinc-200 bg-white p-5 sm:p-6",
+        "space-y-5 rounded border border-[#E2E8F0] bg-white p-5 sm:p-6",
         className
       )}
     >
-      <div className="border-b border-zinc-200 pb-3">
-        <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
+      <div className="border-b border-[#E2E8F0] pb-3">
+        <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#0B2D64]">
           Change Password
         </h2>
-        <p className="mt-1.5 text-xs text-zinc-600">
+        <p className="mt-1.5 text-xs text-[#475569]">
           Update your account password anytime without signing out.{" "}
           {PASSWORD_RULE_HINT}
         </p>
@@ -102,7 +102,7 @@ export function ChangePasswordCard({ className }: ChangePasswordCardProps) {
           <div>
             <label
               htmlFor="change-new-password"
-              className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+              className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
             >
               New Password
             </label>
@@ -116,14 +116,14 @@ export function ChangePasswordCard({ className }: ChangePasswordCardProps) {
               required
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3.5 py-2 text-sm text-[#101010] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+              className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0B2D64] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
             />
           </div>
 
           <div>
             <label
               htmlFor="change-confirm-password"
-              className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+              className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
             >
               Confirm New Password
             </label>
@@ -137,7 +137,7 @@ export function ChangePasswordCard({ className }: ChangePasswordCardProps) {
               required
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3.5 py-2 text-sm text-[#101010] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+              className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0B2D64] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
             />
           </div>
         </div>
@@ -146,7 +146,7 @@ export function ChangePasswordCard({ className }: ChangePasswordCardProps) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:opacity-60"
+            className="rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B01218] disabled:opacity-60"
           >
             {isSubmitting ? "Updating Password..." : "Update Password"}
           </button>

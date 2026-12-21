@@ -22,27 +22,27 @@ export function AuthorAttributionCard({
   const cleanBio = bio?.trim() || "";
 
   return (
-    <div className="mt-6 flex items-start gap-3.5 rounded-md border border-tc-border bg-tc-surface/70 p-4">
+    <div className="mt-6 flex items-start gap-3.5 rounded-md border border-[#E2E8F0] bg-[#F1F5F9]/70 p-4">
       <AuthorAvatar
         name={name}
         avatarUrl={avatarUrl}
         initials={initials}
         size="md"
-        className="border-zinc-200"
+        className="border-[#E2E8F0]"
       />
 
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+        <p className="text-[11px] font-bold uppercase tracking-wider text-[#475569]">
           Reported By
         </p>
-        <p lang="te" className="truncate text-sm font-extrabold text-tc-black sm:text-base">
+        <p lang="te" className="truncate text-sm font-extrabold text-[#0B2D64] sm:text-base">
           {name}
         </p>
-        <p className="truncate text-xs font-medium text-tc-ink-muted">
+        <p className="truncate text-xs font-medium text-[#475569]">
           {roleLine}
         </p>
         {cleanBio && (
-          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-zinc-600">
+          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#475569]">
             {cleanBio}
           </p>
         )}

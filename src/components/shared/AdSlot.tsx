@@ -188,7 +188,7 @@ export async function AdSlot({
         target="_blank"
         rel="noopener noreferrer sponsored"
         className={cn(
-          "flex w-full items-center justify-center overflow-hidden rounded border border-zinc-200 bg-[#FAFAFA]",
+          "flex w-full items-center justify-center overflow-hidden rounded border border-[#E2E8F0] bg-[#FAFAFA]",
           isHorizontal ? "px-2 py-2" : "p-2",
           placement === "header_banner" && "max-w-4xl"
         )}

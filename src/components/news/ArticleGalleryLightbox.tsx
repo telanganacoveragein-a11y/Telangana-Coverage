@@ -75,10 +75,10 @@ export function ArticleGalleryLightbox({
           return (
           <figure
             key={item.id}
-            className="overflow-hidden rounded-md border border-tc-border bg-tc-surface"
+            className="overflow-hidden rounded-md border border-[#E2E8F0] bg-[#F1F5F9]"
           >
             {isVideo ? (
-              <div className="aspect-video w-full bg-black">
+              <div className="aspect-video w-full bg-[#07214A]">
                 <video
                   controls
                   playsInline
@@ -133,7 +133,7 @@ export function ArticleGalleryLightbox({
               </button>
             )}
             {item.caption && (
-              <figcaption className="px-3 py-2 text-xs text-tc-ink-muted">
+              <figcaption className="px-3 py-2 text-xs text-[#475569]">
                 {item.caption}
               </figcaption>
             )}
@@ -156,7 +156,7 @@ export function ArticleGalleryLightbox({
             className="fixed inset-0"
           />
 
-          <div className="relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-zinc-700 bg-tc-black text-tc-white shadow-2xl">
+          <div className="relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-zinc-700 bg-[#0B2D64] text-tc-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-2.5 text-xs">
               <span className="font-semibold text-zinc-300 tabular-nums">
                 {activeIndex + 1} / {items.length}
@@ -165,13 +165,13 @@ export function ArticleGalleryLightbox({
                 type="button"
                 onClick={() => setActiveIndex(null)}
                 aria-label="Close"
-                className="inline-flex h-8 w-8 items-center justify-center rounded border border-zinc-700 text-zinc-200 transition-colors hover:bg-zinc-800 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex h-8 w-8 items-center justify-center rounded border border-zinc-700 text-zinc-200 transition-colors hover:bg-[#0B2D64] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="relative aspect-video w-full bg-black">
+            <div className="relative aspect-video w-full bg-[#07214A]">
               <Image
                 src={optimizeCloudinaryImageUrl(activeItem.publicUrl, {
                   width: 1600,

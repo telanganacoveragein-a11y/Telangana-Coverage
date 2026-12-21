@@ -79,7 +79,7 @@ export function HeaderSearchBar({
           id="header-mobile-search-panel"
           className={
             isLight
-              ? "basis-full border-t border-tc-border pt-2.5 md:hidden"
+              ? "basis-full border-t border-[#E2E8F0] pt-2.5 md:hidden"
               : "basis-full border-t border-white/20 pt-2 md:hidden"
           }
         >

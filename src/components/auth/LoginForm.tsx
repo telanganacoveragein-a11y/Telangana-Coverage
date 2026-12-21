@@ -117,13 +117,13 @@ export function LoginForm({
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F4F4F5] px-4 py-10 sm:px-6">
-      <div className="w-full max-w-md overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8FAFC] px-4 py-10 sm:px-6">
+      <div className="w-full max-w-md overflow-hidden rounded-lg border border-[#E2E8F0] bg-white shadow-sm">
         {/* Top Broadcast Crimson Accent Bar */}
         <div className="h-1.5 w-full bg-[#D71920]" />
 
         {/* Editorial Masthead Header */}
-        <div className="border-b border-zinc-200 bg-white px-6 py-5 text-center">
+        <div className="border-b border-[#E2E8F0] bg-white px-6 py-5 text-center">
           <Link href="/te" className="inline-flex justify-center">
             <Image
               src="/images/telangana-coverage-logo.png"
@@ -134,12 +134,12 @@ export function LoginForm({
               className="mx-auto h-14 w-auto object-contain"
             />
           </Link>
-          <p className="mt-1.5 text-[11px] font-semibold text-zinc-600">
+          <p className="mt-1.5 text-[11px] font-semibold text-[#475569]">
             {brandNameTe} • Independent Digital News
           </p>
           <div className="mt-3">
-            <span className="inline-flex items-center gap-1.5 rounded border border-zinc-200 bg-[#F4F4F5] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#101010]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D71920]" />
+            <span className="inline-flex items-center gap-1.5 rounded border border-[#0B2D64]/20 bg-[#0B2D64] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FFD43B]" />
               {portalRole === "owner"
                 ? "OWNER / EDITOR-IN-CHIEF"
                 : "REPORTER DESK"}
@@ -151,14 +151,14 @@ export function LoginForm({
           {mode === "login" ? (
             <>
               <div className="border-l-4 border-[#D71920] pl-3">
-                <h1 className="text-lg font-extrabold uppercase tracking-wide text-[#101010]">
+                <h1 className="text-lg font-extrabold uppercase tracking-wide text-[#0B2D64]">
                   {title}
                 </h1>
-                <p className="mt-1 text-sm text-zinc-600">{subtitle}</p>
+                <p className="mt-1 text-sm text-[#475569]">{subtitle}</p>
               </div>
 
               {notice && (
-                <div className="mt-4 rounded border border-zinc-200 bg-[#F4F4F5] px-3.5 py-2.5 text-xs text-zinc-600">
+                <div className="mt-4 rounded border border-[#E2E8F0] bg-[#F1F5F9] px-3.5 py-2.5 text-xs text-[#475569]">
                   {notice}
                 </div>
               )}
@@ -182,7 +182,7 @@ export function LoginForm({
                 <div>
                   <label
                     htmlFor="login-email"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+                    className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
                   >
                     Email Address
                   </label>
@@ -198,7 +198,7 @@ export function LoginForm({
                       if (clientError) setClientError(null);
                     }}
                     placeholder="name@telanganacoverage.in"
-                    className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-[#101010] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+                    className="mt-1.5 w-full rounded border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#1E293B] placeholder:text-[#64748B] transition-colors focus:border-[#0B2D64] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
                   />
                 </div>
 
@@ -206,7 +206,7 @@ export function LoginForm({
                   <div className="flex items-center justify-between">
                     <label
                       htmlFor="login-password"
-                      className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+                      className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
                     >
                       Password
                     </label>
@@ -230,7 +230,7 @@ export function LoginForm({
                         setLoginPassword(e.target.value);
                         if (clientError) setClientError(null);
                       }}
-                      className="w-full rounded border border-zinc-200 bg-white py-2.5 pl-3.5 pr-11 text-sm text-[#101010] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+                      className="w-full rounded border border-[#CBD5E1] bg-white py-2.5 pl-3.5 pr-11 text-sm text-[#1E293B] transition-colors focus:border-[#0B2D64] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
                     />
                     <button
                       type="button"
@@ -239,7 +239,7 @@ export function LoginForm({
                         showPassword ? "Hide password" : "Show password"
                       }
                       title={showPassword ? "Hide password" : "Show password"}
-                      className="absolute right-2 inline-flex h-8 w-8 items-center justify-center rounded text-zinc-500 transition-colors hover:bg-[#F4F4F5] hover:text-[#101010]"
+                      className="absolute right-2 inline-flex h-8 w-8 items-center justify-center rounded text-[#475569] transition-colors hover:bg-[#F1F5F9] hover:text-[#0B2D64]"
                     >
                       {showPassword ? (
                         <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -254,7 +254,7 @@ export function LoginForm({
                   type="submit"
                   disabled={isPending}
                   aria-busy={isPending || undefined}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded bg-[#D71920] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded bg-[#D71920] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#B01218] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isPending && (
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -266,10 +266,10 @@ export function LoginForm({
           ) : (
             <>
               <div className="border-l-4 border-[#D71920] pl-3">
-                <h1 className="text-lg font-extrabold uppercase tracking-wide text-[#101010]">
+                <h1 className="text-lg font-extrabold uppercase tracking-wide text-[#0B2D64]">
                   Forgot Password
                 </h1>
-                <p className="mt-1 text-sm text-zinc-600">
+                <p className="mt-1 text-sm text-[#475569]">
                   Enter your registered{" "}
                   {portalRole === "owner" ? "owner" : "reporter"} email address
                   to receive a password reset link.
@@ -293,7 +293,7 @@ export function LoginForm({
                 <div>
                   <label
                     htmlFor="forgot-reset-email"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+                    className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
                   >
                     Registered Email Address
                   </label>
@@ -306,7 +306,7 @@ export function LoginForm({
                     value={resetEmail}
                     onChange={(e) => setResetEmail(e.target.value)}
                     placeholder="name@telanganacoverage.in"
-                    className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-[#101010] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+                    className="mt-1.5 w-full rounded border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#1E293B] placeholder:text-[#64748B] transition-colors focus:border-[#0B2D64] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
                   />
                 </div>
 
@@ -314,7 +314,7 @@ export function LoginForm({
                   type="submit"
                   disabled={resetPending}
                   aria-busy={resetPending || undefined}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded bg-[#D71920] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded bg-[#D71920] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#B01218] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {resetPending && (
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -327,7 +327,7 @@ export function LoginForm({
                 <button
                   type="button"
                   onClick={returnToLoginMode}
-                  className="w-full rounded border border-zinc-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#101010] transition-colors hover:bg-[#F4F4F5]"
+                  className="w-full rounded border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm font-semibold text-[#0B2D64] transition-colors hover:bg-[#F1F5F9]"
                 >
                   ← Back to Sign In
                 </button>
@@ -335,8 +335,8 @@ export function LoginForm({
             </>
           )}
 
-          <div className="mt-6 border-t border-zinc-200 pt-4 text-center text-xs text-zinc-600">
-            <Link href="/te" className="font-medium hover:text-[#D71920] hover:underline">
+          <div className="mt-6 border-t border-[#E2E8F0] pt-4 text-center text-xs text-[#475569]">
+            <Link href="/te" className="font-medium text-[#0B2D64] hover:text-[#D71920] hover:underline">
               ← Back to Telangana Coverage News Portal
             </Link>
           </div>

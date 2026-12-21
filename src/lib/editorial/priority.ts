@@ -19,7 +19,7 @@ export const EDITORIAL_PRIORITY_OPTIONS: ReadonlyArray<EditorialPriorityOption> 
       label: "Standard Post",
       shortLabel: "Standard",
       description: "Regular beat or section dispatch",
-      badgeClassName: "border border-zinc-200 bg-[#F4F4F5] text-zinc-700",
+      badgeClassName: "border border-[#E2E8F0] bg-[#F1F5F9] text-[#1E293B]",
     },
     {
       value: "supporting",
@@ -33,7 +33,7 @@ export const EDITORIAL_PRIORITY_OPTIONS: ReadonlyArray<EditorialPriorityOption> 
       label: "Lead Story Candidate",
       shortLabel: "Lead Candidate",
       description: "Top front-page banner candidate",
-      badgeClassName: "bg-[#101010] text-white",
+      badgeClassName: "bg-[#0B2D64] text-white",
     },
     {
       value: "breaking",

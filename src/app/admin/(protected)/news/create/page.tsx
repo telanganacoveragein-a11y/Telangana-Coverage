@@ -12,7 +12,7 @@ export default async function AdminCreateNewsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-zinc-200 pb-4">
+      <div className="border-b border-[#E2E8F0] pb-4">
         <Link
           href="/admin/news"
           className="text-xs font-bold text-[#D71920] hover:underline"
@@ -20,10 +20,10 @@ export default async function AdminCreateNewsPage() {
           ← Back to News Management
         </Link>
         <div className="mt-2 border-l-4 border-[#D71920] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#0B2D64] sm:text-2xl">
             Create Telugu Article (Owner)
           </h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="mt-1 text-sm text-[#475569]">
             Author a Telugu news story and save as Draft, Approved, or Publish
             Live.
           </p>

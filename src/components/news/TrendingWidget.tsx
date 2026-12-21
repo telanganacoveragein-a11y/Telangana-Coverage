@@ -81,7 +81,7 @@ export function TrendingWidget({
               <Link
                 href={href}
                 prefetch={true}
-                className="relative h-16 w-24 shrink-0 overflow-hidden rounded-sm border border-tc-border bg-white"
+                className="relative h-16 w-24 shrink-0 overflow-hidden rounded-sm border border-[#E2E8F0] bg-white"
               >
                 {(() => {
                   const rawUrl = article.featuredImageUrl;

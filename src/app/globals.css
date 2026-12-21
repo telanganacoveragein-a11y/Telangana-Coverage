@@ -11,9 +11,9 @@
   --ink-muted: #475569;
   --border-cool: #E2E8F0;
   --tc-red: #D71920;
-  --tc-black: #101010;
+  --tc-black: #0B2D64;
   --surface: #ffffff;
-  --surface-muted: #f4f6f8;
+  --surface-muted: #F8FAFC;
   --ink: #1E293B;
   --ink-muted-legacy: #475569;
   --border: #E2E8F0;
@@ -31,9 +31,9 @@
   --color-border-cool: #E2E8F0;
   --color-tc-red: #D71920;
   --color-tc-red-dark: #B01218;
-  --color-tc-black: #101010;
+  --color-tc-black: #0B2D64;
   --color-tc-white: #FFFFFF;
-  --color-tc-surface: #F4F4F5;
+  --color-tc-surface: #F1F5F9;
   --color-tc-ink-muted: #475569;
   --color-tc-border: #E2E8F0;
   --color-tc-success: #16A34A;
@@ -341,7 +341,7 @@ h3.line-clamp-3 {
   font-size: 1.25rem;
   font-weight: 800;
   line-height: 1.35;
-  color: #101010;
+  color: #0B2D64;
 }
 
 .tc-wysiwyg-editor h3 {
@@ -349,7 +349,7 @@ h3.line-clamp-3 {
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.4;
-  color: #101010;
+  color: #0B2D64;
 }
 
 [lang="te"] .tc-wysiwyg-editor h2,
@@ -387,7 +387,7 @@ h3.line-clamp-3 {
   background-color: var(--color-tc-surface);
   padding: 0.75rem 1rem;
   font-style: italic;
-  color: #101010;
+  color: #0B2D64;
 }
 
 .tc-wysiwyg-editor blockquote p + p {

@@ -11,7 +11,7 @@ export function HomeSkeleton() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
         {/* Main Column */}
         <div className="space-y-6 lg:col-span-8">
-          <div className="flex items-center justify-between border-b-2 border-zinc-200 pb-2">
+          <div className="flex items-center justify-between border-b-2 border-[#E2E8F0] pb-2">
             <div className="h-5 w-32 rounded bg-zinc-200" />
             <div className="flex gap-1.5">
               <div className="h-8 w-8 rounded bg-zinc-200" />
@@ -27,7 +27,7 @@ export function HomeSkeleton() {
               {Array.from({ length: 6 }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="overflow-hidden rounded border border-zinc-200 bg-white"
+                  className="overflow-hidden rounded border border-[#E2E8F0] bg-white"
                 >
                   <div className="aspect-video w-full bg-zinc-200/80" />
                   <div className="space-y-2 p-3.5">
@@ -43,13 +43,13 @@ export function HomeSkeleton() {
 
         {/* Right Sidebar */}
         <aside className="space-y-5 lg:col-span-4">
-          <div className="aspect-video w-full rounded bg-zinc-800/20" />
-          <div className="h-28 w-full rounded border border-zinc-200 bg-white p-4">
+          <div className="aspect-video w-full rounded bg-[#0B2D64]/20" />
+          <div className="h-28 w-full rounded border border-[#E2E8F0] bg-white p-4">
             <div className="h-4 w-2/3 rounded bg-zinc-200" />
             <div className="mt-3 h-9 w-full rounded bg-emerald-200/60" />
           </div>
           <div className="h-56 w-full rounded bg-zinc-200/70" />
-          <div className="space-y-3 rounded border border-zinc-200 bg-white p-3.5">
+          <div className="space-y-3 rounded border border-[#E2E8F0] bg-white p-3.5">
             <div className="h-5 w-32 rounded bg-zinc-200" />
             {Array.from({ length: 4 }).map((_, idx) => (
               <div key={idx} className="flex gap-3 pt-2">
@@ -74,7 +74,7 @@ export function ArticleListSkeleton() {
       aria-label="Loading stories"
       className="mx-auto w-full max-w-[72rem] animate-pulse space-y-6 px-3 py-5 sm:space-y-8 sm:px-4 sm:py-7"
     >
-      <div className="border-b-2 border-zinc-200 pb-4">
+      <div className="border-b-2 border-[#E2E8F0] pb-4">
         <div className="h-3 w-36 rounded bg-zinc-200" />
         <div className="mt-3 h-8 w-64 rounded bg-zinc-200" />
         <div className="mt-2 h-4 w-80 max-w-full rounded bg-zinc-100" />
@@ -85,7 +85,7 @@ export function ArticleListSkeleton() {
           {Array.from({ length: 6 }).map((_, idx) => (
             <div
               key={idx}
-              className="flex overflow-hidden rounded border border-zinc-200 bg-white"
+              className="flex overflow-hidden rounded border border-[#E2E8F0] bg-white"
             >
               <div className="m-2 h-20 w-28 shrink-0 rounded bg-zinc-200 sm:m-0 sm:h-28 sm:w-44 sm:rounded-none" />
               <div className="flex-1 space-y-2.5 p-3">
@@ -138,7 +138,7 @@ export function ArticleDetailSkeleton() {
 
         <aside className="space-y-6 lg:col-span-4">
           <div className="h-56 w-full rounded bg-zinc-200/80" />
-          <div className="h-72 w-full rounded border border-zinc-200 bg-white p-4" />
+          <div className="h-72 w-full rounded border border-[#E2E8F0] bg-white p-4" />
         </aside>
       </div>
     </div>
@@ -152,7 +152,7 @@ export function WorkspaceSkeleton() {
       aria-label="Loading workspace"
       className="animate-pulse space-y-6"
     >
-      <div className="flex items-center justify-between border-b border-zinc-200 pb-4">
+      <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
         <div className="space-y-2">
           <div className="h-6 w-56 rounded bg-zinc-200" />
           <div className="h-4 w-80 max-w-full rounded bg-zinc-100" />
@@ -164,7 +164,7 @@ export function WorkspaceSkeleton() {
         {Array.from({ length: 4 }).map((_, idx) => (
           <div
             key={idx}
-            className="h-24 rounded border border-zinc-200 bg-white p-4"
+            className="h-24 rounded border border-[#E2E8F0] bg-white p-4"
           >
             <div className="h-3 w-24 rounded bg-zinc-200" />
             <div className="mt-3 h-7 w-16 rounded bg-zinc-200" />
@@ -172,7 +172,7 @@ export function WorkspaceSkeleton() {
         ))}
       </div>
 
-      <div className="space-y-3 rounded border border-zinc-200 bg-white p-5">
+      <div className="space-y-3 rounded border border-[#E2E8F0] bg-white p-5">
         <div className="h-5 w-40 rounded bg-zinc-200" />
         {Array.from({ length: 5 }).map((_, idx) => (
           <div key={idx} className="h-12 w-full rounded bg-zinc-100" />

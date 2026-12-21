@@ -110,25 +110,25 @@ export function OwnerProfileForm({ initialProfile }: OwnerProfileFormProps) {
   }
 
   const inputClass =
-    "mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20";
+    "mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-6 rounded border border-zinc-200 bg-white p-5 sm:p-6"
+      className="space-y-6 rounded border border-[#E2E8F0] bg-white p-5 sm:p-6"
     >
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-200 pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E2E8F0] pb-4">
         <div className="border-l-4 border-[#D71920] pl-3">
-          <h2 className="text-lg font-extrabold uppercase tracking-wide text-[#101010]">
+          <h2 className="text-lg font-extrabold uppercase tracking-wide text-[#0B2D64]">
             Editor-in-Chief / Owner Profile
           </h2>
-          <p className="mt-0.5 text-xs text-zinc-600">
+          <p className="mt-0.5 text-xs text-[#475569]">
             Update your name, title, and profile photo displayed in the Owner
             Console header bar and on stories you author.
           </p>
         </div>
 
-        <span className="rounded bg-[#F4F4F5] px-2.5 py-1 text-xs font-semibold text-zinc-700">
+        <span className="rounded bg-[#F1F5F9] px-2.5 py-1 text-xs font-semibold text-[#1E293B]">
           {initialProfile.email}
         </span>
       </div>
@@ -148,7 +148,7 @@ export function OwnerProfileForm({ initialProfile }: OwnerProfileFormProps) {
       )}
 
       {/* Circular Profile Photo Upload */}
-      <div className="flex flex-wrap items-center gap-4 rounded border border-zinc-200 bg-[#F4F4F5] p-4">
+      <div className="flex flex-wrap items-center gap-4 rounded border border-[#E2E8F0] bg-[#F1F5F9] p-4">
         <div className="aspect-square shrink-0">
           <AuthorAvatar
             name={fullName || "Owner"}
@@ -159,15 +159,15 @@ export function OwnerProfileForm({ initialProfile }: OwnerProfileFormProps) {
         </div>
 
         <div className="min-w-0 flex-1 space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#101010]">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#0B2D64]">
             Profile Photo
           </p>
-          <p className="text-xs text-zinc-600">
+          <p className="text-xs text-[#475569]">
             Square portrait recommended (JPG, PNG, WebP). Appears in the command
             bar and article bylines.
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded bg-[#101010] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#D71920]">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded bg-[#0B2D64] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#D71920]">
               {uploadingAvatar && (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
               )}
@@ -191,7 +191,7 @@ export function OwnerProfileForm({ initialProfile }: OwnerProfileFormProps) {
                 type="button"
                 disabled={uploadingAvatar || isPending}
                 onClick={() => setAvatarUrl("")}
-                className="rounded border border-zinc-300 bg-white px-3 py-1.5 text-xs font-bold text-[#101010] hover:border-[#D71920] hover:text-[#D71920] disabled:opacity-50"
+                className="rounded border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-bold text-[#0B2D64] hover:border-[#D71920] hover:text-[#D71920] disabled:opacity-50"
               >
                 Remove Photo
               </button>
@@ -204,7 +204,7 @@ export function OwnerProfileForm({ initialProfile }: OwnerProfileFormProps) {
         <div>
           <label
             htmlFor="owner-fullname"
-            className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+            className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
           >
             Full Name (English) *
           </label>
@@ -222,7 +222,7 @@ export function OwnerProfileForm({ initialProfile }: OwnerProfileFormProps) {
         <div>
           <label
             htmlFor="owner-fullname-te"
-            className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+            className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
           >
             Full Name (Telugu)
           </label>
@@ -240,7 +240,7 @@ export function OwnerProfileForm({ initialProfile }: OwnerProfileFormProps) {
         <div className="sm:col-span-2 lg:col-span-1">
           <label
             htmlFor="owner-designation"
-            className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+            className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
           >
             Designation / Title
           </label>
@@ -255,11 +255,11 @@ export function OwnerProfileForm({ initialProfile }: OwnerProfileFormProps) {
         </div>
       </div>
 
-      <div className="flex justify-end border-t border-zinc-200 pt-4">
+      <div className="flex justify-end border-t border-[#E2E8F0] pt-4">
         <button
           type="submit"
           disabled={isPending || uploadingAvatar}
-          className="inline-flex items-center gap-1.5 rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B01218] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isPending && (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

@@ -194,7 +194,7 @@ export function PublicIssuesPortal({
   return (
     <div className="mx-auto w-full max-w-[72rem] space-y-6 px-3 py-6 sm:px-4">
       {/* Header Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border-b-4 border-[#D71920] bg-[#101010] px-5 py-4 text-white shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border-b-4 border-[#D71920] bg-[#0B2D64] px-5 py-4 text-white shadow-sm">
         <div>
           <h1 className="text-xl font-extrabold tracking-tight sm:text-2xl">
             Public Issues Portal (
@@ -217,8 +217,8 @@ export function PublicIssuesPortal({
       {/* Main 2-Column Grid: Card 1 (Submit) + Card 2 (Status Tracking) */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Card 1 — Submit Issue Form */}
-        <section className="rounded-lg border border-zinc-200 bg-white p-5 shadow-xs sm:p-6 lg:col-span-7">
-          <h2 className="border-b-2 border-[#D71920] pb-2.5 text-lg font-extrabold text-[#101010] sm:text-xl">
+        <section className="rounded-lg border border-[#E2E8F0] bg-white p-5 shadow-xs sm:p-6 lg:col-span-7">
+          <h2 className="border-b-2 border-[#D71920] pb-2.5 text-lg font-extrabold text-[#0B2D64] sm:text-xl">
             ✍️ Submit Your Issue
           </h2>
 
@@ -249,7 +249,7 @@ export function PublicIssuesPortal({
                     Tracking ID:
                   </p>
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="rounded bg-[#101010] px-3.5 py-1.5 font-mono text-base font-extrabold tracking-wider text-[#facc15]">
+                    <span className="rounded bg-[#0B2D64] px-3.5 py-1.5 font-mono text-base font-extrabold tracking-wider text-[#facc15]">
                       {generatedTrackingId}
                     </span>
                     <button
@@ -286,7 +286,7 @@ export function PublicIssuesPortal({
 
           <form onSubmit={handleSubmitIssue} className="mt-5 space-y-4">
             {/* Anonymous Checkbox */}
-            <label className="flex cursor-pointer items-start gap-2.5 rounded-md border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs font-semibold text-[#101010] sm:text-sm">
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-md border border-[#E2E8F0] bg-zinc-50 px-3.5 py-2.5 text-xs font-semibold text-[#0B2D64] sm:text-sm">
               <input
                 type="checkbox"
                 checked={isAnonymous}
@@ -304,7 +304,7 @@ export function PublicIssuesPortal({
                 <div>
                   <label
                     htmlFor="issue-reporter-name"
-                    className="block text-sm font-bold text-[#101010]"
+                    className="block text-sm font-bold text-[#0B2D64]"
                   >
                     Full Name *
                   </label>
@@ -315,14 +315,14 @@ export function PublicIssuesPortal({
                     value={reporterName}
                     onChange={(e) => setReporterName(e.target.value)}
                     placeholder="Enter your full name"
-                    className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none"
+                    className="mt-1 w-full rounded border border-[#CBD5E1] px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="issue-reporter-phone"
-                    className="block text-sm font-bold text-[#101010]"
+                    className="block text-sm font-bold text-[#0B2D64]"
                   >
                     Phone / WhatsApp *
                   </label>
@@ -333,7 +333,7 @@ export function PublicIssuesPortal({
                     value={reporterPhone}
                     onChange={(e) => setReporterPhone(e.target.value)}
                     placeholder="10-digit mobile number"
-                    className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none"
+                    className="mt-1 w-full rounded border border-[#CBD5E1] px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none"
                   />
                 </div>
               </div>
@@ -343,7 +343,7 @@ export function PublicIssuesPortal({
               <div>
                 <label
                   htmlFor="issue-district"
-                  className="block text-sm font-bold text-[#101010]"
+                  className="block text-sm font-bold text-[#0B2D64]"
                 >
                   District *
                 </label>
@@ -352,7 +352,7 @@ export function PublicIssuesPortal({
                   required
                   value={districtId}
                   onChange={(e) => setDistrictId(e.target.value)}
-                  className="mt-1 w-full rounded border border-zinc-300 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none"
+                  className="mt-1 w-full rounded border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none"
                 >
                   <option value="">-- Select District --</option>
                   {districts.map((dist) => (
@@ -366,7 +366,7 @@ export function PublicIssuesPortal({
               <div>
                 <label
                   htmlFor="issue-location"
-                  className="block text-sm font-bold text-[#101010]"
+                  className="block text-sm font-bold text-[#0B2D64]"
                 >
                   Mandal / Village / Ward *
                 </label>
@@ -377,7 +377,7 @@ export function PublicIssuesPortal({
                   value={locationDetail}
                   onChange={(e) => setLocationDetail(e.target.value)}
                   placeholder="e.g., Amberpet, Ward 12"
-                  className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none"
+                  className="mt-1 w-full rounded border border-[#CBD5E1] px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none"
                 />
               </div>
             </div>
@@ -385,7 +385,7 @@ export function PublicIssuesPortal({
             <div>
               <label
                 htmlFor="issue-title"
-                className="block text-sm font-bold text-[#101010]"
+                className="block text-sm font-bold text-[#0B2D64]"
               >
                 Issue Title *
               </label>
@@ -396,14 +396,14 @@ export function PublicIssuesPortal({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., No drinking water for 4 days"
-                className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none"
+                className="mt-1 w-full rounded border border-[#CBD5E1] px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="issue-description"
-                className="block text-sm font-bold text-[#101010]"
+                className="block text-sm font-bold text-[#0B2D64]"
               >
                 Issue Details *
               </label>
@@ -414,19 +414,19 @@ export function PublicIssuesPortal({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe the issue, when it started, and who is affected..."
-                className="mt-1 w-full rounded border border-zinc-300 px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none"
+                className="mt-1 w-full rounded border border-[#CBD5E1] px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="issue-evidence"
-                className="block text-sm font-bold text-[#101010]"
+                className="block text-sm font-bold text-[#0B2D64]"
               >
                 Upload Photo (Optional — JPG, PNG, WEBP)
               </label>
               <div className="mt-1 flex flex-wrap items-center gap-3">
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded border border-zinc-300 bg-zinc-50 px-3.5 py-2 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded border border-[#CBD5E1] bg-zinc-50 px-3.5 py-2 text-xs font-bold text-[#0B2D64] transition-colors hover:border-[#D71920] hover:text-[#D71920]">
                   <ImagePlus className="h-4 w-4" aria-hidden="true" />
                   <span>
                     {evidenceFile
@@ -462,7 +462,7 @@ export function PublicIssuesPortal({
                     width={320}
                     height={160}
                     unoptimized
-                    className="max-h-40 w-auto rounded border border-zinc-200 object-contain"
+                    className="max-h-40 w-auto rounded border border-[#E2E8F0] object-contain"
                   />
                 </div>
               )}
@@ -492,8 +492,8 @@ export function PublicIssuesPortal({
 
         {/* Card 2 — Status Tracking */}
         <section className="space-y-4 lg:col-span-5">
-          <div className="rounded-lg border border-zinc-200 bg-white p-5 shadow-xs sm:p-6">
-            <h2 className="border-b-2 border-[#101010] pb-2.5 text-lg font-extrabold text-[#101010] sm:text-xl">
+          <div className="rounded-lg border border-[#E2E8F0] bg-white p-5 shadow-xs sm:p-6">
+            <h2 className="border-b-2 border-[#0B2D64] pb-2.5 text-lg font-extrabold text-[#0B2D64] sm:text-xl">
               🔍 Track Your Issue
             </h2>
 
@@ -507,12 +507,12 @@ export function PublicIssuesPortal({
                 value={trackInput}
                 onChange={(e) => setTrackInput(e.target.value)}
                 placeholder="Enter Tracking ID (e.g., TC-2026-1234)"
-                className="w-full rounded border border-zinc-300 px-3 py-2.5 text-sm text-[#101010] placeholder:text-zinc-500 focus:border-[#D71920] focus:outline-none"
+                className="w-full rounded border border-[#CBD5E1] px-3 py-2.5 text-sm text-[#0B2D64] placeholder:text-[#475569] focus:border-[#D71920] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={isTracking}
-                className="inline-flex w-full items-center justify-center gap-2 rounded bg-[#101010] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#D71920] disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded bg-[#0B2D64] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#D71920] disabled:opacity-60"
               >
                 {isTracking ? (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -533,9 +533,9 @@ export function PublicIssuesPortal({
             )}
 
             {trackedIssue && (
-              <div className="mt-4 space-y-3 rounded-md border border-zinc-200 bg-zinc-50 p-4">
+              <div className="mt-4 space-y-3 rounded-md border border-[#E2E8F0] bg-zinc-50 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-extrabold text-[#101010]">
+                  <span className="font-mono text-xs font-extrabold text-[#0B2D64]">
                     {trackedIssue.tracking_id}
                   </span>
                   <span
@@ -549,11 +549,11 @@ export function PublicIssuesPortal({
                   </span>
                 </div>
 
-                <h3 className="text-sm font-bold text-[#101010] sm:text-base">
+                <h3 className="text-sm font-bold text-[#0B2D64] sm:text-base">
                   {trackedIssue.title}
                 </h3>
 
-                <p className="text-xs text-zinc-600">
+                <p className="text-xs text-[#475569]">
                   {trackedIssue.district
                     ? `${trackedIssue.district.name_en} • `
                     : ""}
@@ -561,7 +561,7 @@ export function PublicIssuesPortal({
                 </p>
 
                 {trackedIssue.admin_note && (
-                  <div className="rounded border border-zinc-200 bg-white p-3 text-xs leading-relaxed text-[#101010]">
+                  <div className="rounded border border-[#E2E8F0] bg-white p-3 text-xs leading-relaxed text-[#0B2D64]">
                     <p className="font-bold text-[#D71920]">
                       Editorial Update:
                     </p>
@@ -569,7 +569,7 @@ export function PublicIssuesPortal({
                   </div>
                 )}
 
-                <p className="text-[11px] text-zinc-500">
+                <p className="text-[11px] text-[#475569]">
                   Last Updated:{" "}
                   {formatIstDateTime(trackedIssue.updated_at, "en")}
                 </p>
@@ -580,13 +580,13 @@ export function PublicIssuesPortal({
       </div>
 
       {/* Card 3 — Resolved Issues */}
-      <section className="rounded-lg border border-zinc-200 bg-white p-5 shadow-xs sm:p-6">
-        <h2 className="border-b-2 border-emerald-600 pb-2.5 text-lg font-extrabold text-[#101010] sm:text-xl">
+      <section className="rounded-lg border border-[#E2E8F0] bg-white p-5 shadow-xs sm:p-6">
+        <h2 className="border-b-2 border-emerald-600 pb-2.5 text-lg font-extrabold text-[#0B2D64] sm:text-xl">
           ✅ Resolved Issues
         </h2>
 
         {resolvedIssues.length === 0 ? (
-          <p className="py-6 text-center text-sm font-medium text-zinc-600">
+          <p className="py-6 text-center text-sm font-medium text-[#475569]">
             No resolved issues yet.
           </p>
         ) : (
@@ -594,11 +594,11 @@ export function PublicIssuesPortal({
             {resolvedIssues.map((item) => (
               <article
                 key={item.id}
-                className="flex flex-col justify-between gap-3 rounded-md border border-zinc-200 bg-zinc-50 p-4"
+                className="flex flex-col justify-between gap-3 rounded-md border border-[#E2E8F0] bg-zinc-50 p-4"
               >
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold text-zinc-600">
+                    <span className="font-mono text-xs font-bold text-[#475569]">
                       {item.tracking_id}
                     </span>
                     <span className="rounded-full border border-emerald-300 bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-900">
@@ -606,7 +606,7 @@ export function PublicIssuesPortal({
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-[#101010]">
+                  <h3 className="text-base font-bold text-[#0B2D64]">
                     {item.title}
                   </h3>
 
@@ -615,7 +615,7 @@ export function PublicIssuesPortal({
                     {item.location_detail}
                   </p>
 
-                  <p className="line-clamp-3 text-xs leading-relaxed text-zinc-700 sm:text-sm">
+                  <p className="line-clamp-3 text-xs leading-relaxed text-[#1E293B] sm:text-sm">
                     {item.description}
                   </p>
 
@@ -627,7 +627,7 @@ export function PublicIssuesPortal({
                   )}
 
                   {item.evidence_url && (
-                    <div className="relative h-40 w-full overflow-hidden rounded border border-zinc-200 bg-white">
+                    <div className="relative h-40 w-full overflow-hidden rounded border border-[#E2E8F0] bg-white">
                       <Image
                         src={item.evidence_url}
                         alt={item.title}
@@ -640,7 +640,7 @@ export function PublicIssuesPortal({
                   )}
                 </div>
 
-                <p className="text-[11px] text-zinc-500">
+                <p className="text-[11px] text-[#475569]">
                   Resolved on: {formatIstDateTime(item.updated_at, "en")}
                 </p>
               </article>

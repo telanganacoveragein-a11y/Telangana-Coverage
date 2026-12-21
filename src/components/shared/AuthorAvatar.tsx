@@ -42,7 +42,7 @@ export function AuthorAvatar({
   return (
     <span
       className={cn(
-        "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-zinc-200 bg-tc-red/10 font-extrabold text-tc-red",
+        "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#E2E8F0] bg-tc-red/10 font-extrabold text-tc-red",
         dims.container,
         dims.text,
         className

@@ -97,11 +97,11 @@ export function ArticleReaderControls({
       role="group"
       aria-label="Article font size controls"
       className={cn(
-        "inline-flex items-center gap-1 rounded-md border border-tc-border bg-tc-white p-0.5",
+        "inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] bg-tc-white p-0.5",
         className
       )}
     >
-      <span className="px-1.5 text-[11px] font-semibold text-zinc-500">
+      <span className="px-1.5 text-[11px] font-semibold text-[#475569]">
         Text:
       </span>
 
@@ -111,7 +111,7 @@ export function ArticleReaderControls({
         disabled={!canDecrease}
         aria-label="Decrease font size"
         title="Smaller text"
-        className="rounded px-2 py-1 text-xs font-bold text-tc-black transition-colors hover:bg-tc-surface focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-tc-red disabled:cursor-not-allowed disabled:opacity-40"
+        className="rounded px-2 py-1 text-xs font-bold text-[#0B2D64] transition-colors hover:bg-[#F1F5F9] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-tc-red disabled:cursor-not-allowed disabled:opacity-40"
       >
         A-
       </button>
@@ -126,7 +126,7 @@ export function ArticleReaderControls({
           "rounded px-2 py-1 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-tc-red",
           scale === "md"
             ? "bg-tc-red text-tc-white"
-            : "text-tc-black hover:bg-tc-surface"
+            : "text-[#0B2D64] hover:bg-[#F1F5F9]"
         )}
       >
         A
@@ -138,7 +138,7 @@ export function ArticleReaderControls({
         disabled={!canIncrease}
         aria-label="Increase font size"
         title="Larger text"
-        className="rounded px-2 py-1 text-xs font-bold text-tc-black transition-colors hover:bg-tc-surface focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-tc-red disabled:cursor-not-allowed disabled:opacity-40"
+        className="rounded px-2 py-1 text-xs font-bold text-[#0B2D64] transition-colors hover:bg-[#F1F5F9] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-tc-red disabled:cursor-not-allowed disabled:opacity-40"
       >
         A+
       </button>

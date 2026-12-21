@@ -164,12 +164,12 @@ export function BreakingNewsManager({
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-zinc-200 pb-4">
+      <div className="border-b border-[#E2E8F0] pb-4">
         <div className="border-l-4 border-[#D71920] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#0B2D64] sm:text-2xl">
             Breaking News Ticker
           </h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="mt-1 text-sm text-[#475569]">
             Publish bilingual breaking news alerts with priority ordering and
             optional start/end schedules.
           </p>
@@ -193,10 +193,10 @@ export function BreakingNewsManager({
       {/* Create / Edit Form */}
       <form
         onSubmit={handleSubmit}
-        className="space-y-5 rounded border border-zinc-200 bg-white p-5"
+        className="space-y-5 rounded border border-[#E2E8F0] bg-white p-5"
       >
-        <div className="flex items-center justify-between border-b border-zinc-200 pb-3">
-          <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
+        <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+          <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#0B2D64]">
             {editingId ? "Edit Breaking News Item" : "Add Breaking News Ticker"}
           </h2>
           {editingId && (
@@ -212,7 +212,7 @@ export function BreakingNewsManager({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]">
               Telugu Ticker Headline *
             </label>
             <input
@@ -222,12 +222,12 @@ export function BreakingNewsManager({
               value={headlineTe}
               onChange={(e) => setHeadlineTe(e.target.value)}
               placeholder="బ్రేకింగ్ న్యూస్ తెలుగు శీర్షిక..."
-              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+              className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]">
               English Ticker Headline *
             </label>
             <input
@@ -236,20 +236,20 @@ export function BreakingNewsManager({
               value={headlineEn}
               onChange={(e) => setHeadlineEn(e.target.value)}
               placeholder="Breaking news English headline..."
-              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+              className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]">
               Link Published Article
             </label>
             <select
               value={articleId}
               onChange={(e) => setArticleId(e.target.value)}
-              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+              className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
             >
               <option value="">-- No linked story --</option>
               {publishedArticles.map((a) => (
@@ -261,7 +261,7 @@ export function BreakingNewsManager({
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]">
               Priority (Higher = First)
             </label>
             <input
@@ -270,37 +270,37 @@ export function BreakingNewsManager({
               max={999}
               value={priority}
               onChange={(e) => setPriority(Number(e.target.value))}
-              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+              className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]">
               Starts At (Optional)
             </label>
             <input
               type="datetime-local"
               value={startsAt}
               onChange={(e) => setStartsAt(e.target.value)}
-              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+              className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#101010]">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]">
               Ends / Expires At (Optional)
             </label>
             <input
               type="datetime-local"
               value={endsAt}
               onChange={(e) => setEndsAt(e.target.value)}
-              className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+              className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
             />
           </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <label className="flex items-center gap-2 text-sm font-medium text-[#101010]">
+          <label className="flex items-center gap-2 text-sm font-medium text-[#0B2D64]">
             <input
               type="checkbox"
               checked={isActive}
@@ -313,7 +313,7 @@ export function BreakingNewsManager({
           <button
             type="submit"
             disabled={isPending}
-            className="rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:opacity-60"
+            className="rounded bg-[#D71920] px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B01218] disabled:opacity-60"
           >
             {isPending
               ? "Saving..."
@@ -325,11 +325,11 @@ export function BreakingNewsManager({
       </form>
 
       {/* Ticker Items Table */}
-      <div className="overflow-hidden rounded border border-zinc-200 bg-white">
+      <div className="overflow-hidden rounded border border-[#E2E8F0] bg-white">
         {items.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-zinc-200 bg-[#F4F4F5] text-[11px] font-bold uppercase tracking-wider text-zinc-600">
+              <thead className="border-b border-[#E2E8F0] bg-[#F1F5F9] text-[11px] font-bold uppercase tracking-wider text-[#475569]">
                 <tr>
                   <th className="px-4 py-3">Priority</th>
                   <th className="px-4 py-3">Bilingual Ticker</th>
@@ -338,21 +338,21 @@ export function BreakingNewsManager({
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-200">
+              <tbody className="divide-y divide-[#E2E8F0]">
                 {items.map((item) => (
-                  <tr key={item.id} className="hover:bg-zinc-50">
-                    <td className="px-4 py-3 text-xs font-extrabold tabular-nums text-[#101010]">
+                  <tr key={item.id} className="hover:bg-[#F8FAFC]">
+                    <td className="px-4 py-3 text-xs font-extrabold tabular-nums text-[#0B2D64]">
                       {item.priority}
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-[#101010]">
+                      <p className="font-semibold text-[#0B2D64]">
                         {item.text_en}
                       </p>
-                      <p className="mt-0.5 text-xs text-zinc-600" lang="te">
+                      <p className="mt-0.5 text-xs text-[#475569]" lang="te">
                         {item.text_te}
                       </p>
                     </td>
-                    <td className="px-4 py-3 text-xs tabular-nums text-zinc-500">
+                    <td className="px-4 py-3 text-xs tabular-nums text-[#475569]">
                       <p>
                         Start:{" "}
                         {item.starts_at
@@ -375,7 +375,7 @@ export function BreakingNewsManager({
                           "rounded px-2.5 py-0.5 text-[11px] font-bold",
                           item.is_active
                             ? "bg-emerald-600 text-white"
-                            : "bg-zinc-200 text-zinc-700"
+                            : "bg-zinc-200 text-[#1E293B]"
                         )}
                       >
                         {item.is_active ? "Active" : "Inactive"}
@@ -385,7 +385,7 @@ export function BreakingNewsManager({
                       <button
                         type="button"
                         onClick={() => startEdit(item)}
-                        className="rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-bold text-[#101010] hover:border-[#101010]"
+                        className="rounded border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-bold text-[#0B2D64] hover:border-[#0B2D64]"
                       >
                         Edit
                       </button>
@@ -404,7 +404,7 @@ export function BreakingNewsManager({
             </table>
           </div>
         ) : (
-          <div className="p-8 text-center text-sm text-zinc-600">
+          <div className="p-8 text-center text-sm text-[#475569]">
             No breaking news items configured yet.
           </div>
         )}

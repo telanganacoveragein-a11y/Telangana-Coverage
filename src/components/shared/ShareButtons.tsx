@@ -222,7 +222,7 @@ export function ShareButtons({
       )}
     >
       {!isCompact && (
-        <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-zinc-600">
+        <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-[#475569]">
           Share
         </span>
       )}
@@ -289,7 +289,7 @@ export function ShareButtons({
         {copied && (
           <span
             role="status"
-            className="pointer-events-none absolute -top-8 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded bg-[#101010] px-2 py-0.5 text-[11px] font-semibold text-white shadow-sm"
+            className="pointer-events-none absolute -top-8 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded bg-[#0B2D64] px-2 py-0.5 text-[11px] font-semibold text-white shadow-sm"
           >
             {labels.copied}
           </span>

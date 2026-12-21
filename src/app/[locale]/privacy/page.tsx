@@ -75,28 +75,28 @@ export default async function PrivacyPolicyPage({
         />
 
         <div className="border-b-2 border-tc-red pb-4">
-          <div className="text-xs text-zinc-500">
+          <div className="text-xs text-[#475569]">
             <Link href={`/${locale}`} className="hover:text-tc-red">
               Home
             </Link>{" "}
             / <span>{pageTitle}</span>
           </div>
-          <h1 className="mt-2 text-3xl font-extrabold text-tc-black">
+          <h1 className="mt-2 text-3xl font-extrabold text-[#0B2D64]">
             {pageTitle}
           </h1>
-          <p className="mt-2 text-sm text-tc-ink-muted">
+          <p className="mt-2 text-sm text-[#475569]">
             Last updated: December 2026 • Telangana Coverage (telanganacoverage.in)
           </p>
         </div>
 
-        <div className="space-y-6 text-sm leading-relaxed text-tc-ink-muted sm:text-base">
-          <section className="rounded-lg border border-tc-border bg-tc-white p-5 space-y-2">
-            <h2 className="text-lg font-bold text-tc-black">
+        <div className="space-y-6 text-sm leading-relaxed text-[#475569] sm:text-base">
+          <section className="rounded-lg border border-[#E2E8F0] bg-tc-white p-5 space-y-2">
+            <h2 className="text-lg font-bold text-[#0B2D64]">
               1. Information We Collect via Reader Feedback
             </h2>
             <p>
               <strong>Telangana Coverage</strong> (
-              <span className="font-medium text-tc-black">
+              <span className="font-medium text-[#0B2D64]">
                 telanganacoverage.in
               </span>
               ) allows readers to browse news across all 33 Telangana districts
@@ -109,8 +109,8 @@ export default async function PrivacyPolicyPage({
             </p>
           </section>
 
-          <section className="rounded-lg border border-tc-border bg-tc-white p-5 space-y-2">
-            <h2 className="text-lg font-bold text-tc-black">
+          <section className="rounded-lg border border-[#E2E8F0] bg-tc-white p-5 space-y-2">
+            <h2 className="text-lg font-bold text-[#0B2D64]">
               2. IP-Hashed Privacy-Safe Readership Analytics
             </h2>
             <p>
@@ -125,8 +125,8 @@ export default async function PrivacyPolicyPage({
             </p>
           </section>
 
-          <section className="rounded-lg border border-tc-border bg-tc-white p-5 space-y-2">
-            <h2 className="text-lg font-bold text-tc-black">
+          <section className="rounded-lg border border-[#E2E8F0] bg-tc-white p-5 space-y-2">
+            <h2 className="text-lg font-bold text-[#0B2D64]">
               3. Cookies, Local Storage &amp; Embedded Video Media
             </h2>
             <p>
@@ -141,8 +141,8 @@ export default async function PrivacyPolicyPage({
             </p>
           </section>
 
-          <section className="rounded-lg border border-tc-border bg-tc-white p-5 space-y-2">
-            <h2 className="text-lg font-bold text-tc-black">
+          <section className="rounded-lg border border-[#E2E8F0] bg-tc-white p-5 space-y-2">
+            <h2 className="text-lg font-bold text-[#0B2D64]">
               4. Advertisements &amp; Google AdSense
             </h2>
             <p>
@@ -166,8 +166,8 @@ export default async function PrivacyPolicyPage({
             </p>
           </section>
 
-          <section className="rounded-lg border border-tc-border bg-tc-surface p-5 space-y-3">
-            <h2 className="text-lg font-bold text-tc-black">
+          <section className="rounded-lg border border-[#E2E8F0] bg-[#F1F5F9] p-5 space-y-3">
+            <h2 className="text-lg font-bold text-[#0B2D64]">
               5. Privacy Inquiries &amp; Grievance Redressal
             </h2>
             <p>
@@ -200,7 +200,7 @@ export default async function PrivacyPolicyPage({
               </Link>
               <Link
                 href={`/${locale}/grievance`}
-                className="inline-block rounded border border-tc-border bg-tc-white px-4 py-2 text-sm font-semibold text-tc-black transition-colors hover:border-tc-red hover:text-tc-red"
+                className="inline-block rounded border border-[#E2E8F0] bg-tc-white px-4 py-2 text-sm font-semibold text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
               >
                 Grievance Redressal Mechanism
               </Link>

@@ -57,10 +57,10 @@ export default async function LatestNewsPage({
   return (
     <div className="mx-auto w-full max-w-[72rem] space-y-6 px-3 py-5 sm:space-y-8 sm:px-4 sm:py-7">
       <div className="border-b-2 border-tc-red pb-4">
-        <h1 className="text-2xl font-extrabold uppercase tracking-tight text-tc-black sm:text-3xl">
+        <h1 className="text-2xl font-extrabold uppercase tracking-tight text-[#0B2D64] sm:text-3xl">
           Latest News
         </h1>
-        <p className="mt-1 text-sm text-tc-ink-muted">
+        <p className="mt-1 text-sm text-[#475569]">
           Chronological feed of verified Telugu reports across Telangana and
           beyond.
         </p>
@@ -75,7 +75,7 @@ export default async function LatestNewsPage({
             name="q"
             defaultValue={query}
             placeholder="Search news in Telugu..."
-            className="min-h-[40px] min-w-0 flex-1 rounded border border-tc-border bg-tc-white px-4 py-2 text-sm text-tc-black focus:border-tc-red focus:outline-none"
+            className="min-h-[40px] min-w-0 flex-1 rounded border border-[#E2E8F0] bg-tc-white px-4 py-2 text-sm text-[#0B2D64] focus:border-tc-red focus:outline-none"
           />
           <button
             type="submit"
@@ -86,7 +86,7 @@ export default async function LatestNewsPage({
         </form>
 
         {query && (
-          <p className="mt-3 text-sm text-tc-ink-muted">
+          <p className="mt-3 text-sm text-[#475569]">
             {result.totalCount} result(s) for &ldquo;{query}&rdquo;
           </p>
         )}
@@ -114,8 +114,8 @@ export default async function LatestNewsPage({
               />
             </>
           ) : (
-            <div className="rounded-lg border border-dashed border-tc-border bg-tc-surface p-8 text-center">
-              <p className="text-base font-semibold text-tc-black">
+            <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F1F5F9] p-8 text-center">
+              <p className="text-base font-semibold text-[#0B2D64]">
                 {query
                   ? `No published articles matched "${query}".`
                   : "No published articles are available yet."}

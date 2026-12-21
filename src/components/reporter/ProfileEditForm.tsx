@@ -71,10 +71,10 @@ export function ProfileEditForm({
   return (
     <form
       action={formAction}
-      className="space-y-5 rounded border border-zinc-200 bg-white p-5 sm:p-6"
+      className="space-y-5 rounded border border-[#E2E8F0] bg-white p-5 sm:p-6"
     >
-      <div className="border-b border-zinc-200 pb-3">
-        <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#101010]">
+      <div className="border-b border-[#E2E8F0] pb-3">
+        <h2 className="border-l-4 border-[#D71920] pl-3 text-sm font-bold uppercase tracking-wide text-[#0B2D64]">
           Update Reporter Details &amp; Byline Photo
         </h2>
       </div>
@@ -104,7 +104,7 @@ export function ProfileEditForm({
       <input type="hidden" name="avatar_url" value={avatarUrl} />
 
       {/* Circular Profile Photo Upload */}
-      <div className="flex flex-wrap items-center gap-4 rounded border border-zinc-200 bg-[#F4F4F5] p-4">
+      <div className="flex flex-wrap items-center gap-4 rounded border border-[#E2E8F0] bg-[#F1F5F9] p-4">
         <div className="aspect-square shrink-0">
           <AuthorAvatar
             name={fullNamePreview || "Reporter"}
@@ -114,15 +114,15 @@ export function ProfileEditForm({
           />
         </div>
         <div className="min-w-0 flex-1 space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#101010]">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#0B2D64]">
             Byline Profile Photo
           </p>
-          <p className="text-xs text-zinc-600">
+          <p className="text-xs text-[#475569]">
             Square headshot recommended (JPG, PNG, WebP). Shown beside your name
             on published stories.
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded bg-[#101010] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#D71920]">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded bg-[#0B2D64] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#D71920]">
               {uploadingAvatar && (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
               )}
@@ -146,7 +146,7 @@ export function ProfileEditForm({
                 type="button"
                 disabled={uploadingAvatar || isPending}
                 onClick={() => setAvatarUrl("")}
-                className="rounded border border-zinc-300 bg-white px-3 py-1.5 text-xs font-bold text-[#101010] hover:border-[#D71920] hover:text-[#D71920] disabled:opacity-50"
+                className="rounded border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-bold text-[#0B2D64] hover:border-[#D71920] hover:text-[#D71920] disabled:opacity-50"
               >
                 Remove Photo
               </button>
@@ -159,7 +159,7 @@ export function ProfileEditForm({
         <div>
           <label
             htmlFor="profile-fullname"
-            className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+            className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
           >
             Full Name (English) *
           </label>
@@ -170,14 +170,14 @@ export function ProfileEditForm({
             required
             defaultValue={initialFullName}
             onChange={(e) => setFullNamePreview(e.target.value)}
-            className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3.5 py-2 text-sm text-[#101010] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+            className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0B2D64] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
           />
         </div>
 
         <div>
           <label
             htmlFor="profile-fullname-te"
-            className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+            className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
           >
             Telugu Name (తెలుగు పేరు)
           </label>
@@ -188,7 +188,7 @@ export function ProfileEditForm({
             lang="te"
             defaultValue={initialFullNameTe}
             placeholder="తెలుగు బైలైన్ పేరు (ఐచ్ఛికం)"
-            className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3.5 py-2 text-sm text-[#101010] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+            className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0B2D64] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
           />
         </div>
       </div>
@@ -196,7 +196,7 @@ export function ProfileEditForm({
       <div>
         <label
           htmlFor="profile-phone"
-          className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+          className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
         >
           Phone Number
         </label>
@@ -206,14 +206,14 @@ export function ProfileEditForm({
           type="tel"
           defaultValue={initialPhone}
           placeholder="+91 98XXXXXXXX"
-          className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3.5 py-2 text-sm text-[#101010] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+          className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0B2D64] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
         />
       </div>
 
       <div>
         <label
           htmlFor="profile-bio"
-          className="block text-xs font-bold uppercase tracking-wider text-[#101010]"
+          className="block text-xs font-bold uppercase tracking-wider text-[#0B2D64]"
         >
           Reporter Bio
         </label>
@@ -223,14 +223,14 @@ export function ProfileEditForm({
           rows={4}
           defaultValue={initialBio}
           placeholder="District beat, journalism experience, and areas of coverage..."
-          className="mt-1.5 w-full rounded border border-zinc-200 bg-white px-3.5 py-2 text-sm text-[#101010] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+          className="mt-1.5 w-full rounded border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0B2D64] transition-colors focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
         />
       </div>
 
       <button
         type="submit"
         disabled={isPending || uploadingAvatar}
-        className="inline-flex items-center gap-1.5 rounded bg-[#D71920] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex items-center gap-1.5 rounded bg-[#D71920] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#B01218] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isPending && (
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

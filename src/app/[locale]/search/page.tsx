@@ -106,10 +106,10 @@ export default async function SearchPage({
   return (
     <div className="mx-auto w-full max-w-[72rem] space-y-6 px-3 py-5 sm:space-y-8 sm:px-4 sm:py-7">
       <div className="border-b-2 border-tc-red pb-5">
-        <h1 className="text-2xl font-extrabold uppercase tracking-tight text-tc-black sm:text-3xl">
+        <h1 className="text-2xl font-extrabold uppercase tracking-tight text-[#0B2D64] sm:text-3xl">
           Search News
         </h1>
-        <p className="mt-1 text-sm text-tc-ink-muted">
+        <p className="mt-1 text-sm text-[#475569]">
           Filter published Telugu reports by keyword, category, and any of the
           33 Telangana districts.
         </p>
@@ -117,7 +117,7 @@ export default async function SearchPage({
         <form
           action={`/${locale}/search`}
           method="get"
-          className="mt-4 space-y-3 rounded-lg border border-tc-border bg-tc-surface p-3.5 sm:p-4"
+          className="mt-4 space-y-3 rounded-lg border border-[#E2E8F0] bg-[#F1F5F9] p-3.5 sm:p-4"
         >
           <div className="flex flex-col gap-2 sm:flex-row">
             <input
@@ -126,7 +126,7 @@ export default async function SearchPage({
               defaultValue={query}
               aria-label="Search keyword"
               placeholder="Search news in Telugu..."
-              className="min-w-0 flex-1 rounded border border-tc-border bg-tc-white px-3.5 py-2 text-sm text-tc-black focus:border-tc-red focus:outline-none"
+              className="min-w-0 flex-1 rounded border border-[#E2E8F0] bg-tc-white px-3.5 py-2 text-sm text-[#0B2D64] focus:border-tc-red focus:outline-none"
             />
             <button
               type="submit"
@@ -140,7 +140,7 @@ export default async function SearchPage({
             <div>
               <label
                 htmlFor="search-category"
-                className="mb-1 block text-xs font-bold uppercase tracking-wide text-tc-ink-muted"
+                className="mb-1 block text-xs font-bold uppercase tracking-wide text-[#475569]"
               >
                 Category
               </label>
@@ -148,7 +148,7 @@ export default async function SearchPage({
                 id="search-category"
                 name="category"
                 defaultValue={category}
-                className="w-full rounded border border-tc-border bg-tc-white px-3 py-2 text-sm text-tc-black focus:border-tc-red focus:outline-none"
+                className="w-full rounded border border-[#E2E8F0] bg-tc-white px-3 py-2 text-sm text-[#0B2D64] focus:border-tc-red focus:outline-none"
               >
                 <option value="">All Categories</option>
                 {categories
@@ -164,7 +164,7 @@ export default async function SearchPage({
             <div>
               <label
                 htmlFor="search-district"
-                className="mb-1 block text-xs font-bold uppercase tracking-wide text-tc-ink-muted"
+                className="mb-1 block text-xs font-bold uppercase tracking-wide text-[#475569]"
               >
                 District (33)
               </label>
@@ -172,7 +172,7 @@ export default async function SearchPage({
                 id="search-district"
                 name="district"
                 defaultValue={district}
-                className="w-full rounded border border-tc-border bg-tc-white px-3 py-2 text-sm text-tc-black focus:border-tc-red focus:outline-none"
+                className="w-full rounded border border-[#E2E8F0] bg-tc-white px-3 py-2 text-sm text-[#0B2D64] focus:border-tc-red focus:outline-none"
               >
                 <option value="">All 33 Districts</option>
                 {districts.map((dist) => (
@@ -186,7 +186,7 @@ export default async function SearchPage({
             <div>
               <label
                 htmlFor="search-sort"
-                className="mb-1 block text-xs font-bold uppercase tracking-wide text-tc-ink-muted"
+                className="mb-1 block text-xs font-bold uppercase tracking-wide text-[#475569]"
               >
                 Sort By
               </label>
@@ -194,7 +194,7 @@ export default async function SearchPage({
                 id="search-sort"
                 name="sort"
                 defaultValue={sort}
-                className="w-full rounded border border-tc-border bg-tc-white px-3 py-2 text-sm text-tc-black focus:border-tc-red focus:outline-none"
+                className="w-full rounded border border-[#E2E8F0] bg-tc-white px-3 py-2 text-sm text-[#0B2D64] focus:border-tc-red focus:outline-none"
               >
                 <option value="latest">Latest First</option>
                 <option value="most_viewed">Most Viewed</option>
@@ -203,7 +203,7 @@ export default async function SearchPage({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
-            <p className="font-semibold text-tc-ink-muted">
+            <p className="font-semibold text-[#475569]">
               {result.totalCount} matching article(s) found
               {query ? ` for "${query}"` : ""}
             </p>
@@ -242,8 +242,8 @@ export default async function SearchPage({
               />
             </>
           ) : (
-            <div className="rounded-lg border border-dashed border-tc-border bg-tc-surface p-8 text-center">
-              <p className="text-base font-semibold text-tc-black">
+            <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F1F5F9] p-8 text-center">
+              <p className="text-base font-semibold text-[#0B2D64]">
                 {hasActiveFilters
                   ? "No published articles matched your search filters."
                   : "No published articles are available yet."}

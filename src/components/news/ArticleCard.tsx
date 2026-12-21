@@ -73,7 +73,7 @@ export function ArticleCard({
             className={cn(
               "relative aspect-video w-full overflow-hidden border-b border-[#E2E8F0]",
               hasRealPhoto || (isVideoFeature && rawMediaUrl)
-                ? "bg-tc-surface"
+                ? "bg-[#F1F5F9]"
                 : "bg-white"
             )}
           >
@@ -186,7 +186,7 @@ export function ArticleCard({
             className={cn(
               "relative h-14 w-20 shrink-0 overflow-hidden rounded border border-[#E2E8F0]",
               hasRealPhoto || (isVideoFeature && rawMediaUrl)
-                ? "bg-tc-surface"
+                ? "bg-[#F1F5F9]"
                 : "bg-white"
             )}
           >
@@ -254,7 +254,7 @@ export function ArticleCard({
           className={cn(
             "relative aspect-video w-full overflow-hidden border-b border-[#E2E8F0]",
             hasRealPhoto || (isVideoFeature && rawMediaUrl)
-              ? "bg-[#F4F4F5]"
+              ? "bg-[#F1F5F9]"
               : "bg-white"
           )}
         >
@@ -357,7 +357,7 @@ export function ArticleCard({
         className={cn(
           "relative m-2 h-20 w-28 shrink-0 overflow-hidden rounded border border-[#E2E8F0] sm:m-0 sm:h-auto sm:min-h-[112px] sm:w-44 sm:rounded-none sm:border-0 sm:border-r",
           hasRealPhoto || (isVideoFeature && rawMediaUrl)
-            ? "bg-tc-surface"
+            ? "bg-[#F1F5F9]"
             : "bg-white"
         )}
       >

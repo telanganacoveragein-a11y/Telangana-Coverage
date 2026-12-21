@@ -71,11 +71,11 @@ export default async function LiveTvPage({
         <div>
           <div className="flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-tc-red animate-pulse" />
-            <h1 className="text-2xl font-extrabold uppercase tracking-tight text-tc-black sm:text-3xl">
+            <h1 className="text-2xl font-extrabold uppercase tracking-tight text-[#0B2D64] sm:text-3xl">
               Telangana Coverage Live TV
             </h1>
           </div>
-          <p className="mt-1 text-sm text-tc-ink-muted">
+          <p className="mt-1 text-sm text-[#475569]">
             24×7 live broadcast, breaking bulletins, and special ground
             coverage.
           </p>
@@ -94,7 +94,7 @@ export default async function LiveTvPage({
 
           <Link
             href={`/${locale}/videos`}
-            className="inline-flex min-h-[40px] items-center rounded border border-tc-border bg-tc-surface px-4 py-2 text-xs font-semibold text-tc-black transition-colors hover:border-tc-red hover:text-tc-red sm:text-sm"
+            className="inline-flex min-h-[40px] items-center rounded border border-[#E2E8F0] bg-[#F1F5F9] px-4 py-2 text-xs font-semibold text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red sm:text-sm"
           >
             All Videos
           </Link>
@@ -103,7 +103,7 @@ export default async function LiveTvPage({
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
         <div className="min-w-0 space-y-4 lg:col-span-8">
-          <div className="overflow-hidden rounded-lg border border-tc-border bg-tc-black text-tc-white">
+          <div className="overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#0B2D64] text-tc-white">
             {embedUrl && liveStream ? (
               <div>
                 <div className="aspect-video w-full">
@@ -132,8 +132,8 @@ export default async function LiveTvPage({
                 </div>
               </div>
             ) : (
-              <div className="flex aspect-video w-full flex-col items-center justify-center bg-zinc-900 px-6 text-center">
-                <span className="rounded bg-zinc-800 px-3 py-1 text-xs font-bold uppercase tracking-wider text-zinc-300">
+              <div className="flex aspect-video w-full flex-col items-center justify-center bg-[#07214A] px-6 text-center">
+                <span className="rounded bg-[#0B2D64] px-3 py-1 text-xs font-bold uppercase tracking-wider text-zinc-300">
                   STREAM STANDBY
                 </span>
                 <h2 className="mt-3 text-lg font-bold text-white">
@@ -147,7 +147,7 @@ export default async function LiveTvPage({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-tc-border bg-tc-surface px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#E2E8F0] bg-[#F1F5F9] px-4 py-3">
             <ShareButtons
               title={shareTitle}
               url={shareUrl}
@@ -161,8 +161,8 @@ export default async function LiveTvPage({
           <AdSlot placement="sidebar_top" locale={locale} />
 
           {recentVideos.length > 0 && (
-            <section className="rounded-lg border border-tc-border bg-tc-white p-4">
-              <h2 className="border-b-2 border-tc-red pb-2 text-base font-bold uppercase tracking-tight text-tc-black">
+            <section className="rounded-lg border border-[#E2E8F0] bg-tc-white p-4">
+              <h2 className="border-b-2 border-tc-red pb-2 text-base font-bold uppercase tracking-tight text-[#0B2D64]">
                 Recent Bulletins
               </h2>
               <ul className="mt-3 space-y-3">
@@ -173,9 +173,9 @@ export default async function LiveTvPage({
                   return (
                     <li
                       key={v.id}
-                      className="border-b border-tc-border pb-3 last:border-b-0 last:pb-0"
+                      className="border-b border-[#E2E8F0] pb-3 last:border-b-0 last:pb-0"
                     >
-                      <p lang="te" className="font-telugu text-sm font-normal text-tc-black">
+                      <p lang="te" className="font-telugu text-sm font-normal text-[#0B2D64]">
                         {v.title_te || v.title_en}
                       </p>
                       {embed && (

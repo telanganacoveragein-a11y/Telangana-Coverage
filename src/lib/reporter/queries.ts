@@ -37,11 +37,11 @@ export const STATUS_BADGE_STYLES: Record<
 > = {
   draft: {
     label: "Draft",
-    className: "border border-zinc-200 bg-[#F4F4F5] text-zinc-700",
+    className: "border border-[#CBD5E1] bg-[#F1F5F9] text-[#475569]",
   },
   pending_review: {
     label: "Pending Review",
-    className: "bg-[#101010] text-white",
+    className: "border border-amber-300 bg-amber-50 text-amber-900",
   },
   changes_requested: {
     label: "Changes Requested",
@@ -61,7 +61,7 @@ export const STATUS_BADGE_STYLES: Record<
   },
   archived: {
     label: "Archived",
-    className: "border border-zinc-200 bg-zinc-100 text-zinc-600",
+    className: "border border-[#E2E8F0] bg-[#F1F5F9] text-[#475569]",
   },
 };
 

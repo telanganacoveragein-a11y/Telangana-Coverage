@@ -168,12 +168,12 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-zinc-200 pb-4">
+      <div className="border-b border-[#E2E8F0] pb-4">
         <div className="border-l-4 border-[#D71920] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#0B2D64] sm:text-2xl">
             News Categories
           </h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="mt-1 text-sm text-[#475569]">
             Manage bilingual Telugu &amp; English categories, display order, and
             active navigation visibility.
           </p>
@@ -197,9 +197,9 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
       {/* Create Category Form */}
       <form
         onSubmit={handleCreate}
-        className="space-y-4 rounded border border-zinc-200 bg-white p-4 sm:p-5"
+        className="space-y-4 rounded border border-[#E2E8F0] bg-white p-4 sm:p-5"
       >
-        <h2 className="border-l-4 border-[#D71920] pl-3 text-xs font-bold uppercase tracking-wide text-[#101010]">
+        <h2 className="border-l-4 border-[#D71920] pl-3 text-xs font-bold uppercase tracking-wide text-[#0B2D64]">
           Add Category
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-5">
@@ -209,7 +209,7 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
             value={newNameEn}
             onChange={(e) => setNewNameEn(e.target.value)}
             placeholder="English Name (e.g. Health)"
-            className="rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+            className="rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
           />
           <input
             type="text"
@@ -218,7 +218,7 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
             value={newNameTe}
             onChange={(e) => setNewNameTe(e.target.value)}
             placeholder="తెలుగు పేరు (ఉదా. ఆరోగ్యం)"
-            className="rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+            className="rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
           />
           <input
             type="text"
@@ -226,7 +226,7 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
             value={newSlug}
             onChange={(e) => setNewSlug(e.target.value.toLowerCase())}
             placeholder="slug (e.g. health)"
-            className="rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+            className="rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
           />
           <input
             type="number"
@@ -234,12 +234,12 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
             value={newOrder}
             onChange={(e) => setNewOrder(Number(e.target.value))}
             placeholder="Order"
-            className="rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+            className="rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
           />
           <button
             type="submit"
             disabled={isPending}
-            className="rounded bg-[#D71920] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B0141A] disabled:opacity-60"
+            className="rounded bg-[#D71920] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#B01218] disabled:opacity-60"
           >
             + Add Category
           </button>
@@ -247,10 +247,10 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
       </form>
 
       {/* Categories Table */}
-      <div className="overflow-hidden rounded border border-zinc-200 bg-white">
+      <div className="overflow-hidden rounded border border-[#E2E8F0] bg-white">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-zinc-200 bg-[#F4F4F5] text-[11px] font-bold uppercase tracking-wider text-zinc-600">
+            <thead className="border-b border-[#E2E8F0] bg-[#F1F5F9] text-[11px] font-bold uppercase tracking-wider text-[#475569]">
               <tr>
                 <th className="px-4 py-3">Order</th>
                 <th className="px-4 py-3">English Name</th>
@@ -261,50 +261,50 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-200">
+            <tbody className="divide-y divide-[#E2E8F0]">
               {categories.map((cat) => {
                 const isEditing = editingId === cat.id;
                 return (
-                  <tr key={cat.id} className="hover:bg-zinc-50">
-                    <td className="px-4 py-3 text-xs font-bold tabular-nums text-[#101010]">
+                  <tr key={cat.id} className="hover:bg-[#F8FAFC]">
+                    <td className="px-4 py-3 text-xs font-bold tabular-nums text-[#0B2D64]">
                       {isEditing ? (
                         <input
                           type="number"
                           min={0}
                           value={editOrder}
                           onChange={(e) => setEditOrder(Number(e.target.value))}
-                          className="w-16 rounded border border-zinc-200 bg-white px-2 py-1 text-xs focus:border-[#D71920] focus:outline-none"
+                          className="w-16 rounded border border-[#E2E8F0] bg-white px-2 py-1 text-xs focus:border-[#D71920] focus:outline-none"
                         />
                       ) : (
                         cat.display_order
                       )}
                     </td>
-                    <td className="px-4 py-3 font-semibold text-[#101010]">
+                    <td className="px-4 py-3 font-semibold text-[#0B2D64]">
                       {isEditing ? (
                         <input
                           type="text"
                           value={editNameEn}
                           onChange={(e) => setEditNameEn(e.target.value)}
-                          className="w-full rounded border border-zinc-200 bg-white px-2 py-1 text-xs focus:border-[#D71920] focus:outline-none"
+                          className="w-full rounded border border-[#E2E8F0] bg-white px-2 py-1 text-xs focus:border-[#D71920] focus:outline-none"
                         />
                       ) : (
                         cat.name_en
                       )}
                     </td>
-                    <td className="px-4 py-3 text-zinc-600" lang="te">
+                    <td className="px-4 py-3 text-[#475569]" lang="te">
                       {isEditing ? (
                         <input
                           type="text"
                           lang="te"
                           value={editNameTe}
                           onChange={(e) => setEditNameTe(e.target.value)}
-                          className="w-full rounded border border-zinc-200 bg-white px-2 py-1 text-xs focus:border-[#D71920] focus:outline-none"
+                          className="w-full rounded border border-[#E2E8F0] bg-white px-2 py-1 text-xs focus:border-[#D71920] focus:outline-none"
                         />
                       ) : (
                         cat.name_te
                       )}
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs text-zinc-500">
+                    <td className="px-4 py-3 font-mono text-xs text-[#475569]">
                       {isEditing ? (
                         <input
                           type="text"
@@ -312,13 +312,13 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
                           onChange={(e) =>
                             setEditSlug(e.target.value.toLowerCase())
                           }
-                          className="w-full rounded border border-zinc-200 bg-white px-2 py-1 text-xs focus:border-[#D71920] focus:outline-none"
+                          className="w-full rounded border border-[#E2E8F0] bg-white px-2 py-1 text-xs focus:border-[#D71920] focus:outline-none"
                         />
                       ) : (
                         cat.slug
                       )}
                     </td>
-                    <td className="px-4 py-3 text-xs font-bold tabular-nums text-[#101010]">
+                    <td className="px-4 py-3 text-xs font-bold tabular-nums text-[#0B2D64]">
                       {cat.articleCount}
                     </td>
                     <td className="px-4 py-3">
@@ -341,7 +341,7 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
                             "rounded px-2.5 py-0.5 text-[11px] font-bold",
                             cat.is_active
                               ? "bg-emerald-600 text-white"
-                              : "bg-zinc-200 text-zinc-700"
+                              : "bg-zinc-200 text-[#1E293B]"
                           )}
                         >
                           {cat.is_active ? "Active" : "Disabled"}
@@ -362,7 +362,7 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
                           <button
                             type="button"
                             onClick={() => setEditingId(null)}
-                            className="rounded border border-zinc-200 px-2.5 py-1 text-xs font-bold text-[#101010]"
+                            className="rounded border border-[#E2E8F0] px-2.5 py-1 text-xs font-bold text-[#0B2D64]"
                           >
                             Cancel
                           </button>
@@ -372,7 +372,7 @@ export function CategoriesManager({ categories }: CategoriesManagerProps) {
                           <button
                             type="button"
                             onClick={() => startEdit(cat)}
-                            className="rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-bold text-[#101010] hover:border-[#101010]"
+                            className="rounded border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-bold text-[#0B2D64] hover:border-[#0B2D64]"
                           >
                             Edit
                           </button>

@@ -59,16 +59,16 @@ export function NewsroomShell({
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F4F4F5] text-[#101010]">
+    <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#1E293B]">
       <HtmlLangSync locale="en" />
-      {/* Top Command Header (#101010 Neutral Charcoal) */}
-      <header className="sticky top-0 z-40 border-b-2 border-[#D71920] bg-[#101010] text-white">
+      {/* Top Command Header (#0B2D64 Brand Navy) */}
+      <header className="sticky top-0 z-40 border-b-2 border-[#D71920] bg-[#0B2D64] text-white">
         <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3 sm:gap-4">
             <Link
               href={dashboardHref}
               prefetch={true}
-              className="flex min-w-0 items-center gap-3 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D71920]"
+              className="flex min-w-0 items-center gap-3 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD43B]"
             >
               <div className="shrink-0 rounded-sm bg-white px-2.5 py-1">
                 <Image
@@ -86,14 +86,14 @@ export function NewsroomShell({
                 </span>
                 <span
                   lang="te"
-                  className="block truncate text-[11px] font-medium text-zinc-300"
+                  className="block truncate text-[11px] font-medium text-[#FFD43B]"
                 >
                   {brandNameTe}
                 </span>
               </div>
             </Link>
 
-            <span className="hidden items-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-100 md:inline-flex">
+            <span className="hidden items-center gap-1.5 rounded border border-white/15 bg-[#07214A] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#FFD43B] md:inline-flex">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D71920]" />
               {roleLabel}
             </span>
@@ -105,7 +105,7 @@ export function NewsroomShell({
                 <p className="text-xs font-semibold text-white">
                   {profile.full_name}
                 </p>
-                <p className="text-[11px] text-zinc-400">
+                <p className="text-[11px] text-white/75">
                   {profile.designation?.trim() || profile.email}
                 </p>
               </div>
@@ -113,13 +113,13 @@ export function NewsroomShell({
                 name={profile.full_name}
                 avatarUrl={profile.avatar_url}
                 size="sm"
-                className="h-8 w-8 border-zinc-700 bg-zinc-800 text-xs text-white"
+                className="h-8 w-8 border-white/25 bg-[#07214A] text-xs text-white"
               />
             </div>
 
             <Link
               href="/te"
-              className="inline-flex min-h-[36px] items-center rounded border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-100 transition-colors hover:border-[#D71920] hover:text-white"
+              className="inline-flex min-h-[36px] items-center rounded border border-white/25 bg-[#07214A] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:border-[#FFD43B] hover:text-[#FFD43B]"
             >
               View Live Site
             </Link>
@@ -127,7 +127,7 @@ export function NewsroomShell({
             <form action={signOutAction}>
               <SubmitButton
                 pendingLabel="Signing out..."
-                className="inline-flex min-h-[36px] items-center rounded border border-[#D71920]/60 bg-[#D71920] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#B0141A]"
+                className="inline-flex min-h-[36px] items-center rounded border border-[#D71920] bg-[#D71920] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#B01218]"
               >
                 Sign Out
               </SubmitButton>
@@ -136,12 +136,12 @@ export function NewsroomShell({
         </div>
 
         {/* Mobile / Tablet Role Strip */}
-        <div className="flex items-center justify-between border-t border-zinc-800 px-4 py-1.5 text-[11px] text-zinc-300 md:hidden">
-          <span className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-zinc-100">
+        <div className="flex items-center justify-between border-t border-white/10 px-4 py-1.5 text-[11px] text-white/85 md:hidden">
+          <span className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-[#FFD43B]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#D71920]" />
             {roleLabel}
           </span>
-          <span className="truncate pl-3 text-zinc-400">
+          <span className="truncate pl-3 text-white/80">
             {profile.full_name}
           </span>
         </div>
@@ -150,7 +150,7 @@ export function NewsroomShell({
       {/* Mobile & Tablet Horizontal Scrollable Tab Strip */}
       <nav
         aria-label="Portal Navigation"
-        className="no-scrollbar flex items-center gap-1 overflow-x-auto border-b border-zinc-200 bg-white px-4 lg:hidden sm:px-6"
+        className="no-scrollbar flex items-center gap-1 overflow-x-auto border-b border-[#E2E8F0] bg-white px-4 lg:hidden sm:px-6"
       >
         {navItems.map((item) => {
           const isActive = isItemActive(item.href);
@@ -162,8 +162,8 @@ export function NewsroomShell({
               className={cn(
                 "inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap border-b-2 px-3 py-2 text-xs transition-colors",
                 isActive
-                  ? "border-[#D71920] bg-[#D71920]/10 font-bold text-[#D71920]"
-                  : "border-transparent font-medium text-zinc-600 hover:bg-zinc-50 hover:text-[#101010]"
+                  ? "border-[#D71920] bg-[#D71920]/10 font-bold text-[#0B2D64]"
+                  : "border-transparent font-medium text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0B2D64]"
               )}
             >
               {item.label}
@@ -172,14 +172,14 @@ export function NewsroomShell({
         })}
       </nav>
 
-      {/* Body Grid: Desktop White Sidebar Rail + Main Desk Workspace */}
+      {/* Body Grid: Desktop Brand Navy Sidebar Rail + Main Desk Workspace */}
       <div className="flex min-h-0 flex-1">
-        <aside className="hidden w-64 shrink-0 flex-col border-r border-zinc-200 bg-white lg:flex">
-          <div className="border-b border-zinc-200 px-4 py-3">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+        <aside className="hidden w-64 shrink-0 flex-col border-r border-white/10 bg-[#07214A] text-white lg:flex">
+          <div className="border-b border-white/10 px-4 py-3">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#FFD43B]">
               {sidebarLabel || roleLabel}
             </p>
-            <p className="mt-0.5 text-xs font-bold text-[#101010]">
+            <p className="mt-0.5 text-xs font-bold text-white">
               {portalTitle}
             </p>
           </div>
@@ -198,8 +198,8 @@ export function NewsroomShell({
                   className={cn(
                     "flex items-center border-l-4 px-3 py-2.5 text-sm transition-colors",
                     isActive
-                      ? "border-[#D71920] bg-[#D71920]/10 font-bold text-[#D71920]"
-                      : "border-transparent font-medium text-zinc-700 hover:bg-zinc-50 hover:text-[#101010]"
+                      ? "border-[#FFD43B] bg-[#D71920] font-bold text-white"
+                      : "border-transparent font-medium text-white/85 hover:bg-[#0B2D64] hover:text-white"
                   )}
                 >
                   {item.label}
@@ -208,21 +208,21 @@ export function NewsroomShell({
             })}
           </nav>
 
-          <div className="flex items-center gap-2.5 border-t border-zinc-200 bg-[#F4F4F5] p-4">
+          <div className="flex items-center gap-2.5 border-t border-white/10 bg-[#0B2D64]/60 p-4">
             <AuthorAvatar
               name={profile.full_name}
               avatarUrl={profile.avatar_url}
               size="sm"
-              className="h-9 w-9 border-zinc-300 bg-white text-xs text-[#D71920]"
+              className="h-9 w-9 border-white/25 bg-white text-xs text-[#0B2D64]"
             />
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#FFD43B]">
                 Signed In As
               </p>
-              <p className="truncate text-sm font-bold text-[#101010]">
+              <p className="truncate text-sm font-bold text-white">
                 {profile.full_name}
               </p>
-              <p className="truncate text-xs text-zinc-600">
+              <p className="truncate text-xs text-white/75">
                 {profile.designation?.trim() || profile.email}
               </p>
             </div>

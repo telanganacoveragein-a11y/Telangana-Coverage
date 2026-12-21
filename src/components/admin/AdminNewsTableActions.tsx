@@ -147,7 +147,7 @@ export function AdminNewsTableActions({
       <div className="flex flex-wrap items-center justify-end gap-1.5">
         <Link
           href={`/admin/news/${articleId}/edit`}
-          className="rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-bold text-[#101010] transition-colors hover:border-[#101010]"
+          className="rounded border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-bold text-[#0B2D64] transition-colors hover:border-[#0B2D64]"
         >
           Edit
         </Link>
@@ -155,7 +155,7 @@ export function AdminNewsTableActions({
         {status === "pending_review" && (
           <Link
             href={`/admin/approvals/${articleId}`}
-            className="rounded bg-[#101010] px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-[#D71920]"
+            className="rounded bg-[#0B2D64] px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-[#D71920]"
           >
             Review
           </Link>
@@ -182,7 +182,7 @@ export function AdminNewsTableActions({
               type="button"
               disabled={isPending}
               onClick={() => setShowSchedule((prev) => !prev)}
-              className="rounded border border-zinc-200 bg-[#F4F4F5] px-2.5 py-1 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
+              className="rounded border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 py-1 text-xs font-bold text-[#0B2D64] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
             >
               Schedule
             </button>
@@ -194,7 +194,7 @@ export function AdminNewsTableActions({
             <Link
               href={`/te/news/${slug}`}
               target="_blank"
-              className="rounded border border-zinc-200 bg-[#F4F4F5] px-2.5 py-1 text-xs font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
+              className="rounded border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 py-1 text-xs font-bold text-[#0B2D64] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
             >
               Live
             </Link>
@@ -237,7 +237,7 @@ export function AdminNewsTableActions({
           className={
             isLead
               ? "rounded bg-[#D71920] px-2.5 py-1 text-xs font-bold text-white"
-              : "rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-600 hover:border-[#D71920] hover:text-[#D71920]"
+              : "rounded border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-semibold text-[#475569] hover:border-[#D71920] hover:text-[#D71920]"
           }
         >
           {isLead ? "Lead ★" : "Set Lead"}
@@ -249,8 +249,8 @@ export function AdminNewsTableActions({
           onClick={() => runLifecycle("toggle_supporting")}
           className={
             isSupporting
-              ? "rounded bg-[#101010] px-2.5 py-1 text-xs font-bold text-white"
-              : "rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-600 hover:border-[#101010] hover:text-[#101010]"
+              ? "rounded bg-[#0B2D64] px-2.5 py-1 text-xs font-bold text-white"
+              : "rounded border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-semibold text-[#475569] hover:border-[#0B2D64] hover:text-[#0B2D64]"
           }
         >
           {isSupporting ? "Supporting ★" : "Supporting"}
@@ -261,7 +261,7 @@ export function AdminNewsTableActions({
             type="button"
             disabled={isPending}
             onClick={() => runLifecycle("archive")}
-            className="rounded border border-zinc-200 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-600 hover:border-zinc-800 hover:text-[#101010] disabled:opacity-50"
+            className="rounded border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-semibold text-[#475569] hover:border-zinc-800 hover:text-[#0B2D64] disabled:opacity-50"
           >
             Archive
           </button>
@@ -283,18 +283,18 @@ export function AdminNewsTableActions({
       </div>
 
       {showSchedule && (
-        <div className="flex flex-wrap items-center justify-end gap-2 rounded border border-zinc-200 bg-[#F4F4F5] p-2">
+        <div className="flex flex-wrap items-center justify-end gap-2 rounded border border-[#E2E8F0] bg-[#F1F5F9] p-2">
           <input
             type="datetime-local"
             value={scheduledFor}
             onChange={(e) => setScheduledFor(e.target.value)}
-            className="rounded border border-zinc-200 bg-white px-2 py-1 text-xs text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+            className="rounded border border-[#E2E8F0] bg-white px-2 py-1 text-xs text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
           />
           <button
             type="button"
             disabled={isPending || !scheduledFor}
             onClick={() => runPublish("schedule")}
-            className="rounded bg-[#101010] px-2.5 py-1 text-xs font-bold text-white hover:bg-[#D71920] disabled:opacity-50"
+            className="rounded bg-[#0B2D64] px-2.5 py-1 text-xs font-bold text-white hover:bg-[#D71920] disabled:opacity-50"
           >
             Confirm Schedule
           </button>

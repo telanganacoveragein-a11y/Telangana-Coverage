@@ -129,7 +129,7 @@ function renderInlineTokens(
           className={
             inColorContext
               ? "underline decoration-current decoration-[1.5px] underline-offset-2"
-              : "underline decoration-tc-black/70 decoration-[1.5px] underline-offset-2"
+              : "underline decoration-[#0B2D64]/70 decoration-[1.5px] underline-offset-2"
           }
         >
           {renderInlineTokens(inner, tokenKey, depth + 1, inColorContext)}
@@ -151,10 +151,10 @@ function renderInlineTokens(
               validatedBg
                 ? inColorContext
                   ? "rounded-sm px-1 py-0.5 text-inherit"
-                  : "rounded-sm px-1 py-0.5 text-tc-black"
+                  : "rounded-sm px-1 py-0.5 text-[#0B2D64]"
                 : inColorContext
                   ? "rounded-sm bg-amber-200/80 px-1 py-0.5 text-inherit"
-                  : "rounded-sm bg-amber-200/80 px-1 py-0.5 text-tc-black"
+                  : "rounded-sm bg-amber-200/80 px-1 py-0.5 text-[#0B2D64]"
             }
           >
             {renderInlineTokens(inner, tokenKey, depth + 1, inColorContext)}
@@ -251,9 +251,9 @@ function renderMediaFigure(
 ): ReactNode {
   if (media.type === "video") {
     return (
-      <figure className="my-5 overflow-hidden rounded-lg border border-tc-border bg-tc-surface">
+      <figure className="my-5 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F1F5F9]">
         {media.youtubeEmbedUrl ? (
-          <div className="aspect-video w-full bg-tc-black">
+          <div className="aspect-video w-full bg-[#0B2D64]">
             <iframe
               src={media.youtubeEmbedUrl}
               title={
@@ -265,7 +265,7 @@ function renderMediaFigure(
             />
           </div>
         ) : (
-          <div className="aspect-video w-full bg-black">
+          <div className="aspect-video w-full bg-[#07214A]">
             <video
               controls
               playsInline
@@ -277,7 +277,7 @@ function renderMediaFigure(
           </div>
         )}
         {media.caption && (
-          <figcaption className="border-t border-tc-border bg-tc-surface px-3.5 py-2 text-xs font-medium text-tc-ink-muted">
+          <figcaption className="border-t border-[#E2E8F0] bg-[#F1F5F9] px-3.5 py-2 text-xs font-medium text-[#475569]">
             {media.caption}
           </figcaption>
         )}
@@ -290,7 +290,7 @@ function renderMediaFigure(
   const isFallback = isFallbackLogoUrl(media.url);
 
   return (
-    <figure className="my-5 overflow-hidden rounded-lg border border-tc-border bg-[#F8F9FA]">
+    <figure className="my-5 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F8F9FA]">
       {isFallback ? (
         <div className="flex items-center justify-center bg-white p-6">
           <Image
@@ -314,7 +314,7 @@ function renderMediaFigure(
         />
       )}
       {media.caption && (
-        <figcaption className="border-t border-tc-border bg-tc-surface px-3.5 py-2 text-xs font-medium text-tc-ink-muted">
+        <figcaption className="border-t border-[#E2E8F0] bg-[#F1F5F9] px-3.5 py-2 text-xs font-medium text-[#475569]">
           {media.caption}
         </figcaption>
       )}

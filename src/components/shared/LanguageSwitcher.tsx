@@ -145,7 +145,7 @@ export function LanguageSwitcher({
         "flex items-center gap-1 rounded p-0.5",
         variant === "header"
           ? "border border-zinc-700"
-          : "border border-tc-border bg-tc-surface"
+          : "border border-[#E2E8F0] bg-[#F1F5F9]"
       )}
     >
       {SUPPORTED_LOCALES.map((loc) => {
@@ -158,11 +158,11 @@ export function LanguageSwitcher({
               "rounded px-2 py-0.5 text-xs font-medium transition-colors",
               variant === "header"
                 ? isCurrent
-                  ? "bg-tc-white text-tc-black"
+                  ? "bg-tc-white text-[#0B2D64]"
                   : "text-zinc-300 hover:text-tc-white"
                 : isCurrent
                   ? "bg-tc-red text-tc-white"
-                  : "text-tc-ink-muted hover:text-tc-black"
+                  : "text-[#475569] hover:text-[#0B2D64]"
             )}
           >
             {LOCALE_LABELS[loc]}

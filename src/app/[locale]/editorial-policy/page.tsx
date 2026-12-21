@@ -50,27 +50,27 @@ export default async function EditorialPolicyPage({
       />
 
       <div className="border-b-2 border-tc-red pb-4">
-        <div className="text-xs text-zinc-500">
+        <div className="text-xs text-[#475569]">
           <Link href={`/${locale}`} className="hover:text-tc-red">
             Home
           </Link>{" "}
           / <span>{pageTitle}</span>
         </div>
-        <h1 className="mt-2 text-3xl font-extrabold text-tc-black">
+        <h1 className="mt-2 text-3xl font-extrabold text-[#0B2D64]">
           {pageTitle}
         </h1>
-        <p className="mt-2 text-sm text-tc-ink-muted">
+        <p className="mt-2 text-sm text-[#475569]">
           Last updated: December 2026 • Telangana Coverage (telanganacoverage.in)
         </p>
-        <p className="mt-1 text-sm text-tc-ink-muted">
+        <p className="mt-1 text-sm text-[#475569]">
           Our commitment to accurate, verified, and independent journalism across
           all 33 districts of Telangana.
         </p>
       </div>
 
-      <div className="space-y-6 text-sm leading-relaxed text-tc-ink-muted sm:text-base">
-        <section className="rounded-lg border border-tc-border bg-tc-white p-5 space-y-2">
-          <h2 className="text-lg font-bold text-tc-black">
+      <div className="space-y-6 text-sm leading-relaxed text-[#475569] sm:text-base">
+        <section className="rounded-lg border border-[#E2E8F0] bg-tc-white p-5 space-y-2">
+          <h2 className="text-lg font-bold text-[#0B2D64]">
             1. 33-District Ground Reporting Standards
           </h2>
           <p>
@@ -81,8 +81,8 @@ export default async function EditorialPolicyPage({
           </p>
         </section>
 
-        <section className="rounded-lg border border-tc-border bg-tc-white p-5 space-y-2">
-          <h2 className="text-lg font-bold text-tc-black">
+        <section className="rounded-lg border border-[#E2E8F0] bg-tc-white p-5 space-y-2">
+          <h2 className="text-lg font-bold text-[#0B2D64]">
             2. Multi-Stage Verification Workflow
           </h2>
           <p>
@@ -92,8 +92,8 @@ export default async function EditorialPolicyPage({
           </p>
         </section>
 
-        <section className="rounded-lg border border-tc-border bg-tc-white p-5 space-y-2">
-          <h2 className="text-lg font-bold text-tc-black">
+        <section className="rounded-lg border border-[#E2E8F0] bg-tc-white p-5 space-y-2">
+          <h2 className="text-lg font-bold text-[#0B2D64]">
             3. Editorial Independence &amp; Ad Separation
           </h2>
           <p>
@@ -103,8 +103,8 @@ export default async function EditorialPolicyPage({
           </p>
         </section>
 
-        <section className="rounded-lg border border-tc-border bg-tc-surface p-5 space-y-3">
-          <h2 className="text-lg font-bold text-tc-black">
+        <section className="rounded-lg border border-[#E2E8F0] bg-[#F1F5F9] p-5 space-y-3">
+          <h2 className="text-lg font-bold text-[#0B2D64]">
             4. Corrections &amp; Clarifications Policy
           </h2>
           <p>
@@ -121,7 +121,7 @@ export default async function EditorialPolicyPage({
             </Link>
             <Link
               href={`/${locale}/grievance`}
-              className="inline-block rounded border border-tc-border bg-tc-white px-4 py-2 text-sm font-semibold text-tc-black transition-colors hover:border-tc-red hover:text-tc-red"
+              className="inline-block rounded border border-[#E2E8F0] bg-tc-white px-4 py-2 text-sm font-semibold text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
             >
               Grievance Redressal Mechanism
             </Link>

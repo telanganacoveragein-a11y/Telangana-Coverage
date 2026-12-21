@@ -76,23 +76,23 @@ export default async function GrievanceRedressalPage({
         />
 
         <div className="border-b-2 border-tc-red pb-4">
-          <div className="text-xs text-zinc-500">
+          <div className="text-xs text-[#475569]">
             <Link href={`/${locale}`} className="hover:text-tc-red">
               Home
             </Link>{" "}
             / <span>{pageTitle}</span>
           </div>
-          <h1 className="mt-2 text-2xl font-extrabold text-tc-black sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-extrabold text-[#0B2D64] sm:text-3xl">
             {pageTitle}
           </h1>
-          <p className="mt-2 text-sm text-tc-ink-muted">
+          <p className="mt-2 text-sm text-[#475569]">
             Last updated: December 2026 • Telangana Coverage (telanganacoverage.in)
           </p>
         </div>
 
-        <div className="space-y-6 text-sm leading-relaxed text-tc-ink-muted sm:text-base">
-          <section className="rounded-lg border border-tc-border bg-tc-white p-5 space-y-3">
-            <div className="flex items-center gap-2 text-tc-black">
+        <div className="space-y-6 text-sm leading-relaxed text-[#475569] sm:text-base">
+          <section className="rounded-lg border border-[#E2E8F0] bg-tc-white p-5 space-y-3">
+            <div className="flex items-center gap-2 text-[#0B2D64]">
               <ShieldCheck
                 className="h-5 w-5 shrink-0 text-tc-red"
                 aria-hidden="true"
@@ -103,7 +103,7 @@ export default async function GrievanceRedressalPage({
             </div>
             <p>
               <strong>Telangana Coverage</strong> (
-              <span className="font-medium text-tc-black">
+              <span className="font-medium text-[#0B2D64]">
                 telanganacoverage.in
               </span>
               ) is committed to upholding responsible digital journalism and
@@ -114,8 +114,8 @@ export default async function GrievanceRedressalPage({
             </p>
           </section>
 
-          <section className="rounded-lg border border-tc-border bg-tc-surface p-5 space-y-4">
-            <div className="flex items-center gap-2 text-tc-black">
+          <section className="rounded-lg border border-[#E2E8F0] bg-[#F1F5F9] p-5 space-y-4">
+            <div className="flex items-center gap-2 text-[#0B2D64]">
               <UserCheck
                 className="h-5 w-5 shrink-0 text-tc-red"
                 aria-hidden="true"
@@ -125,36 +125,36 @@ export default async function GrievanceRedressalPage({
               </h2>
             </div>
 
-            <dl className="grid grid-cols-1 gap-4 rounded-md border border-tc-border bg-tc-white p-4 sm:grid-cols-2">
+            <dl className="grid grid-cols-1 gap-4 rounded-md border border-[#E2E8F0] bg-tc-white p-4 sm:grid-cols-2">
               <div>
-                <dt className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                <dt className="text-xs font-bold uppercase tracking-wider text-[#475569]">
                   Name
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-tc-black">
+                <dd className="mt-1 text-sm font-semibold text-[#0B2D64]">
                   {officerName}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                <dt className="text-xs font-bold uppercase tracking-wider text-[#475569]">
                   Designation
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-tc-black">
+                <dd className="mt-1 text-sm font-semibold text-[#0B2D64]">
                   Founder &amp; Grievance Redressal Officer
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                <dt className="text-xs font-bold uppercase tracking-wider text-[#475569]">
                   Entity
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-tc-black">
+                <dd className="mt-1 text-sm font-semibold text-[#0B2D64]">
                   Telangana Coverage (telanganacoverage.in)
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                <dt className="text-xs font-bold uppercase tracking-wider text-[#475569]">
                   Email
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-tc-black">
+                <dd className="mt-1 text-sm font-semibold text-[#0B2D64]">
                   <a
                     href={`mailto:${contactEmail}`}
                     className="inline-flex items-center gap-1.5 break-all text-tc-red hover:underline"
@@ -165,10 +165,10 @@ export default async function GrievanceRedressalPage({
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                <dt className="text-xs font-bold uppercase tracking-wider text-[#475569]">
                   Phone
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-tc-black">
+                <dd className="mt-1 text-sm font-semibold text-[#0B2D64]">
                   <a
                     href={formatTelHref(contactPhone)}
                     className="inline-flex items-center gap-1.5 text-tc-red hover:underline"
@@ -179,10 +179,10 @@ export default async function GrievanceRedressalPage({
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                <dt className="text-xs font-bold uppercase tracking-wider text-[#475569]">
                   Postal Address
                 </dt>
-                <dd className="mt-1 flex items-start gap-1.5 text-sm font-semibold text-tc-black">
+                <dd className="mt-1 flex items-start gap-1.5 text-sm font-semibold text-[#0B2D64]">
                   <MapPin
                     className="mt-0.5 h-3.5 w-3.5 shrink-0 text-tc-red"
                     aria-hidden="true"
@@ -193,8 +193,8 @@ export default async function GrievanceRedressalPage({
             </dl>
           </section>
 
-          <section className="rounded-lg border border-tc-border bg-tc-white p-5 space-y-3">
-            <div className="flex items-center gap-2 text-tc-black">
+          <section className="rounded-lg border border-[#E2E8F0] bg-tc-white p-5 space-y-3">
+            <div className="flex items-center gap-2 text-[#0B2D64]">
               <Clock
                 className="h-5 w-5 shrink-0 text-tc-red"
                 aria-hidden="true"
@@ -218,8 +218,8 @@ export default async function GrievanceRedressalPage({
             </ul>
           </section>
 
-          <section className="rounded-lg border border-tc-border bg-tc-white p-5 space-y-3">
-            <h2 className="text-lg font-bold text-tc-black">
+          <section className="rounded-lg border border-[#E2E8F0] bg-tc-white p-5 space-y-3">
+            <h2 className="text-lg font-bold text-[#0B2D64]">
               4. Information Required When Filing a Grievance
             </h2>
             <p>
@@ -230,7 +230,7 @@ export default async function GrievanceRedressalPage({
               <li>Your full name and valid contact email or phone number.</li>
               <li>
                 The exact article URL or headline on{" "}
-                <span className="font-medium text-tc-black">
+                <span className="font-medium text-[#0B2D64]">
                   telanganacoverage.in
                 </span>
                 .
@@ -250,13 +250,13 @@ export default async function GrievanceRedressalPage({
               </a>
               <Link
                 href={`/${locale}/contact`}
-                className="inline-block rounded border border-tc-border bg-tc-white px-4 py-2 text-sm font-semibold text-tc-black transition-colors hover:border-tc-red hover:text-tc-red"
+                className="inline-block rounded border border-[#E2E8F0] bg-tc-white px-4 py-2 text-sm font-semibold text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
               >
                 Submit via Contact Form
               </Link>
               <Link
                 href={`/${locale}/editorial-policy`}
-                className="inline-block rounded border border-tc-border bg-tc-white px-4 py-2 text-sm font-semibold text-tc-black transition-colors hover:border-tc-red hover:text-tc-red"
+                className="inline-block rounded border border-[#E2E8F0] bg-tc-white px-4 py-2 text-sm font-semibold text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
               >
                 Editorial Policy
               </Link>

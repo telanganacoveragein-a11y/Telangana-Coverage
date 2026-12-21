@@ -56,12 +56,12 @@ export function Pagination({
       {currentPage > 1 ? (
         <Link
           href={buildPageHref(basePath, currentPage - 1, searchParams)}
-          className="rounded border border-tc-border bg-tc-white px-3 py-1.5 text-sm font-medium text-tc-black transition-colors hover:border-tc-red hover:text-tc-red"
+          className="rounded border border-[#E2E8F0] bg-tc-white px-3 py-1.5 text-sm font-medium text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
         >
           ← Previous
         </Link>
       ) : (
-        <span className="rounded border border-tc-border bg-tc-surface px-3 py-1.5 text-sm font-medium text-zinc-400">
+        <span className="rounded border border-[#E2E8F0] bg-[#F1F5F9] px-3 py-1.5 text-sm font-medium text-zinc-400">
           ← Previous
         </span>
       )}
@@ -70,7 +70,7 @@ export function Pagination({
         <>
           <Link
             href={buildPageHref(basePath, 1, searchParams)}
-            className="rounded border border-tc-border bg-tc-white px-3 py-1.5 text-sm font-medium text-tc-black hover:border-tc-red hover:text-tc-red"
+            className="rounded border border-[#E2E8F0] bg-tc-white px-3 py-1.5 text-sm font-medium text-[#0B2D64] hover:border-tc-red hover:text-tc-red"
           >
             1
           </Link>
@@ -87,7 +87,7 @@ export function Pagination({
             "rounded border px-3 py-1.5 text-sm font-semibold transition-colors",
             pageNumber === currentPage
               ? "border-tc-red bg-tc-red text-tc-white"
-              : "border-tc-border bg-tc-white text-tc-black hover:border-tc-red hover:text-tc-red"
+              : "border-[#E2E8F0] bg-tc-white text-[#0B2D64] hover:border-tc-red hover:text-tc-red"
           )}
         >
           {pageNumber}
@@ -99,7 +99,7 @@ export function Pagination({
           {end < totalPages - 1 && <span className="px-1 text-zinc-400">…</span>}
           <Link
             href={buildPageHref(basePath, totalPages, searchParams)}
-            className="rounded border border-tc-border bg-tc-white px-3 py-1.5 text-sm font-medium text-tc-black hover:border-tc-red hover:text-tc-red"
+            className="rounded border border-[#E2E8F0] bg-tc-white px-3 py-1.5 text-sm font-medium text-[#0B2D64] hover:border-tc-red hover:text-tc-red"
           >
             {totalPages}
           </Link>
@@ -109,12 +109,12 @@ export function Pagination({
       {currentPage < totalPages ? (
         <Link
           href={buildPageHref(basePath, currentPage + 1, searchParams)}
-          className="rounded border border-tc-border bg-tc-white px-3 py-1.5 text-sm font-medium text-tc-black transition-colors hover:border-tc-red hover:text-tc-red"
+          className="rounded border border-[#E2E8F0] bg-tc-white px-3 py-1.5 text-sm font-medium text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
         >
           Next →
         </Link>
       ) : (
-        <span className="rounded border border-tc-border bg-tc-surface px-3 py-1.5 text-sm font-medium text-zinc-400">
+        <span className="rounded border border-[#E2E8F0] bg-[#F1F5F9] px-3 py-1.5 text-sm font-medium text-zinc-400">
           Next →
         </span>
       )}

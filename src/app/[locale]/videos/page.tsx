@@ -59,10 +59,10 @@ export default async function VideosPage({
     <div className="mx-auto w-full max-w-[72rem] space-y-6 px-3 py-5 sm:space-y-8 sm:px-4 sm:py-7">
       <div className="flex flex-col gap-4 border-b-2 border-tc-red pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold uppercase tracking-tight text-tc-black sm:text-3xl">
+          <h1 className="text-2xl font-extrabold uppercase tracking-tight text-[#0B2D64] sm:text-3xl">
             Video Gallery
           </h1>
-          <p className="mt-1 text-sm text-tc-ink-muted">
+          <p className="mt-1 text-sm text-[#475569]">
             Special video reports, interviews, and district dispatches from
             Telangana Coverage.
           </p>
@@ -90,7 +90,7 @@ export default async function VideosPage({
               return (
                 <article
                   key={video.id}
-                  className="flex flex-col overflow-hidden rounded-lg border border-tc-border bg-tc-white shadow-xs"
+                  className="flex flex-col overflow-hidden rounded-lg border border-[#E2E8F0] bg-tc-white shadow-xs"
                 >
                   <YouTubeFacadePlayer
                     videoIdOrUrl={video.youtube_url || video.youtube_video_id}
@@ -100,18 +100,18 @@ export default async function VideosPage({
 
                   <div className="flex flex-1 flex-col justify-between p-4">
                     <div>
-                      <h2 lang="te" className="font-telugu font-telugu-heading line-clamp-2 pb-[0.1em] text-[20px] font-normal leading-[1.4] text-tc-black md:text-[22px]">
+                      <h2 lang="te" className="font-telugu font-telugu-heading line-clamp-2 pb-[0.1em] text-[20px] font-normal leading-[1.4] text-[#0B2D64] md:text-[22px]">
                         {title}
                       </h2>
                       {description && (
-                        <p lang="te" className="font-telugu mt-1.5 line-clamp-2 text-xs text-tc-ink-muted">
+                        <p lang="te" className="font-telugu mt-1.5 line-clamp-2 text-xs text-[#475569]">
                           {description}
                         </p>
                       )}
                     </div>
                     <time
                       dateTime={video.published_at}
-                      className="mt-3 text-xs text-zinc-500"
+                      className="mt-3 text-xs text-[#475569]"
                     >
                       {formatIstDateTime(video.published_at, "en")}
                     </time>
@@ -129,11 +129,11 @@ export default async function VideosPage({
           />
         </>
       ) : (
-        <div className="rounded-lg border border-dashed border-tc-border bg-tc-surface p-10 text-center">
-          <p className="text-base font-semibold text-tc-black">
+        <div className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#F1F5F9] p-10 text-center">
+          <p className="text-base font-semibold text-[#0B2D64]">
             No videos published yet.
           </p>
-          <p className="mt-1 text-sm text-tc-ink-muted">
+          <p className="mt-1 text-sm text-[#475569]">
             Curated YouTube news bulletins will appear here once added from the
             admin desk.
           </p>

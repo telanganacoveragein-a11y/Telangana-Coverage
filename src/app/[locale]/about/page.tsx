@@ -79,41 +79,41 @@ export default async function AboutPage({
         />
 
         <div className="border-b-2 border-tc-red pb-4">
-          <div className="text-xs text-zinc-500">
+          <div className="text-xs text-[#475569]">
             <Link href={`/${locale}`} className="hover:text-tc-red">
               Home
             </Link>{" "}
             / <span>{pageTitle}</span>
           </div>
-          <h1 className="mt-2 text-2xl font-extrabold text-tc-black sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-extrabold text-[#0B2D64] sm:text-3xl">
             {pageTitle}
           </h1>
-          <p className="mt-2 text-base text-tc-ink-muted">
+          <p className="mt-2 text-base text-[#475569]">
             An independent digital newsroom dedicated to verified Telugu
             journalism across all 33 districts of Telangana.
           </p>
-          <p className="mt-1 text-xs text-zinc-500">
+          <p className="mt-1 text-xs text-[#475569]">
             Last updated: December 2026 • Telangana Coverage (telanganacoverage.in)
           </p>
         </div>
 
         <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="rounded-lg border border-tc-border bg-tc-white p-5">
-            <h2 className="text-lg font-bold text-tc-black">
+          <div className="rounded-lg border border-[#E2E8F0] bg-tc-white p-5">
+            <h2 className="text-lg font-bold text-[#0B2D64]">
               Our Editorial Mission
             </h2>
-            <p className="mt-2 text-sm text-tc-ink-muted">
+            <p className="mt-2 text-sm text-[#475569]">
               From rural mandals to Greater Hyderabad, our mission is to deliver
               accurate, timely, and unbiased Telugu reporting to readers across
               Telangana.
             </p>
           </div>
 
-          <div className="rounded-lg border border-tc-border bg-tc-white p-5">
-            <h2 className="text-lg font-bold text-tc-black">
+          <div className="rounded-lg border border-[#E2E8F0] bg-tc-white p-5">
+            <h2 className="text-lg font-bold text-[#0B2D64]">
               Editorial Standards
             </h2>
-            <p className="mt-2 text-sm text-tc-ink-muted">
+            <p className="mt-2 text-sm text-[#475569]">
               Every dispatch filed by our district correspondents undergoes
               multi-stage editorial review and fact verification before
               publication.
@@ -121,15 +121,15 @@ export default async function AboutPage({
           </div>
         </section>
 
-        <section className="rounded-lg border border-tc-border bg-tc-surface p-6">
-          <h2 className="text-lg font-bold text-tc-black">
+        <section className="rounded-lg border border-[#E2E8F0] bg-[#F1F5F9] p-6">
+          <h2 className="text-lg font-bold text-[#0B2D64]">
             Connect With Our Newsroom
           </h2>
-          <p className="mt-2 text-sm text-tc-ink-muted">
+          <p className="mt-2 text-sm text-[#475569]">
             Have a local news tip, correction request, or reader feedback? Reach
             our editorial desk directly.
           </p>
-          <p className="mt-2 text-xs text-zinc-600">
+          <p className="mt-2 text-xs text-[#475569]">
             Founder &amp; Grievance Redressal Officer: {grievanceOfficerName} •{" "}
             <a
               href={`mailto:${contactEmail}`}
@@ -155,7 +155,7 @@ export default async function AboutPage({
             </Link>
             <Link
               href={`/${locale}/grievance`}
-              className="inline-block rounded border border-tc-border bg-tc-white px-5 py-2.5 text-sm font-semibold text-tc-black transition-colors hover:border-tc-red hover:text-tc-red"
+              className="inline-block rounded border border-[#E2E8F0] bg-tc-white px-5 py-2.5 text-sm font-semibold text-[#0B2D64] transition-colors hover:border-tc-red hover:text-tc-red"
             >
               Grievance Redressal
             </Link>

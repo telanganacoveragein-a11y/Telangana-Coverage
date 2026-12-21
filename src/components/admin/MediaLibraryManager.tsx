@@ -114,18 +114,18 @@ export function MediaLibraryManager({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E2E8F0] pb-4">
         <div className="border-l-4 border-[#D71920] pl-3">
-          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#101010] sm:text-2xl">
+          <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#0B2D64] sm:text-2xl">
             Media Library
           </h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="mt-1 text-sm text-[#475569]">
             Browse, upload, copy URLs, and manage newsroom assets stored in
             Cloudinary.
           </p>
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded bg-[#D71920] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#B0141A]">
+        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded bg-[#D71920] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#B01218]">
           {uploading && (
             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
           )}
@@ -150,11 +150,11 @@ export function MediaLibraryManager({
           name="q"
           defaultValue={initialSearch}
           placeholder="Filter by file name..."
-          className="flex-1 rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-[#101010] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#D71920]/20"
+          className="flex-1 rounded border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#0B2D64] focus:border-[#D71920] focus:outline-none focus:ring-2 focus:ring-[#0B2D64]/20"
         />
         <button
           type="submit"
-          className="rounded border border-zinc-200 bg-white px-4 py-2 text-sm font-bold text-[#101010] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
+          className="rounded border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-bold text-[#0B2D64] transition-colors hover:border-[#D71920] hover:text-[#D71920]"
         >
           Filter
         </button>
@@ -179,16 +179,16 @@ export function MediaLibraryManager({
           {mediaItems.map((item) => (
             <article
               key={item.id}
-              className="flex flex-col overflow-hidden rounded border border-zinc-200 bg-white"
+              className="flex flex-col overflow-hidden rounded border border-[#E2E8F0] bg-white"
             >
-              <div className="relative aspect-video w-full border-b border-zinc-200 bg-[#F4F4F5]">
+              <div className="relative aspect-video w-full border-b border-[#E2E8F0] bg-[#F1F5F9]">
                 {isVideoMediaUrl(item.public_url, item.mime_type) ? (
                   <video
                     controls
                     playsInline
                     preload="metadata"
                     src={item.public_url}
-                    className="h-full w-full bg-black object-cover"
+                    className="h-full w-full bg-[#07214A] object-cover"
                   />
                 ) : (
                   <Image
@@ -203,13 +203,13 @@ export function MediaLibraryManager({
 
               <div className="flex flex-1 flex-col justify-between p-3.5 text-xs">
                 <div>
-                  <p className="truncate font-bold text-[#101010]">
+                  <p className="truncate font-bold text-[#0B2D64]">
                     {item.file_name}
                   </p>
-                  <p className="mt-1 tabular-nums text-zinc-500">
+                  <p className="mt-1 tabular-nums text-[#475569]">
                     {item.mime_type} • {formatFileSize(item.size_bytes)}
                   </p>
-                  <p className="mt-0.5 truncate text-zinc-500">
+                  <p className="mt-0.5 truncate text-[#475569]">
                     Uploader: {item.uploaderName}
                   </p>
                   <p className="mt-0.5 text-[11px] tabular-nums text-zinc-400">
@@ -217,11 +217,11 @@ export function MediaLibraryManager({
                   </p>
                 </div>
 
-                <div className="mt-3 flex items-center gap-2 border-t border-zinc-200 pt-2.5">
+                <div className="mt-3 flex items-center gap-2 border-t border-[#E2E8F0] pt-2.5">
                   <button
                     type="button"
                     onClick={() => handleCopyUrl(item)}
-                    className="flex-1 rounded border border-zinc-200 bg-[#F4F4F5] px-2.5 py-1 font-bold text-[#101010] hover:border-[#101010]"
+                    className="flex-1 rounded border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 py-1 font-bold text-[#0B2D64] hover:border-[#0B2D64]"
                   >
                     {copiedId === item.id ? "Copied!" : "Copy URL"}
                   </button>
@@ -239,7 +239,7 @@ export function MediaLibraryManager({
           ))}
         </div>
       ) : (
-        <div className="rounded border border-dashed border-zinc-200 bg-white p-8 text-center text-sm text-zinc-600">
+        <div className="rounded border border-dashed border-[#E2E8F0] bg-white p-8 text-center text-sm text-[#475569]">
           No media assets found. Upload images above or via the article editor.
         </div>
       )}

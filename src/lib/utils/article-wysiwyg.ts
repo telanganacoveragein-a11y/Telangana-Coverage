@@ -39,6 +39,7 @@ const EMPTY_STYLE: InlineRunStyle = {
 
 const DEFAULT_INK_HEXES = new Set([
   "#000000",
+  "#0b2d64",
   "#101010",
   "#111111",
   "#121212",
@@ -216,7 +217,7 @@ export function createMediaCardElement(
   figure.setAttribute("data-url", media.url);
   figure.setAttribute("data-caption", media.caption || "");
   figure.className =
-    "tc-wysiwyg-media group relative my-3 overflow-hidden rounded-lg border border-zinc-200 bg-[#F8F9FA] select-none";
+    "tc-wysiwyg-media group relative my-3 overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F8F9FA] select-none";
 
   if (!options.disabled) {
     const removeBtn = document.createElement("button");
@@ -258,7 +259,7 @@ export function createMediaCardElement(
 
     if (media.youtubeEmbedUrl) {
       const card = document.createElement("div");
-      card.className = "relative flex aspect-video max-h-[300px] w-full items-center justify-center bg-[#101010] overflow-hidden";
+      card.className = "relative flex aspect-video max-h-[300px] w-full items-center justify-center bg-[#0B2D64] overflow-hidden";
 
       if (youtubeThumb) {
         const thumbImg = document.createElement("img");
@@ -299,7 +300,7 @@ export function createMediaCardElement(
       figure.appendChild(card);
     } else {
       const videoWrap = document.createElement("div");
-      videoWrap.className = "aspect-video max-h-[300px] w-full bg-black";
+      videoWrap.className = "aspect-video max-h-[300px] w-full bg-[#07214A]";
       const video = document.createElement("video");
       video.controls = true;
       video.preload = "metadata";
@@ -326,7 +327,7 @@ export function createMediaCardElement(
   if (media.caption) {
     const figcaption = document.createElement("figcaption");
     figcaption.className =
-      "border-t border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-600";
+      "border-t border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#475569]";
     figcaption.textContent = media.caption;
     figure.appendChild(figcaption);
   }
@@ -607,6 +608,7 @@ function deriveElementStyle(
         next.color = normalized;
       } else if (
         rawColor.trim().toLowerCase() === "#101010" ||
+        rawColor.trim().toLowerCase() === "#0b2d64" ||
         rawColor.trim().toLowerCase() === "rgb(16, 16, 16)" ||
         rawColor.trim().toLowerCase() === "#121212" ||
         rawColor.trim().toLowerCase() === "rgb(18, 18, 18)" ||
