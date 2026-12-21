@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PublicIssuesPortal } from "@/components/issues/PublicIssuesPortal";
+import {
+  DEFAULT_PUBLIC_SETTINGS,
+  getPublicSiteSettings,
+} from "@/data/site-settings";
 import { getActiveDistricts } from "@/data/taxonomy";
 import { isValidLocale } from "@/i18n/config";
+import {
+  DEFAULT_CONTACT_EMAIL,
+  DEFAULT_WHATSAPP_CHANNEL_URL,
+} from "@/lib/constants/social";
 import type {
   PublicIssueDistrictRef,
   ResolvedPublicIssue,
@@ -22,12 +30,16 @@ export async function generateMetadata({
   const { locale } = await params;
   const siteUrl = resolvePublicSiteUrl();
   const canonicalPath = `/${locale}/issues`;
+  const isTe = locale === "te";
 
   return {
     metadataBase: new URL(siteUrl),
-    title: "Public Issues Portal (ప్రజా సమస్యల వేదిక) | Telangana Coverage",
-    description:
-      "మీ ప్రాంతంలోని ప్రజా సమస్యలను నమోదు చేయండి, ట్రాకింగ్ ఐడీతో ఫిర్యాదు స్థితిని తెలుసుకోండి మరియు పరిష్కారమైన సమస్యలను చూడండి.",
+    title: isTe
+      ? "ప్రజా సమస్యల వేదిక | తెలంగాణ కవరేజ్"
+      : "Public Issues Desk | Telangana Coverage",
+    description: isTe
+      ? "మీ ప్రాంతంలోని ప్రజా సమస్యలను నమోదు చేయండి, ట్రాకింగ్ ఐడీతో ఫిర్యాదు స్థితిని తెలుసుకోండి మరియు పరిష్కారమైన సమస్యలను చూడండి."
+      : "Report civic and local issues in your area directly to the Telangana Coverage editorial desk, track status with your Tracking ID, and read resolved reports.",
     robots: PUBLIC_INDEX_ROBOTS,
     alternates: {
       canonical: canonicalPath,
@@ -105,16 +117,23 @@ export default async function PublicIssuesPage({
     notFound();
   }
 
-  const [districts, resolvedIssues] = await Promise.all([
+  const [districts, resolvedIssues, siteSettings] = await Promise.all([
     getActiveDistricts(),
     getResolvedPublicIssues(),
+    getPublicSiteSettings().catch(() => DEFAULT_PUBLIC_SETTINGS),
   ]);
+
+  const contactEmail = siteSettings.contactEmail || DEFAULT_CONTACT_EMAIL;
+  const whatsappChannelUrl =
+    siteSettings.whatsappChannelUrl || DEFAULT_WHATSAPP_CHANNEL_URL;
 
   return (
     <PublicIssuesPortal
       locale={locale}
       districts={districts}
       resolvedIssues={resolvedIssues}
+      contactEmail={contactEmail}
+      whatsappChannelUrl={whatsappChannelUrl}
     />
   );
 }
