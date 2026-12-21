@@ -3,6 +3,7 @@ import {
   IBM_Plex_Sans,
   Mallanna,
   Mandali,
+  Noto_Sans_Telugu,
   Ramabhadra,
   Source_Sans_3,
 } from "next/font/google";
@@ -50,6 +51,14 @@ const mallanna = Mallanna({
   variable: "--font-mallanna",
   display: "swap",
   preload: false,
+});
+
+const notoSansTelugu = Noto_Sans_Telugu({
+  subsets: ["telugu", "latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-noto-sans-telugu",
+  display: "swap",
+  preload: true,
 });
 
 const siteUrl = resolvePublicSiteUrl();
@@ -100,7 +109,7 @@ export default function RootLayout({
     <html
       lang="te"
       suppressHydrationWarning
-      className={`${sourceSans3.variable} ${ibmPlexSans.variable} ${ramabhadra.variable} ${mandali.variable} ${mallanna.variable}`}
+      className={`${sourceSans3.variable} ${ibmPlexSans.variable} ${ramabhadra.variable} ${mandali.variable} ${mallanna.variable} ${notoSansTelugu.variable}`}
     >
       <body
         suppressHydrationWarning

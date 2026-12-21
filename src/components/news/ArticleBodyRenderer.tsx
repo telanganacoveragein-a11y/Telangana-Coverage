@@ -168,7 +168,7 @@ function renderInlineTokens(
       nodes.push(
         <strong
           key={tokenKey}
-          className={inColorContext ? "font-bold text-inherit" : "font-bold text-[#0B2D64]"}
+          className={inColorContext ? "font-bold text-inherit" : "font-bold text-[#000000]"}
         >
           {renderInlineTokens(inner, tokenKey, depth + 1, inColorContext)}
         </strong>
@@ -185,7 +185,7 @@ function renderInlineTokens(
       nodes.push(
         <strong
           key={tokenKey}
-          className={inColorContext ? "font-bold text-inherit" : "font-bold text-[#0B2D64]"}
+          className={inColorContext ? "font-bold text-inherit" : "font-bold text-[#000000]"}
         >
           <em className="italic">
             {renderInlineTokens(inner, tokenKey, depth + 1, inColorContext)}
@@ -197,7 +197,7 @@ function renderInlineTokens(
       nodes.push(
         <strong
           key={tokenKey}
-          className={inColorContext ? "font-bold text-inherit" : "font-bold text-[#0B2D64]"}
+          className={inColorContext ? "font-bold text-inherit" : "font-bold text-[#000000]"}
         >
           {renderInlineTokens(inner, tokenKey, depth + 1, inColorContext)}
         </strong>
@@ -619,7 +619,7 @@ export function ArticleBodyRenderer({
       lang={locale}
       data-font-scale="md"
       className={cn(
-        "tc-article-prose article-body font-telugu mt-5 break-words text-[#1E293B]",
+        "tc-article-prose article-body mt-5 break-words font-medium text-[#0A0A0A]",
         bodyLineHeight,
         className
       )}
@@ -635,11 +635,11 @@ export function ArticleBodyRenderer({
         } else if (block.type === "heading") {
           node =
             block.level === 2 ? (
-              <h2 className="font-telugu font-telugu-heading mt-[1.75rem] mb-[0.65rem] pb-[0.1em] text-[20px] font-normal leading-[1.4] text-[#0B2D64] md:text-[22px]">
+              <h2 className="mt-[1.75rem] mb-[0.65rem] pb-[0.1em] text-[20px] font-bold leading-[1.4] text-[#0B2D64] md:text-[22px]">
                 {renderInlineTokens(block.text, key)}
               </h2>
             ) : (
-              <h3 className="font-telugu font-telugu-heading mt-[1.75rem] mb-[0.65rem] text-lg font-normal leading-[1.42] text-[#0B2D64] sm:text-xl">
+              <h3 className="mt-[1.75rem] mb-[0.65rem] text-lg font-bold leading-[1.42] text-[#0B2D64] sm:text-xl">
                 {renderInlineTokens(block.text, key)}
               </h3>
             );
@@ -676,14 +676,17 @@ export function ArticleBodyRenderer({
         } else {
           const datelineMatch =
             idx === 0
-              ? /^(?:(తెలంగాణ కవరేజ్[^:\n]{0,60}:)|([\u0C00-\u0C7F\w\s,./-]{2,45}(?:ప్రతినిధి|బ్యూరో|డెస్క్|\d{1,2})\s*:))\s*([\s\S]*)$/.exec(
+              ? /^(?:(తెలంగాణ కవరేజ్[^:\n]{0,60}:)|([\u0C00-\u0C7F\w\s,./()\-–—]{2,55}(?:ప్రతినిధి|బ్యూరో|డెస్క్|\d{1,2}|\))\s*:))\s*([\s\S]*)$/.exec(
                   block.text
                 )
               : null;
           const datelinePrefix = datelineMatch?.[1] || datelineMatch?.[2];
           node = datelinePrefix ? (
             <p className="mb-[1.25rem] whitespace-pre-line last:mb-0">
-              <strong className="font-bold text-[#0B2D64]">
+              <strong
+                style={{ color: "#0B2D64" }}
+                className="font-bold text-[#0B2D64]"
+              >
                 {datelinePrefix}
               </strong>{" "}
               {renderInlineTokens(datelineMatch?.[3] ?? "", key)}

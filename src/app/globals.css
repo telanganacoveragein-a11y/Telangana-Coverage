@@ -192,14 +192,18 @@ h3.line-clamp-3 {
   animation-play-state: paused;
 }
 
-/* Article Body Typography Scaling (A- / A / A+) & Telugu Readability */
+/* Article Body Typography Scaling (A- / A / A+) & Crisp Telugu Readability */
 #article-body,
 .article-body,
 .tc-article-prose {
-  font-family: var(--font-mandali), var(--font-mallanna), var(--font-source-sans-3), sans-serif;
+  font-family: var(--font-noto-sans-telugu), var(--font-mandali), var(--font-source-sans-3), sans-serif;
   font-size: 20px;
-  line-height: 1.75;
-  color: var(--ink-body);
+  font-weight: 500;
+  line-height: 1.78;
+  letter-spacing: 0.005em;
+  color: #0A0A0A;
+  font-synthesis-weight: auto;
+  -webkit-font-smoothing: auto;
 }
 
 .tc-article-prose[data-font-scale="sm"],
@@ -237,6 +241,8 @@ h3.line-clamp-3 {
 .article-body p,
 .tc-article-prose p {
   margin-bottom: 1.25rem;
+  color: #0A0A0A;
+  font-weight: 500;
 }
 
 #article-body p:last-child,
@@ -252,7 +258,7 @@ h3.line-clamp-3 {
 .tc-article-prose strong,
 .tc-article-prose b {
   font-weight: 700;
-  color: var(--ink-navy);
+  color: #000000;
 }
 
 #article-body h2,
@@ -261,10 +267,10 @@ h3.line-clamp-3 {
 .article-body h3,
 .tc-article-prose h2,
 .tc-article-prose h3 {
-  font-family: var(--font-ramabhadra), var(--font-mandali), var(--font-mallanna), sans-serif;
-  font-weight: 400;
-  line-height: 1.35;
-  color: var(--ink-navy);
+  font-family: var(--font-noto-sans-telugu), var(--font-mandali), var(--font-source-sans-3), sans-serif;
+  font-weight: 700;
+  line-height: 1.38;
+  color: #0B2D64;
   margin-top: 1.75rem;
   margin-bottom: 0.65rem;
 }
@@ -272,7 +278,7 @@ h3.line-clamp-3 {
 #article-body a,
 .article-body a,
 .tc-article-prose a {
-  color: var(--ink-navy);
+  color: #0B2D64;
 }
 
 #article-body a:hover,
