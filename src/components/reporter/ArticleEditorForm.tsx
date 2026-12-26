@@ -644,6 +644,7 @@ export function ArticleEditorForm({
                   title="YouTube video preview"
                   className="h-full w-full"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
                   allowFullScreen
                 />
               </div>
@@ -869,6 +870,7 @@ export function ArticleEditorForm({
                     src={youtubeEmbedUrl}
                     title="Preview YouTube embed"
                     className="h-full w-full"
+                    sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
                     allowFullScreen
                   />
                 </div>

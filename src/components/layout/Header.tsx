@@ -68,6 +68,12 @@ export async function Header({ locale, categories, districts }: HeaderProps) {
 
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-sm focus:bg-[#0B2D64] focus:px-3 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+      >
+        Skip to main content
+      </a>
       {/* Top Utility Bar (#0B2D64 Brand Navy) */}
       <div className="w-full max-w-full overflow-x-hidden border-b border-white/10 bg-[#0B2D64] text-white">
         <div className="mx-auto flex h-10 w-full max-w-[72rem] items-center gap-2 px-3 sm:gap-3 sm:px-4">

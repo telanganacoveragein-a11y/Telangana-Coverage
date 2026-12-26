@@ -554,6 +554,7 @@ export function OwnerArticleEditorForm({
                   src={youtubeEmbedUrl}
                   title="YouTube video preview"
                   className="h-full w-full"
+                  sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
                   allowFullScreen
                 />
               </div>

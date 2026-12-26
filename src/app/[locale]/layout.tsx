@@ -135,7 +135,7 @@ export default async function LocaleLayout({
       <PortalStructuredData locale={locale} siteSettings={siteSettings} />
       <Header locale={locale} categories={categories} districts={districts} />
       <BreakingTicker items={breakingItems} locale={locale} />
-      <main className="flex-1">{children}</main>
+      <main id="main-content" className="flex-1">{children}</main>
       <Footer locale={locale} categories={categories} />
       <ScrollToTopButton />
     </div>

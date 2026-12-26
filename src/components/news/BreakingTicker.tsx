@@ -140,9 +140,9 @@ export function BreakingTicker({
 
         {/* High-Contrast Red Scrolling Marquee Track */}
         {hasMultiple ? (
-          <div className="tc-ticker-viewport relative flex h-full min-w-0 flex-1 items-center overflow-hidden bg-[#D71920] pl-4 no-scrollbar">
+          <div className="tc-ticker-viewport relative flex h-full min-w-0 flex-1 items-center overflow-hidden bg-[#D71920] pl-4 no-scrollbar motion-reduce:overflow-x-auto">
             <div
-              className="tc-ticker-track animate-marquee flex w-max items-center hover:[animation-play-state:paused]"
+              className="tc-ticker-track animate-marquee flex w-max items-center hover:[animation-play-state:paused] motion-reduce:[animation:none]"
               data-paused={isHoverPaused ? "true" : "false"}
               style={trackStyle}
             >
@@ -156,7 +156,7 @@ export function BreakingTicker({
 
               <div
                 aria-hidden="true"
-                className="tc-ticker-duplicate flex shrink-0 items-center gap-9 pr-9"
+                className="tc-ticker-duplicate flex shrink-0 items-center gap-9 pr-9 motion-reduce:hidden"
               >
                 {items.map((item) => (
                   <div key={`dup-${item.id}`} className="flex shrink-0 items-center">
