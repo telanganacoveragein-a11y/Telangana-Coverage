@@ -2,7 +2,7 @@
 
 import { Play } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { isExternalHttpUrl } from "@/lib/utils/media";
 import {
@@ -22,14 +22,46 @@ export function YouTubeFacadePlayer({
   locale: _locale,
 }: YouTubeFacadePlayerProps) {
   void _locale;
+  const instanceId = useId();
   const [isPlaying, setIsPlaying] = useState(false);
+  const [thumbFallbackStep, setThumbFallbackStep] = useState(0);
   const resolvedTitle = title.trim() || "Telangana Coverage video";
   const embedUrl = getYouTubeEmbedUrl(videoIdOrUrl);
-  const thumbnailUrl = getYouTubeThumbnailUrl(videoIdOrUrl, "hqdefault");
+  const hqThumbnailUrl = getYouTubeThumbnailUrl(videoIdOrUrl, "hqdefault");
+  const mqThumbnailUrl = getYouTubeThumbnailUrl(videoIdOrUrl, "mqdefault");
+  const thumbnailUrl =
+    thumbFallbackStep === 0
+      ? hqThumbnailUrl
+      : thumbFallbackStep === 1
+        ? mqThumbnailUrl
+        : null;
 
-  if (!embedUrl || !thumbnailUrl) {
+  useEffect(() => {
+    if (!isPlaying) return;
+
+    function handleOtherVideoPlay(event: Event) {
+      const customEvent = event as CustomEvent<string>;
+      if (customEvent.detail !== instanceId) {
+        setIsPlaying(false);
+      }
+    }
+
+    window.addEventListener("tc:video-play", handleOtherVideoPlay);
+    return () => {
+      window.removeEventListener("tc:video-play", handleOtherVideoPlay);
+    };
+  }, [isPlaying, instanceId]);
+
+  function handlePlay() {
+    window.dispatchEvent(
+      new CustomEvent("tc:video-play", { detail: instanceId })
+    );
+    setIsPlaying(true);
+  }
+
+  if (!embedUrl) {
     return (
-      <div className="flex aspect-video w-full items-center justify-center bg-[#0B2D64] text-xs text-zinc-400">
+      <div className="flex aspect-video w-full items-center justify-center bg-[#07214A] text-xs text-zinc-300">
         Invalid video stream
       </div>
     );
@@ -37,13 +69,13 @@ export function YouTubeFacadePlayer({
 
   if (isPlaying) {
     return (
-      <div className="aspect-video w-full bg-[#0B2D64]">
+      <div className="aspect-video w-full overflow-hidden bg-[#07214A] p-0">
         <iframe
-          src={`${embedUrl}?autoplay=1&rel=0`}
+          src={`${embedUrl}?autoplay=1&rel=0&playsinline=1&iv_load_policy=3`}
           title={resolvedTitle}
-          className="h-full w-full"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
+          className="h-full w-full border-0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         />
       </div>
@@ -53,27 +85,29 @@ export function YouTubeFacadePlayer({
   return (
     <button
       type="button"
-      onClick={() => setIsPlaying(true)}
+      onClick={handlePlay}
       aria-label={`Play video: ${resolvedTitle}`}
-      className="group relative aspect-video w-full overflow-hidden bg-[#0B2D64] text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-tc-red"
+      className="group relative block aspect-video w-full overflow-hidden bg-[#07214A] text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-tc-red"
     >
-      <Image
-        src={thumbnailUrl}
-        alt={resolvedTitle}
-        fill
-        unoptimized={isExternalHttpUrl(thumbnailUrl)}
-        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/35"
-      />
+      {thumbnailUrl && (
+        <Image
+          src={thumbnailUrl}
+          alt={resolvedTitle}
+          width={640}
+          height={360}
+          unoptimized={isExternalHttpUrl(thumbnailUrl)}
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          onError={() => setThumbFallbackStep((prev) => prev + 1)}
+          className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        />
+      )}
       <span
         aria-hidden="true"
-        className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-tc-red text-tc-white shadow-lg transition-transform duration-200 group-hover:scale-110 group-hover:bg-tc-red-dark"
+        className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-black/15 transition-colors group-hover:bg-black/30"
       >
-        <Play className="ml-0.5 h-6 w-6 fill-current" />
+        <span className="flex h-9 w-12 items-center justify-center rounded-lg bg-[#D71920]/95 text-white shadow-md transition-colors group-hover:bg-[#D71920] sm:h-10 sm:w-14">
+          <Play className="ml-0.5 h-5 w-5 fill-white" aria-hidden="true" />
+        </span>
       </span>
     </button>
   );

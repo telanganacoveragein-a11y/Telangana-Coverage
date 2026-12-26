@@ -2,6 +2,10 @@ import { MapPin, Newspaper, PlayCircle, Radio, Zap } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  VideoNewsModalGrid,
+  type VideoModalItem,
+} from "@/components/media/VideoNewsModalGrid";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ArticleCard } from "@/components/news/ArticleCard";
 import { MainNewsCarousel } from "@/components/news/MainNewsCarousel";
@@ -28,11 +32,16 @@ import {
 import { isValidLocale } from "@/i18n/config";
 import { formatIstDateTime } from "@/lib/utils/date";
 import { PUBLIC_INDEX_ROBOTS } from "@/lib/seo/metadata";
+import { optimizeCloudinaryImageUrl } from "@/lib/utils/media";
 import {
   buildSocialOpenGraphImage,
   resolvePublicSiteUrl,
 } from "@/lib/utils/og-image";
-import { getYouTubeEmbedUrl } from "@/lib/utils/youtube";
+import {
+  extractYouTubeId,
+  getYouTubeEmbedUrl,
+  getYouTubeThumbnailUrl,
+} from "@/lib/utils/youtube";
 import type { LiveStream, Video } from "@/types/database";
 
 export const revalidate = 60;
@@ -309,46 +318,30 @@ export default async function HomePage({
             />
 
             {videos.length > 0 ? (
-              <div className="-mx-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0">
-                {videos.map((video) => {
-                  const embedUrl = getYouTubeEmbedUrl(
+              <VideoNewsModalGrid
+                variant="home"
+                videos={videos.map((video): VideoModalItem => {
+                  const videoId = extractYouTubeId(
                     video.youtube_url || video.youtube_video_id
                   );
-                  const title = video.title_te || video.title_en;
-                  return (
-                    <article
-                      key={video.id}
-                      className="w-[78vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded border border-[#E2E8F0] bg-white sm:w-auto sm:max-w-none"
-                    >
-                      <div className="aspect-video w-full bg-[#07214A]">
-                        {embedUrl ? (
-                          <iframe
-                            src={embedUrl}
-                            title={title}
-                            className="h-full w-full"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowFullScreen
-                          />
-                        ) : null}
-                      </div>
-                      <div className="p-3 sm:p-4">
-                        <h3
-                          lang="te"
-                          className="tc-card-headline font-telugu font-telugu-heading line-clamp-2 pb-[0.1em] text-[16px] font-normal leading-[1.4] text-[#0B2D64] transition-colors hover:text-[#D71920] sm:text-[20px] md:text-[22px]"
-                        >
-                          {title}
-                        </h3>
-                        <time
-                          dateTime={video.published_at}
-                          className="mt-2 block text-[11px] text-[#475569]"
-                        >
-                          {formatIstDateTime(video.published_at, "en")}
-                        </time>
-                      </div>
-                    </article>
-                  );
+                  return {
+                    id: video.id,
+                    videoId,
+                    youtubeWatchUrl: videoId
+                      ? `https://www.youtube.com/watch?v=${videoId}`
+                      : null,
+                    thumbnailUrl:
+                      optimizeCloudinaryImageUrl(video.thumbnail_url) ||
+                      getYouTubeThumbnailUrl(videoId, "hqdefault"),
+                    title: video.title_te || video.title_en,
+                    publishedAtIso: video.published_at,
+                    publishedAtLabel: formatIstDateTime(
+                      video.published_at,
+                      "en"
+                    ),
+                  };
                 })}
-              </div>
+              />
             ) : (
               <div className="rounded border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-5 text-center text-sm text-[#475569]">
                 Curated YouTube news videos will appear here once published.

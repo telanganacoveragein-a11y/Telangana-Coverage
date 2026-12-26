@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { YouTubeFacadePlayer } from "@/components/media/YouTubeFacadePlayer";
+import {
+  VideoNewsModalGrid,
+  type VideoModalItem,
+} from "@/components/media/VideoNewsModalGrid";
 import { AdSlot } from "@/components/shared/AdSlot";
 import { Pagination } from "@/components/shared/Pagination";
 import { YouTubeLineIcon } from "@/components/shared/social-icons";
@@ -8,6 +11,11 @@ import { getPaginatedVideos } from "@/data/media-ads";
 import { isValidLocale } from "@/i18n/config";
 import { buildPublicListingMetadata } from "@/lib/seo/metadata";
 import { formatIstDateTime } from "@/lib/utils/date";
+import { optimizeCloudinaryImageUrl } from "@/lib/utils/media";
+import {
+  extractYouTubeId,
+  getYouTubeThumbnailUrl,
+} from "@/lib/utils/youtube";
 
 export const revalidate = 60;
 
@@ -81,45 +89,28 @@ export default async function VideosPage({
 
       {result.videos.length > 0 ? (
         <>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {result.videos.map((video) => {
-              const title = video.title_te || video.title_en;
-              const description =
-                video.description_te || video.description_en;
-
-              return (
-                <article
-                  key={video.id}
-                  className="flex flex-col overflow-hidden rounded-lg border border-[#E2E8F0] bg-tc-white shadow-xs"
-                >
-                  <YouTubeFacadePlayer
-                    videoIdOrUrl={video.youtube_url || video.youtube_video_id}
-                    title={title}
-                    locale={locale}
-                  />
-
-                  <div className="flex flex-1 flex-col justify-between p-4">
-                    <div>
-                      <h2 lang="te" className="font-telugu font-telugu-heading line-clamp-2 pb-[0.1em] text-[20px] font-normal leading-[1.4] text-[#0B2D64] md:text-[22px]">
-                        {title}
-                      </h2>
-                      {description && (
-                        <p lang="te" className="font-telugu mt-1.5 line-clamp-2 text-xs text-[#475569]">
-                          {description}
-                        </p>
-                      )}
-                    </div>
-                    <time
-                      dateTime={video.published_at}
-                      className="mt-3 text-xs text-[#475569]"
-                    >
-                      {formatIstDateTime(video.published_at, "en")}
-                    </time>
-                  </div>
-                </article>
+          <VideoNewsModalGrid
+            variant="gallery"
+            videos={result.videos.map((video): VideoModalItem => {
+              const videoId = extractYouTubeId(
+                video.youtube_url || video.youtube_video_id
               );
+              return {
+                id: video.id,
+                videoId,
+                youtubeWatchUrl: videoId
+                  ? `https://www.youtube.com/watch?v=${videoId}`
+                  : null,
+                thumbnailUrl:
+                  optimizeCloudinaryImageUrl(video.thumbnail_url) ||
+                  getYouTubeThumbnailUrl(videoId, "hqdefault"),
+                title: video.title_te || video.title_en,
+                description: video.description_te || video.description_en,
+                publishedAtIso: video.published_at,
+                publishedAtLabel: formatIstDateTime(video.published_at, "en"),
+              };
             })}
-          </div>
+          />
 
           <Pagination
             locale={locale}

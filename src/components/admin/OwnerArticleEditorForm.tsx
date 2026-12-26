@@ -553,8 +553,9 @@ export function OwnerArticleEditorForm({
                 <iframe
                   src={youtubeEmbedUrl}
                   title="YouTube video preview"
-                  className="h-full w-full"
-                  sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
+                  className="h-full w-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
                 />
               </div>
